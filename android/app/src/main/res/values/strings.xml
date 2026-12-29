@@ -1,3 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="builtin_resume">Resume</string>
+    <string name="builtin_save_state">Save state</string>
+    <string name="builtin_load_state">Load state</string>
+    <string name="builtin_quit">Quit game</string>
+    <string name="builtin_state_saved">State saved</string>
+    <string name="builtin_state_failed">The save state failed</string>
+    <string name="builtin_failed">Cannot run the game: %1$s</string>
 </resources>

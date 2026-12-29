@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_resume">Continuar</string>
+    <string name="builtin_save_state">Salvar estado</string>
+    <string name="builtin_load_state">Carregar estado</string>
+    <string name="builtin_quit">Sair do jogo</string>
+    <string name="builtin_state_saved">Estado salvo</string>
+    <string name="builtin_state_failed">Falha no estado salvo</string>
+    <string name="builtin_failed">Não foi possível executar o jogo: %1$s</string>
+</resources>

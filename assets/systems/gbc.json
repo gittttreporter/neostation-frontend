@@ -636,6 +636,17 @@
           "args": "-L nside_sfc_balanced_libretro.dylib \"{file.path}\""
         }
       }
+    },
+    {
+      "name": "Built-in (Lemuroid engine)",
+      "unique_id": "gbc.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gambatte\" --es SYSTEM \"gbc\" --activity-clear-task --activity-clear-top"
+        }
+      }
     }
   ],
   "neosync": {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_resume">Продолжить</string>
+    <string name="builtin_save_state">Сохранить состояние</string>
+    <string name="builtin_load_state">Загрузить состояние</string>
+    <string name="builtin_quit">Выйти из игры</string>
+    <string name="builtin_state_saved">Состояние сохранено</string>
+    <string name="builtin_state_failed">Ошибка сохранения состояния</string>
+    <string name="builtin_failed">Не удалось запустить игру: %1$s</string>
+</resources>

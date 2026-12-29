@@ -366,6 +366,17 @@
           "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"clownmdemu\""
         }
       }
+    },
+    {
+      "name": "Built-in (Lemuroid engine)",
+      "unique_id": "genesis.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx\" --es SYSTEM \"genesis\" --activity-clear-task --activity-clear-top"
+        }
+      }
     }
   ],
   "neosync": {

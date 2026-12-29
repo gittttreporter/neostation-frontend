@@ -21,3 +21,6 @@
 
 # Fix for missing Play Core classes referenced by Flutter engine
 -dontwarn com.google.android.play.core.**
+
+# The built-in emulator's native code looks these classes up by name.
+-keep class com.swordfish.libretrodroid.** { *; }

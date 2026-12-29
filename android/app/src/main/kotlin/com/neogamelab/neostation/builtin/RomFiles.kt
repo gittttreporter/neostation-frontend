@@ -1,0 +1,61 @@
+package com.neogamelab.neostation.builtin
+
+import android.content.Context
+import android.net.Uri
+import android.provider.OpenableColumns
+import java.io.File
+import java.io.IOException
+import java.io.InputStream
+import java.util.zip.ZipInputStream
+
+/** A ROM copied into the cache, where a core can open it by path. */
+internal class LoadedRom(val file: File, val saveName: String)
+
+internal object RomFiles {
+    /** Copies the ROM at [location] (content URI, file URI or path). Call off the main thread. */
+    fun load(context: Context, location: String, extensions: Set<String>): LoadedRom {
+        val uri = if (location.startsWith("/")) Uri.fromFile(File(location)) else Uri.parse(location)
+        val name = displayName(context, uri)
+        val extension = name.substringAfterLast('.', "").lowercase()
+        val dir = File(context.cacheDir, "builtin").apply { mkdirs() }
+        dir.listFiles()?.forEach { it.delete() }
+
+        val input = context.contentResolver.openInputStream(uri)
+            ?: throw IOException("Cannot open $name")
+        val file = input.use {
+            when (extension) {
+                "zip" -> unzip(it, dir, extensions)
+                in extensions -> copy(it, File(dir, "rom.$extension"))
+                else -> throw IOException("Unsupported file type: .$extension")
+            }
+        }
+        return LoadedRom(file, name.substringBeforeLast('.'))
+    }
+
+    private fun unzip(input: InputStream, dir: File, extensions: Set<String>): File {
+        val zip = ZipInputStream(input)
+        while (true) {
+            val entry = zip.nextEntry ?: break
+            val extension = entry.name.substringAfterLast('.', "").lowercase()
+            // The entry's own name is never used as a path.
+            if (!entry.isDirectory && extension in extensions) {
+                return copy(zip, File(dir, "rom.$extension"))
+            }
+        }
+        throw IOException("No playable ROM in the zip file")
+    }
+
+    private fun copy(input: InputStream, target: File): File {
+        target.outputStream().use { input.copyTo(it) }
+        return target
+    }
+
+    private fun displayName(context: Context, uri: Uri): String {
+        if (uri.scheme == "content") {
+            context.contentResolver
+                .query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { if (it.moveToFirst()) return it.getString(0) }
+        }
+        return uri.lastPathSegment?.substringAfterLast('/') ?: "rom"
+    }
+}

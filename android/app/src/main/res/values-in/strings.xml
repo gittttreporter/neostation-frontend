@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_resume">Lanjutkan</string>
+    <string name="builtin_save_state">Simpan state</string>
+    <string name="builtin_load_state">Muat state</string>
+    <string name="builtin_quit">Keluar dari game</string>
+    <string name="builtin_state_saved">State tersimpan</string>
+    <string name="builtin_state_failed">State gagal</string>
+    <string name="builtin_failed">Tidak dapat menjalankan game: %1$s</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_resume">继续</string>
+    <string name="builtin_save_state">保存即时存档</string>
+    <string name="builtin_load_state">读取即时存档</string>
+    <string name="builtin_quit">退出游戏</string>
+    <string name="builtin_state_saved">即时存档已保存</string>
+    <string name="builtin_state_failed">即时存档操作失败</string>
+    <string name="builtin_failed">无法运行游戏:%1$s</string>
+</resources>

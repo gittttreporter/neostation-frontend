@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builtin_resume">再開</string>
+    <string name="builtin_save_state">ステートセーブ</string>
+    <string name="builtin_load_state">ステートロード</string>
+    <string name="builtin_quit">ゲームを終了</string>
+    <string name="builtin_state_saved">ステートを保存しました</string>
+    <string name="builtin_state_failed">ステートの処理に失敗しました</string>
+    <string name="builtin_failed">ゲームを実行できません: %1$s</string>
+</resources>
