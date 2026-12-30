@@ -187,10 +187,10 @@
       "default_standalone": true,
       "unique_id": "sg1k.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx\" --es SYSTEM \"sg1k\" --es EXT \"bin,cas,col,dsk,gg,mx1,mx2,ri,rom,sc,sg,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx\" --es SYSTEM \"sg1k\" --es EXT \"bin,cas,col,dsk,gg,mx1,mx2,ri,rom,sc,sg,sms\" --es RA \"33\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -198,10 +198,10 @@
       "name": "Built-in: Genesis Plus GX Wide",
       "unique_id": "sg1k.com.neogamelab.neostation.genesis_plus_gx_wide",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx_wide\" --es SYSTEM \"sg1k\" --es EXT \"bin,cas,col,dsk,gg,mx1,mx2,ri,rom,sc,sg,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx_wide\" --es SYSTEM \"sg1k\" --es EXT \"bin,cas,col,dsk,gg,mx1,mx2,ri,rom,sc,sg,sms\" --es RA \"33\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -209,10 +209,10 @@
       "name": "Built-in: gearsystem",
       "unique_id": "sg1k.com.neogamelab.neostation.gearsystem",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gearsystem\" --es SYSTEM \"sg1k\" --es EXT \"bin,cas,col,dsk,gg,mx1,mx2,ri,rom,sc,sg,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gearsystem\" --es SYSTEM \"sg1k\" --es EXT \"bin,cas,col,dsk,gg,mx1,mx2,ri,rom,sc,sg,sms\" --es RA \"33\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -220,10 +220,10 @@
       "name": "Built-in: bluemsx",
       "unique_id": "sg1k.com.neogamelab.neostation.bluemsx",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bluemsx\" --es SYSTEM \"sg1k\" --es EXT \"bin,cas,col,dsk,gg,mx1,mx2,ri,rom,sc,sg,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bluemsx\" --es SYSTEM \"sg1k\" --es EXT \"bin,cas,col,dsk,gg,mx1,mx2,ri,rom,sc,sg,sms\" --es RA \"33\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -231,10 +231,10 @@
       "name": "Built-in: BlastEm",
       "unique_id": "sg1k.com.neogamelab.neostation.blastem",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"blastem\" --es SYSTEM \"sg1k\" --es EXT \"bin,cas,col,dsk,gg,mx1,mx2,ri,rom,sc,sg,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"blastem\" --es SYSTEM \"sg1k\" --es EXT \"bin,cas,col,dsk,gg,mx1,mx2,ri,rom,sc,sg,sms\" --es RA \"33\" --activity-clear-task --activity-clear-top"
         }
       }
     }

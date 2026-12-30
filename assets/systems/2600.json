@@ -108,10 +108,10 @@
       "default_standalone": true,
       "unique_id": "2600.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"stella\" --es SYSTEM \"2600\" --es EXT \"a26,bin\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"stella\" --es SYSTEM \"2600\" --es EXT \"a26,bin\" --es RA \"25\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -119,10 +119,10 @@
       "name": "Built-in: Stella2014",
       "unique_id": "2600.com.neogamelab.neostation.stella2014",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"stella2014\" --es SYSTEM \"2600\" --es EXT \"a26,bin\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"stella2014\" --es SYSTEM \"2600\" --es EXT \"a26,bin\" --es RA \"25\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -130,10 +130,10 @@
       "name": "Built-in: Stella2023",
       "unique_id": "2600.com.neogamelab.neostation.stella2023",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"stella2023\" --es SYSTEM \"2600\" --es EXT \"a26,bin\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"stella2023\" --es SYSTEM \"2600\" --es EXT \"a26,bin\" --es RA \"25\" --activity-clear-task --activity-clear-top"
         }
       }
     }

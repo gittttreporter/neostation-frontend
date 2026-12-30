@@ -77,7 +77,7 @@ flutter {
 }
 
 dependencies {
-    implementation("com.github.Swordfish90:LibretroDroid:ff29deb25")
+    implementation(project(":libretrodroid"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     // 7z ROMs in the built-in emulator. Newer releases need Android 8.
     implementation("org.apache.commons:commons-compress:1.21")

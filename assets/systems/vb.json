@@ -114,10 +114,10 @@
       "default_standalone": true,
       "unique_id": "vb.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_vb\" --es SYSTEM \"vb\" --es EXT \"bin,vb,vboy\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_vb\" --es SYSTEM \"vb\" --es EXT \"bin,vb,vboy\" --es RA \"28\" --activity-clear-task --activity-clear-top"
         }
       }
     }

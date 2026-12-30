@@ -562,10 +562,10 @@
       "default_standalone": true,
       "unique_id": "snes-hacks.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -573,10 +573,10 @@
       "name": "Built-in: Beetle Supafaust",
       "unique_id": "snes-hacks.com.neogamelab.neostation.mednafen_supafaust",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_supafaust\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_supafaust\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -584,10 +584,10 @@
       "name": "Built-in: Beetle SNES",
       "unique_id": "snes-hacks.com.neogamelab.neostation.mednafen_snes",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_snes\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_snes\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -595,10 +595,10 @@
       "name": "Built-in: Snes9x 2002",
       "unique_id": "snes-hacks.com.neogamelab.neostation.snes9x2002",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x2002\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x2002\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -606,10 +606,10 @@
       "name": "Built-in: Snes9x 2005 Plus",
       "unique_id": "snes-hacks.com.neogamelab.neostation.snes9x2005_plus",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x2005_plus\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x2005_plus\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -617,10 +617,10 @@
       "name": "Built-in: Snes9x 2005",
       "unique_id": "snes-hacks.com.neogamelab.neostation.snes9x2005",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x2005\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x2005\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -628,10 +628,10 @@
       "name": "Built-in: Snes9x 2010",
       "unique_id": "snes-hacks.com.neogamelab.neostation.snes9x2010",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x2010\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x2010\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -639,10 +639,10 @@
       "name": "Built-in: bsnes 2014 Accuracy",
       "unique_id": "snes-hacks.com.neogamelab.neostation.bsnes2014_accuracy",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes2014_accuracy\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes2014_accuracy\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -650,10 +650,10 @@
       "name": "Built-in: bsnes 2014 Balanced",
       "unique_id": "snes-hacks.com.neogamelab.neostation.bsnes2014_balanced",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes2014_balanced\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes2014_balanced\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -661,10 +661,10 @@
       "name": "Built-in: bsnes 2014 Performance",
       "unique_id": "snes-hacks.com.neogamelab.neostation.bsnes2014_performance",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes2014_performance\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes2014_performance\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -672,10 +672,10 @@
       "name": "Built-in: bsnes C++98",
       "unique_id": "snes-hacks.com.neogamelab.neostation.bsnes_cplusplus98",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes_cplusplus98\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes_cplusplus98\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -683,10 +683,10 @@
       "name": "Built-in: bsnes",
       "unique_id": "snes-hacks.com.neogamelab.neostation.bsnes",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -694,10 +694,10 @@
       "name": "Built-in: bsnes HD Beta",
       "unique_id": "snes-hacks.com.neogamelab.neostation.bsnes_hd_beta",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes_hd_beta\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes_hd_beta\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -705,10 +705,10 @@
       "name": "Built-in: bsnes Mercury Accuracy",
       "unique_id": "snes-hacks.com.neogamelab.neostation.bsnes_mercury_accuracy",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes_mercury_accuracy\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes_mercury_accuracy\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -716,10 +716,10 @@
       "name": "Built-in: bsnes Mercury Balanced",
       "unique_id": "snes-hacks.com.neogamelab.neostation.bsnes_mercury_balanced",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes_mercury_balanced\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes_mercury_balanced\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -727,10 +727,10 @@
       "name": "Built-in: bsnes Mercury Performance",
       "unique_id": "snes-hacks.com.neogamelab.neostation.bsnes_mercury_performance",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes_mercury_performance\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes_mercury_performance\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -738,10 +738,10 @@
       "name": "Built-in: Mesen-S",
       "unique_id": "snes-hacks.com.neogamelab.neostation.mesen-s",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mesen-s\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mesen-s\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -749,10 +749,10 @@
       "name": "Built-in: bsnes-jg",
       "unique_id": "snes-hacks.com.neogamelab.neostation.bsnes-jg",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes-jg\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes-jg\" --es SYSTEM \"snes-hacks\" --es EXT \"bml,bs,bsx,dx2,fig,gb,gbc,gd3,gd7,rom,sfc,smc,st,swc\" --es RA \"3\" --activity-clear-task --activity-clear-top"
         }
       }
     }

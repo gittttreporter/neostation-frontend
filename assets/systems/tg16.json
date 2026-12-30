@@ -168,10 +168,10 @@
       "default_standalone": true,
       "unique_id": "tg16.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_supergrafx\" --es SYSTEM \"tg16\" --es EXT \"pce,sgx\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_supergrafx\" --es SYSTEM \"tg16\" --es EXT \"pce,sgx\" --es RA \"8\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -179,10 +179,10 @@
       "name": "Built-in: Beetle PCE Fast",
       "unique_id": "tg16.com.neogamelab.neostation.mednafen_pce_fast",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_pce_fast\" --es SYSTEM \"tg16\" --es EXT \"pce,sgx\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_pce_fast\" --es SYSTEM \"tg16\" --es EXT \"pce,sgx\" --es RA \"8\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -190,10 +190,10 @@
       "name": "Built-in: Beetle PCE",
       "unique_id": "tg16.com.neogamelab.neostation.mednafen_pce",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_pce\" --es SYSTEM \"tg16\" --es EXT \"pce,sgx\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_pce\" --es SYSTEM \"tg16\" --es EXT \"pce,sgx\" --es RA \"8\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -201,10 +201,10 @@
       "name": "Built-in: Geargrafx",
       "unique_id": "tg16.com.neogamelab.neostation.geargrafx",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"geargrafx\" --es SYSTEM \"tg16\" --es EXT \"pce,sgx\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"geargrafx\" --es SYSTEM \"tg16\" --es EXT \"pce,sgx\" --es RA \"8\" --activity-clear-task --activity-clear-top"
         }
       }
     }

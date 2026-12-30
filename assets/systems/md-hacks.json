@@ -225,10 +225,10 @@
       "default_standalone": true,
       "unique_id": "md-hacks.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx\" --es SYSTEM \"md-hacks\" --es EXT \"32x,68k,bin,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx\" --es SYSTEM \"md-hacks\" --es EXT \"32x,68k,bin,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"1\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -236,10 +236,10 @@
       "name": "Built-in: Genesis Plus GX Wide",
       "unique_id": "md-hacks.com.neogamelab.neostation.genesis_plus_gx_wide",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx_wide\" --es SYSTEM \"md-hacks\" --es EXT \"32x,68k,bin,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx_wide\" --es SYSTEM \"md-hacks\" --es EXT \"32x,68k,bin,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"1\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -247,10 +247,10 @@
       "name": "Built-in: PicoDrive",
       "unique_id": "md-hacks.com.neogamelab.neostation.picodrive",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"picodrive\" --es SYSTEM \"md-hacks\" --es EXT \"32x,68k,bin,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"picodrive\" --es SYSTEM \"md-hacks\" --es EXT \"32x,68k,bin,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"1\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -258,10 +258,10 @@
       "name": "Built-in: BlastEm",
       "unique_id": "md-hacks.com.neogamelab.neostation.blastem",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"blastem\" --es SYSTEM \"md-hacks\" --es EXT \"32x,68k,bin,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"blastem\" --es SYSTEM \"md-hacks\" --es EXT \"32x,68k,bin,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"1\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -269,10 +269,10 @@
       "name": "Built-in: ClownMDEmu",
       "unique_id": "md-hacks.com.neogamelab.neostation.clownmdemu",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"clownmdemu\" --es SYSTEM \"md-hacks\" --es EXT \"32x,68k,bin,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"clownmdemu\" --es SYSTEM \"md-hacks\" --es EXT \"32x,68k,bin,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"1\" --activity-clear-task --activity-clear-top"
         }
       }
     }

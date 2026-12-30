@@ -293,10 +293,10 @@
       "default_standalone": true,
       "unique_id": "gba-hacks.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mgba\" --es SYSTEM \"gba-hacks\" --es EXT \"agb,bin,cgb,dmg,gb,gba,gbc,gbz,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mgba\" --es SYSTEM \"gba-hacks\" --es EXT \"agb,bin,cgb,dmg,gb,gba,gbc,gbz,sgb\" --es RA \"5\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -304,10 +304,10 @@
       "name": "Built-in: VBA Next",
       "unique_id": "gba-hacks.com.neogamelab.neostation.vba_next",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"vba_next\" --es SYSTEM \"gba-hacks\" --es EXT \"agb,bin,cgb,dmg,gb,gba,gbc,gbz,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"vba_next\" --es SYSTEM \"gba-hacks\" --es EXT \"agb,bin,cgb,dmg,gb,gba,gbc,gbz,sgb\" --es RA \"5\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -315,10 +315,10 @@
       "name": "Built-in: VBA-M",
       "unique_id": "gba-hacks.com.neogamelab.neostation.vbam",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"vbam\" --es SYSTEM \"gba-hacks\" --es EXT \"agb,bin,cgb,dmg,gb,gba,gbc,gbz,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"vbam\" --es SYSTEM \"gba-hacks\" --es EXT \"agb,bin,cgb,dmg,gb,gba,gbc,gbz,sgb\" --es RA \"5\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -326,10 +326,10 @@
       "name": "Built-in: Meteor",
       "unique_id": "gba-hacks.com.neogamelab.neostation.meteor",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"meteor\" --es SYSTEM \"gba-hacks\" --es EXT \"agb,bin,cgb,dmg,gb,gba,gbc,gbz,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"meteor\" --es SYSTEM \"gba-hacks\" --es EXT \"agb,bin,cgb,dmg,gb,gba,gbc,gbz,sgb\" --es RA \"5\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -337,10 +337,10 @@
       "name": "Built-in: gpSP",
       "unique_id": "gba-hacks.com.neogamelab.neostation.gpsp",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gpsp\" --es SYSTEM \"gba-hacks\" --es EXT \"agb,bin,cgb,dmg,gb,gba,gbc,gbz,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gpsp\" --es SYSTEM \"gba-hacks\" --es EXT \"agb,bin,cgb,dmg,gb,gba,gbc,gbz,sgb\" --es RA \"5\" --activity-clear-task --activity-clear-top"
         }
       }
     }

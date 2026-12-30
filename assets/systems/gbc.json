@@ -390,10 +390,10 @@
       "default_standalone": true,
       "unique_id": "gbc.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gambatte\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gambatte\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -401,10 +401,10 @@
       "name": "Built-in: mGBA",
       "unique_id": "gbc.com.neogamelab.neostation.mgba",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mgba\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mgba\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -412,10 +412,10 @@
       "name": "Built-in: SameBoy",
       "unique_id": "gbc.com.neogamelab.neostation.sameboy",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"sameboy\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"sameboy\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -423,10 +423,10 @@
       "name": "Built-in: Gearboy",
       "unique_id": "gbc.com.neogamelab.neostation.gearboy",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gearboy\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gearboy\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -434,10 +434,10 @@
       "name": "Built-in: TGB Dual",
       "unique_id": "gbc.com.neogamelab.neostation.tgbdual",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"tgbdual\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"tgbdual\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -445,10 +445,10 @@
       "name": "Built-in: DoubleCherryGB",
       "unique_id": "gbc.com.neogamelab.neostation.DoubleCherryGB",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"DoubleCherryGB\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"DoubleCherryGB\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -456,10 +456,10 @@
       "name": "Built-in: Mesen-S",
       "unique_id": "gbc.com.neogamelab.neostation.mesen-s",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mesen-s\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mesen-s\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -467,10 +467,10 @@
       "name": "Built-in: VBA-M",
       "unique_id": "gbc.com.neogamelab.neostation.vbam",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"vbam\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"vbam\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -478,10 +478,10 @@
       "name": "Built-in: Bsnes",
       "unique_id": "gbc.com.neogamelab.neostation.bsnes",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -489,10 +489,10 @@
       "name": "Built-in: fixGB",
       "unique_id": "gbc.com.neogamelab.neostation.fixgb",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fixgb\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fixgb\" --es SYSTEM \"gbc\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
     }

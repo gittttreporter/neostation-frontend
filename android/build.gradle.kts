@@ -2,10 +2,6 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        // Only for LibretroDroid, the built-in emulator's engine.
-        maven("https://jitpack.io") {
-            content { includeGroup("com.github.Swordfish90") }
-        }
     }
 }
 

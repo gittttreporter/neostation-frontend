@@ -7,4 +7,14 @@
     <string name="builtin_state_saved">Состояние сохранено</string>
     <string name="builtin_state_failed">Ошибка сохранения состояния</string>
     <string name="builtin_failed">Не удалось запустить игру: %1$s</string>
+    <string name="builtin_achievements">RetroAchievements</string>
+    <string name="builtin_ra_signed_in">Вы вошли как %1$s</string>
+    <string name="builtin_ra_sign_out">Выйти</string>
+    <string name="builtin_ra_username">Имя пользователя</string>
+    <string name="builtin_ra_password">Пароль</string>
+    <string name="builtin_ra_sign_in">Войти</string>
+    <string name="builtin_ra_progress">%1$s: достижений %2$d из %3$d</string>
+    <string name="builtin_ra_unlocked">Достижение получено: %1$s (%2$d)</string>
+    <string name="builtin_ra_completed">Все достижения получены: %1$s</string>
+    <string name="builtin_ra_failed">RetroAchievements: %1$s</string>
 </resources>

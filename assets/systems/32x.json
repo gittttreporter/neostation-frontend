@@ -101,10 +101,10 @@
       "default_standalone": true,
       "unique_id": "32x.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"picodrive\" --es SYSTEM \"32x\" --es EXT \"32x,68k,bin,gen,gg,md,pco,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"picodrive\" --es SYSTEM \"32x\" --es EXT \"32x,68k,bin,gen,gg,md,pco,sgd,smd,sms\" --es RA \"10\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -112,10 +112,10 @@
       "name": "Built-in: BlastEm",
       "unique_id": "32x.com.neogamelab.neostation.blastem",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"blastem\" --es SYSTEM \"32x\" --es EXT \"32x,68k,bin,gen,gg,md,pco,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"blastem\" --es SYSTEM \"32x\" --es EXT \"32x,68k,bin,gen,gg,md,pco,sgd,smd,sms\" --es RA \"10\" --activity-clear-task --activity-clear-top"
         }
       }
     }

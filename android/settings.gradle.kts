@@ -24,3 +24,5 @@ plugins {
 }
 
 include(":app")
+// The built-in emulator's engine.
+include(":libretrodroid")

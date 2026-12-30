@@ -234,10 +234,10 @@
       "default_standalone": true,
       "unique_id": "sms.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"11\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -245,10 +245,10 @@
       "name": "Built-in: Genesis Plus GX Wide",
       "unique_id": "sms.com.neogamelab.neostation.genesis_plus_gx_wide",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx_wide\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx_wide\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"11\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -256,10 +256,10 @@
       "name": "Built-in: SMS Plus",
       "unique_id": "sms.com.neogamelab.neostation.smsplus",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"smsplus\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"smsplus\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"11\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -267,10 +267,10 @@
       "name": "Built-in: PicoDrive",
       "unique_id": "sms.com.neogamelab.neostation.picodrive",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"picodrive\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"picodrive\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"11\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -278,10 +278,10 @@
       "name": "Built-in: Gearsystem",
       "unique_id": "sms.com.neogamelab.neostation.gearsystem",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gearsystem\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gearsystem\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"11\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -289,10 +289,10 @@
       "name": "Built-in: BlastEm",
       "unique_id": "sms.com.neogamelab.neostation.blastem",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"blastem\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"blastem\" --es SYSTEM \"sms\" --es EXT \"32x,68k,bin,col,gen,gg,md,mdx,pco,sg,sgd,smd,sms\" --es RA \"11\" --activity-clear-task --activity-clear-top"
         }
       }
     }

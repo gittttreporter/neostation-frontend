@@ -56,10 +56,10 @@
       "default_standalone": true,
       "unique_id": "tic80.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"tic80\" --es SYSTEM \"tic80\" --es EXT \"tic\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"tic80\" --es SYSTEM \"tic80\" --es EXT \"tic\" --es RA \"65\" --activity-clear-task --activity-clear-top"
         }
       }
     }

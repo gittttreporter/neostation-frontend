@@ -121,10 +121,10 @@
       "default_standalone": true,
       "unique_id": "ngp.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_ngp\" --es SYSTEM \"ngp\" --es EXT \"ngp,ngc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_ngp\" --es SYSTEM \"ngp\" --es EXT \"ngp,ngc\" --es RA \"14\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -132,10 +132,10 @@
       "name": "Built-in: RACE",
       "unique_id": "ngp.com.neogamelab.neostation.race",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"race\" --es SYSTEM \"ngp\" --es EXT \"ngp,ngc\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"race\" --es SYSTEM \"ngp\" --es EXT \"ngp,ngc\" --es RA \"14\" --activity-clear-task --activity-clear-top"
         }
       }
     }

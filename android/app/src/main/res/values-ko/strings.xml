@@ -7,4 +7,14 @@
     <string name="builtin_state_saved">상태를 저장했습니다</string>
     <string name="builtin_state_failed">상태 저장 작업에 실패했습니다</string>
     <string name="builtin_failed">게임을 실행할 수 없습니다: %1$s</string>
+    <string name="builtin_achievements">RetroAchievements</string>
+    <string name="builtin_ra_signed_in">%1$s 계정으로 로그인됨</string>
+    <string name="builtin_ra_sign_out">로그아웃</string>
+    <string name="builtin_ra_username">사용자 이름</string>
+    <string name="builtin_ra_password">비밀번호</string>
+    <string name="builtin_ra_sign_in">로그인</string>
+    <string name="builtin_ra_progress">%1$s: 도전 과제 %3$d개 중 %2$d개</string>
+    <string name="builtin_ra_unlocked">도전 과제 달성: %1$s (%2$d)</string>
+    <string name="builtin_ra_completed">모든 도전 과제 달성: %1$s</string>
+    <string name="builtin_ra_failed">RetroAchievements: %1$s</string>
 </resources>

@@ -82,10 +82,10 @@
       "default_standalone": true,
       "unique_id": "ard.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"ardens\" --es SYSTEM \"ard\" --es EXT \"hex,arduboy\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"ardens\" --es SYSTEM \"ard\" --es EXT \"hex,arduboy\" --es RA \"71\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -93,10 +93,10 @@
       "name": "Built-in: Arduous",
       "unique_id": "ard.com.neogamelab.neostation.arduous",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"arduous\" --es SYSTEM \"ard\" --es EXT \"hex,arduboy\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"arduous\" --es SYSTEM \"ard\" --es EXT \"hex,arduboy\" --es RA \"71\" --activity-clear-task --activity-clear-top"
         }
       }
     }

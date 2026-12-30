@@ -35,7 +35,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 /**
  * Plays a game inside NeoStation with LibretroDroid, the engine behind Lemuroid.
  * Launched like any other emulator, with the extras ROM, CORE,
- * SYSTEM and EXT (the file types the system's cores open, comma separated).
+ * SYSTEM, EXT (the file types the system's cores open, comma separated) and,
+ * for systems with achievements, RA (the RetroAchievements console id).
  */
 class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private val scope = MainScope()
@@ -47,6 +48,8 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private var isPsp = false
     private var extensions = emptySet<String>()
     private var menu: AlertDialog? = null
+    private var achievements: AchievementsController? = null
+    private var romPath: String? = null
     private val held = mutableSetOf<Int>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -108,6 +111,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                     core.obtain(applicationContext)
                 }
                 val (game, saveName) = withContext(Dispatchers.IO) { openGame(core, location) }
+                romPath = (game as? SessionConfig.GameSource.Path)?.path
                 sramFile = File(saves, "$saveName.srm")
                 stateFile = File(saves, "$saveName.${core.name}.state")
 
@@ -131,7 +135,10 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                 attachIfReady()
                 LibretroDroidSession.state.collect { state ->
                     when (state) {
-                        is SessionState.Ready -> if (resumed) LibretroDroidSession.start()
+                        is SessionState.Ready -> {
+                            startAchievements()
+                            if (resumed) LibretroDroidSession.start()
+                        }
                         is SessionState.Failed -> fail(state.error)
                         else -> Unit
                     }
@@ -142,6 +149,13 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                 fail(e)
             }
         }
+    }
+
+    private fun startAchievements() {
+        val console = intent.getStringExtra("RA")?.toIntOrNull() ?: return
+        val path = romPath ?: return
+        if (achievements != null) return
+        achievements = AchievementsController(this, scope, console).also { it.start(path) }
     }
 
     /** The game as the engine takes it, and the name its saves go under. */
@@ -200,6 +214,9 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         scope.cancel()
         if (owner !== this) return
         detach()
+        // Before the core it reads from goes away.
+        achievements?.close()
+        achievements = null
         if (sessionCreated) LibretroDroidSession.destroy()
         sessionCreated = false
         owner = null
@@ -233,6 +250,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                 Log.e(TAG, "Loading the state failed", e)
                 false
             }
+            if (loaded) achievements?.onStateLoaded()
             if (!loaded) toast(getString(R.string.builtin_state_failed))
         }
     }
@@ -252,25 +270,33 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         held.forEach { LibretroDroidSession.sendKeyEvent(KeyEvent.ACTION_UP, it) }
         held.clear()
         LibretroDroidSession.stop()
-        val items = arrayOf(
-            getString(R.string.builtin_resume),
-            getString(R.string.builtin_save_state),
-            getString(R.string.builtin_load_state),
-            getString(R.string.builtin_quit),
+        val items = mutableListOf<Pair<Int, () -> Unit>>(
+            R.string.builtin_resume to {},
+            R.string.builtin_save_state to ::saveState,
+            R.string.builtin_load_state to ::loadState,
         )
+        var openingAccount = false
+        achievements?.let { controller ->
+            items.add(
+                R.string.builtin_achievements to {
+                    openingAccount = true
+                    controller.showAccount(::resumeGame)
+                },
+            )
+        }
+        items.add(R.string.builtin_quit to ::finish)
         menu = AlertDialog.Builder(this)
-            .setItems(items) { _, which ->
-                when (which) {
-                    1 -> saveState()
-                    2 -> loadState()
-                    3 -> finish()
-                }
+            .setItems(items.map { getString(it.first) }.toTypedArray()) { _, which ->
+                items[which].second()
             }
-            .setOnDismissListener {
-                if (resumed && !isFinishing && isReady) LibretroDroidSession.start()
-                hideSystemBars()
-            }
+            // The account dialog resumes the game itself when it closes.
+            .setOnDismissListener { if (!openingAccount) resumeGame() }
             .show()
+    }
+
+    private fun resumeGame() {
+        if (resumed && !isFinishing && isReady) LibretroDroidSession.start()
+        hideSystemBars()
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {

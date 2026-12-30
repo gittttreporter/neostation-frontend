@@ -223,10 +223,10 @@
       "default_standalone": true,
       "unique_id": "nes.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fceumm\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fceumm\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --es RA \"7\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -234,10 +234,10 @@
       "name": "Built-in: Nestopia",
       "unique_id": "nes.com.neogamelab.neostation.nestopia",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"nestopia\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"nestopia\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --es RA \"7\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -245,10 +245,10 @@
       "name": "Built-in: Mesen",
       "unique_id": "nes.com.neogamelab.neostation.mesen",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mesen\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mesen\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --es RA \"7\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -256,10 +256,10 @@
       "name": "Built-in: QuickNES",
       "unique_id": "nes.com.neogamelab.neostation.quicknes",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"quicknes\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"quicknes\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --es RA \"7\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -267,10 +267,10 @@
       "name": "Built-in: fixNES",
       "unique_id": "nes.com.neogamelab.neostation.fixnes",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fixnes\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fixnes\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --es RA \"7\" --activity-clear-task --activity-clear-top"
         }
       }
     }

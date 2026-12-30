@@ -65,10 +65,10 @@
       "default_standalone": true,
       "unique_id": "7800.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": false,
+      "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"prosystem\" --es SYSTEM \"7800\" --es EXT \"a78,bin\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"prosystem\" --es SYSTEM \"7800\" --es EXT \"a78,bin\" --es RA \"51\" --activity-clear-task --activity-clear-top"
         }
       }
     }

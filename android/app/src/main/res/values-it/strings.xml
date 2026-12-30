@@ -7,4 +7,14 @@
     <string name="builtin_state_saved">Stato salvato</string>
     <string name="builtin_state_failed">Errore nello stato salvato</string>
     <string name="builtin_failed">Impossibile avviare il gioco: %1$s</string>
+    <string name="builtin_achievements">RetroAchievements</string>
+    <string name="builtin_ra_signed_in">Accesso eseguito come %1$s</string>
+    <string name="builtin_ra_sign_out">Esci</string>
+    <string name="builtin_ra_username">Nome utente</string>
+    <string name="builtin_ra_password">Password</string>
+    <string name="builtin_ra_sign_in">Accedi</string>
+    <string name="builtin_ra_progress">%1$s: %2$d obiettivi su %3$d</string>
+    <string name="builtin_ra_unlocked">Obiettivo sbloccato: %1$s (%2$d)</string>
+    <string name="builtin_ra_completed">Tutti gli obiettivi ottenuti: %1$s</string>
+    <string name="builtin_ra_failed">RetroAchievements: %1$s</string>
 </resources>

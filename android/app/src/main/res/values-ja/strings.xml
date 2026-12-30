@@ -7,4 +7,14 @@
     <string name="builtin_state_saved">ステートを保存しました</string>
     <string name="builtin_state_failed">ステートの処理に失敗しました</string>
     <string name="builtin_failed">ゲームを実行できません: %1$s</string>
+    <string name="builtin_achievements">RetroAchievements</string>
+    <string name="builtin_ra_signed_in">%1$s でログイン中</string>
+    <string name="builtin_ra_sign_out">ログアウト</string>
+    <string name="builtin_ra_username">ユーザー名</string>
+    <string name="builtin_ra_password">パスワード</string>
+    <string name="builtin_ra_sign_in">ログイン</string>
+    <string name="builtin_ra_progress">%1$s: 実績 %2$d / %3$d</string>
+    <string name="builtin_ra_unlocked">実績を解除: %1$s (%2$d)</string>
+    <string name="builtin_ra_completed">全実績を達成: %1$s</string>
+    <string name="builtin_ra_failed">RetroAchievements: %1$s</string>
 </resources>

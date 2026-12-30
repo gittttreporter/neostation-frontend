@@ -7,4 +7,14 @@
     <string name="builtin_state_saved">État sauvegardé</string>
     <string name="builtin_state_failed">Échec de la sauvegarde d\'état</string>
     <string name="builtin_failed">Impossible de lancer le jeu : %1$s</string>
+    <string name="builtin_achievements">RetroAchievements</string>
+    <string name="builtin_ra_signed_in">Connecté en tant que %1$s</string>
+    <string name="builtin_ra_sign_out">Se déconnecter</string>
+    <string name="builtin_ra_username">Nom d\'utilisateur</string>
+    <string name="builtin_ra_password">Mot de passe</string>
+    <string name="builtin_ra_sign_in">Se connecter</string>
+    <string name="builtin_ra_progress">%1$s : %2$d succès sur %3$d</string>
+    <string name="builtin_ra_unlocked">Succès débloqué : %1$s (%2$d)</string>
+    <string name="builtin_ra_completed">Tous les succès obtenus : %1$s</string>
+    <string name="builtin_ra_failed">RetroAchievements : %1$s</string>
 </resources>
