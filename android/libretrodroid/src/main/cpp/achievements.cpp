@@ -4,6 +4,7 @@
 #include <cstring>
 #include <vector>
 
+#include "discreader.h"
 #include "environment.h"
 #include "libretrodroid.h"
 
@@ -65,6 +66,7 @@ void Achievements::destroy(JNIEnv* env) {
     client = nullptr;
     rc_libretro_memory_destroy(&regions);
     consoleId = 0;
+    loadPending = false;
     if (listener != nullptr) env->DeleteGlobalRef(listener);
     listener = nullptr;
 }
@@ -86,19 +88,35 @@ void Achievements::logout() {
     if (client != nullptr) rc_client_logout(client);
 }
 
-void Achievements::loadGame(uint32_t console, const std::string& path) {
+void Achievements::loadGame(uint32_t console, const std::string& path, int fd) {
     std::lock_guard<std::recursive_mutex> lock(mutex);
     if (client == nullptr) return;
     consoleId = console;
+    gamePath = path;
+    if (fd >= 0) {
+        rc_hash_callbacks_t callbacks = discReaderCallbacks(fd);
+        rc_client_set_hash_callbacks(client, &callbacks);
+    }
+    loadPending = true;
+    framesWaited = 0;
+    tryLoad(false);
+}
 
+void Achievements::tryLoad(bool force) {
     const auto& descriptors = Environment::getInstance().getMemoryDescriptors();
+    rc_libretro_core_memory_info_t ram{};
+    coreMemory(RETRO_MEMORY_SYSTEM_RAM, &ram);
+    // Some cores (PSP) only have memory once the game has booted.
+    if (!force && ram.data == nullptr && descriptors.empty()) return;
+    loadPending = false;
+
     struct retro_memory_map map{};
     map.descriptors = descriptors.data();
     map.num_descriptors = static_cast<unsigned>(descriptors.size());
     rc_libretro_memory_destroy(&regions);
-    rc_libretro_memory_init(&regions, descriptors.empty() ? nullptr : &map, coreMemory, console);
+    rc_libretro_memory_init(&regions, descriptors.empty() ? nullptr : &map, coreMemory, consoleId);
 
-    rc_client_begin_identify_and_load_game(client, console, path.c_str(), nullptr, 0,
+    rc_client_begin_identify_and_load_game(client, consoleId, gamePath.c_str(), nullptr, 0,
                                            onGameLoaded, nullptr);
 }
 
@@ -118,7 +136,9 @@ void Achievements::respond(long id, const std::string& body, int status) {
 
 void Achievements::frame() {
     std::lock_guard<std::recursive_mutex> lock(mutex);
-    if (client != nullptr) rc_client_do_frame(client);
+    if (client == nullptr) return;
+    if (loadPending) tryLoad(++framesWaited >= 600);
+    rc_client_do_frame(client);
 }
 
 void Achievements::reset() {
@@ -225,8 +245,8 @@ ACHIEVEMENTS_JNI(void, logout)(JNIEnv*, jobject) {
     Achievements::getInstance().logout();
 }
 
-ACHIEVEMENTS_JNI(void, loadGame)(JNIEnv* env, jobject, jint console, jbyteArray path) {
-    Achievements::getInstance().loadGame(static_cast<uint32_t>(console), text(env, path));
+ACHIEVEMENTS_JNI(void, loadGame)(JNIEnv* env, jobject, jint console, jbyteArray path, jint fd) {
+    Achievements::getInstance().loadGame(static_cast<uint32_t>(console), text(env, path), fd);
 }
 
 ACHIEVEMENTS_JNI(void, respond)(JNIEnv* env, jobject, jlong id, jbyteArray body, jint status) {

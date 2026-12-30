@@ -153,9 +153,25 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
 
     private fun startAchievements() {
         val console = intent.getStringExtra("RA")?.toIntOrNull() ?: return
-        val path = romPath ?: return
         if (achievements != null) return
-        achievements = AchievementsController(this, scope, console).also { it.start(path) }
+        val path = romPath
+        if (path != null) {
+            achievements = AchievementsController(this, scope, console).also { it.start(path) }
+            return
+        }
+        // A disc image is read in place, through its own descriptor.
+        val location = intent.getStringExtra("ROM") ?: return
+        val rom = try {
+            RomFiles.open(applicationContext, location, extensions)
+        } catch (e: Exception) {
+            Log.w(TAG, "No achievements: cannot reopen the game", e)
+            return
+        }
+        // A CSO is unpacked as it is read, so it is hashed as the ISO inside.
+        val type = rom.fileName.substringAfterLast('.').lowercase()
+        val name = "game." + if (type == "cso") "iso" else type
+        achievements = AchievementsController(this, scope, console)
+            .also { it.start(name, rom.descriptor) }
     }
 
     /** The game as the engine takes it, and the name its saves go under. */

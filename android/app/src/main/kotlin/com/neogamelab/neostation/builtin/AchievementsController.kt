@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
 import android.os.Build
+import android.os.ParcelFileDescriptor
 import android.text.InputType
 import android.util.Log
 import android.widget.EditText
@@ -31,13 +32,16 @@ internal class AchievementsController(
     private val prefs =
         activity.getSharedPreferences("retroachievements", Context.MODE_PRIVATE)
     private var romPath: String? = null
+    private var disc: ParcelFileDescriptor? = null
     private var userAgent = ""
     private var closed = false
 
     private val username get() = prefs.getString(USER, null)
 
-    fun start(path: String) {
+    /** [path] and [descriptor] are as for [Achievements.loadGame]; this closes the latter. */
+    fun start(path: String, descriptor: ParcelFileDescriptor? = null) {
         romPath = path
+        disc = descriptor
         Achievements.create(this)
         userAgent = "NeoStation/${version()} (Android ${Build.VERSION.RELEASE}) " +
             Achievements.userAgentClause().decodeToString()
@@ -51,6 +55,7 @@ internal class AchievementsController(
         if (closed) return
         closed = true
         Achievements.destroy()
+        disc?.close()
     }
 
     fun onStateLoaded() = Achievements.reset()
@@ -98,7 +103,7 @@ internal class AchievementsController(
 
     private fun load() {
         val path = romPath ?: return
-        Achievements.loadGame(console, path.toByteArray())
+        Achievements.loadGame(console, path.toByteArray(), disc?.fd ?: -1)
     }
 
     override fun onRequest(id: Long, url: ByteArray, postData: ByteArray?, contentType: ByteArray?) {

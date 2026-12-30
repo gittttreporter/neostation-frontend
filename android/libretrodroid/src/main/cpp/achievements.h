@@ -29,7 +29,11 @@ public:
     void loginWithPassword(const std::string& username, const std::string& password);
     void loginWithToken(const std::string& username, const std::string& token);
     void logout();
-    void loadGame(uint32_t console, const std::string& path);
+    /**
+     * Identifies the game once the core's memory is there. With [fd] >= 0 the
+     * game is read from it and [path] only names its type.
+     */
+    void loadGame(uint32_t console, const std::string& path, int fd);
     void respond(long id, const std::string& body, int status);
     /** Checks the achievements against the frame just run. */
     void frame();
@@ -46,6 +50,9 @@ private:
     static void onGameLoaded(int result, const char* error, rc_client_t* client, void* userdata);
 
     /** Calls the listener's [name]; [fill] makes its arguments. */
+    /** Starts the pending load if memory is there, or [force] is set. */
+    void tryLoad(bool force);
+
     template <typename Fill>
     void notify(const char* name, const char* signature, Fill fill);
 
@@ -55,6 +62,9 @@ private:
     rc_client_t* client = nullptr;
     rc_libretro_memory_regions_t regions{};
     uint32_t consoleId = 0;
+    std::string gamePath;
+    bool loadPending = false;
+    int framesWaited = 0;
     std::map<long, std::pair<rc_client_server_callback_t, void*>> pending;
     long nextRequest = 0;
 };

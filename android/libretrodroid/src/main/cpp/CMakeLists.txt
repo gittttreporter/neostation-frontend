@@ -117,6 +117,8 @@ add_library(libretrodroid SHARED
         microphone/microphoneinterface.cpp
         achievements.h
         achievements.cpp
+        discreader.h
+        discreader.cpp
         ${LIBRETRO_COMMON}
         ${RCHEEVOS_SOURCES}
 )
@@ -130,5 +132,6 @@ target_link_libraries(libretrodroid
                       log 
                       EGL
                       oboe
+                      z
                       GLESv3
 )

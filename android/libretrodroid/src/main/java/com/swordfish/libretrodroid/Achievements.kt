@@ -31,8 +31,12 @@ object Achievements {
 
     external fun logout()
 
-    /** Call once the engine is running the game; [path] is the ROM it was given. */
-    external fun loadGame(console: Int, path: ByteArray)
+    /**
+     * Call once the engine is running the game. [path] is the ROM file, or,
+     * for a game held as a descriptor [fd] (else -1), a name giving its type.
+     * The descriptor must stay open until [destroy].
+     */
+    external fun loadGame(console: Int, path: ByteArray, fd: Int)
 
     /** [status] is the HTTP status, or negative when the request never got one. */
     external fun respond(id: Long, body: ByteArray, status: Int)
