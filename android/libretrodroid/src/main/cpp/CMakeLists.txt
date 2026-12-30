@@ -19,7 +19,14 @@ FetchContent_Declare(rcheevos
         URL https://github.com/RetroAchievements/rcheevos/archive/1433173220a7eaede6a9ed7a18e94117be1821e0.tar.gz
         URL_HASH SHA256=da635153d2dab228f3a3ef672bae56a7a6e5f57f1aacd420133521c5d3768cec)
 
-FetchContent_MakeAvailable(oboe)
+# Reads CHD disc images, so they can be identified for achievements.
+FetchContent_Declare(libchdr
+        URL https://github.com/rtissera/libchdr/archive/72db197125ab29f1ef3bec4066884ec0e10851c8.tar.gz
+        URL_HASH SHA256=e4978b4701cba7e429789c8db51af32c8b0032f85f51c140def49556eafd867d)
+set(CHDR_WANT_TESTS OFF CACHE BOOL "" FORCE)
+set(WITH_SYSTEM_ZLIB ON CACHE BOOL "" FORCE)
+
+FetchContent_MakeAvailable(oboe libchdr)
 # These two have no CMake project of their own.
 foreach(dependency libretrocommon rcheevos)
     FetchContent_GetProperties(${dependency})
@@ -119,9 +126,14 @@ add_library(libretrodroid SHARED
         achievements.cpp
         discreader.h
         discreader.cpp
+        rewind.h
+        rewind.cpp
         ${LIBRETRO_COMMON}
         ${RCHEEVOS_SOURCES}
 )
+
+# libretro-common ships older libchdr headers, so these must be searched first.
+target_include_directories(libretrodroid BEFORE PRIVATE ${libchdr_SOURCE_DIR}/include)
 
 # Support 16k pages for Android 15
 target_link_options(libretrodroid PRIVATE "-Wl,-z,max-page-size=16384")
@@ -133,5 +145,6 @@ target_link_libraries(libretrodroid
                       EGL
                       oboe
                       z
+                      chdr-static
                       GLESv3
 )

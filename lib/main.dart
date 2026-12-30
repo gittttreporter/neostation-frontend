@@ -2,6 +2,7 @@ import 'dart:ui' show PlatformDispatcher;
 
 import 'package:neostation/widgets/brand_logo.dart';
 import 'package:neostation/services/built_in_save_folders.dart';
+import 'package:neostation/services/built_in_theme.dart';
 import 'package:neostation/services/startup_language.dart';
 import 'package:neostation/widgets/west_button_glyph.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
@@ -1409,6 +1410,7 @@ class _MyAppState extends State<MyApp> {
                       checkerboardOffscreenLayers: false,
                       showSemanticsDebugger: false,
                       builder: (context, child) {
+                        BuiltInTheme.sync(Theme.of(context));
                         return MediaQuery(
                           data: MediaQuery.of(context).copyWith(
                             textScaler: MediaQuery.of(context).textScaler.clamp(

@@ -1,14 +1,11 @@
 package com.neogamelab.neostation.builtin
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Context
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.text.InputType
 import android.util.Log
-import android.widget.EditText
-import android.widget.LinearLayout
 import android.widget.Toast
 import com.neogamelab.neostation.R
 import com.swordfish.libretrodroid.Achievements
@@ -63,42 +60,33 @@ internal class AchievementsController(
     /** The menu entry: signs in, or shows who is signed in. */
     fun showAccount(onDismiss: () -> Unit) {
         val name = username
-        val builder = AlertDialog.Builder(activity).setTitle(R.string.builtin_achievements)
+        val dialog = NeoDialog(activity, activity.getString(R.string.builtin_achievements))
         if (name != null) {
-            builder.setMessage(activity.getString(R.string.builtin_ra_signed_in, name))
-                .setPositiveButton(android.R.string.ok, null)
-                .setNegativeButton(R.string.builtin_ra_sign_out) { _, _ ->
+            dialog.message(activity.getString(R.string.builtin_ra_signed_in, name))
+                .item(activity.getString(android.R.string.ok))
+                .item(activity.getString(R.string.builtin_ra_sign_out)) {
                     prefs.edit().clear().apply()
                     Achievements.logout()
                 }
         } else {
-            val user = EditText(activity).apply {
-                setHint(R.string.builtin_ra_username)
-                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-            }
-            val password = EditText(activity).apply {
-                setHint(R.string.builtin_ra_password)
-                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-            }
-            val fields = LinearLayout(activity).apply {
-                orientation = LinearLayout.VERTICAL
-                val side = (24 * resources.displayMetrics.density).toInt()
-                setPadding(side, 0, side, 0)
-                addView(user)
-                addView(password)
-            }
-            builder.setView(fields)
-                .setPositiveButton(R.string.builtin_ra_sign_in) { _, _ ->
-                    val typed = user.text.toString().trim()
-                    val secret = password.text.toString()
-                    if (typed.isNotEmpty() && secret.isNotEmpty()) {
-                        Achievements.loginWithPassword(typed.toByteArray(), secret.toByteArray())
-                        load()
-                    }
+            val user = dialog.field(
+                activity.getString(R.string.builtin_ra_username),
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
+            )
+            val password = dialog.field(
+                activity.getString(R.string.builtin_ra_password),
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD,
+            )
+            dialog.item(activity.getString(R.string.builtin_ra_sign_in)) {
+                val typed = user.text.toString().trim()
+                val secret = password.text.toString()
+                if (typed.isNotEmpty() && secret.isNotEmpty()) {
+                    Achievements.loginWithPassword(typed.toByteArray(), secret.toByteArray())
+                    load()
                 }
-                .setNegativeButton(android.R.string.cancel, null)
+            }.item(activity.getString(android.R.string.cancel))
         }
-        builder.setOnDismissListener { onDismiss() }.show()
+        dialog.show(onDismiss)
     }
 
     private fun load() {

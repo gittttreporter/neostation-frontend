@@ -1,6 +1,7 @@
 // Added by NeoStation: see discreader.h.
 #include "discreader.h"
 
+#include <libchdr/chd.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <zlib.h>
@@ -27,7 +28,15 @@ struct Disc {
     std::vector<uint32_t> index;
     std::vector<uint8_t> block;
     int64_t cached = -1;
+    // CHD only: hunks are cached in block, sectors sit every unitBytes.
+    chd_file* chd = nullptr;
+    uint32_t hunkBytes = 0;
+    uint32_t unitBytes = 0;
+    uint32_t dataOffset = 0;
+    int64_t filePosition = 0;
 };
+
+constexpr uint32_t SECTOR = 2048;
 
 bool readAt(int fd, void* buffer, size_t length, int64_t offset) {
     auto* target = static_cast<uint8_t*>(buffer);
@@ -97,15 +106,108 @@ bool loadBlock(Disc& disc, int64_t number) {
     return true;
 }
 
+uint64_t chdSize(void* argument) {
+    struct stat info{};
+    return fstat(static_cast<Disc*>(argument)->fd, &info) == 0
+        ? static_cast<uint64_t>(info.st_size)
+        : static_cast<uint64_t>(-1);
+}
+
+size_t chdRead(void* buffer, size_t size, size_t count, void* argument) {
+    auto* disc = static_cast<Disc*>(argument);
+    ssize_t got = pread(disc->fd, buffer, size * count, disc->filePosition);
+    if (got <= 0 || size == 0) return 0;
+    disc->filePosition += got;
+    return static_cast<size_t>(got) / size;
+}
+
+int chdClose(void*) {
+    return 0;
+}
+
+int chdSeek(void* argument, int64_t offset, int origin) {
+    auto* disc = static_cast<Disc*>(argument);
+    int64_t base = origin == SEEK_SET ? 0
+        : origin == SEEK_CUR ? disc->filePosition
+        : static_cast<int64_t>(chdSize(argument));
+    disc->filePosition = base + offset;
+    return 0;
+}
+
+const core_file_callbacks CHD_FILE = {chdSize, chdRead, chdClose, chdSeek};
+
+// A CHD made from a DVD holds 2048-byte sectors; one made from a CD holds
+// 2448-byte frames, whose data starts after the sync header of a raw track.
+bool openChd(Disc& disc) {
+    if (chd_open_core_file_callbacks(&CHD_FILE, &disc, CHD_OPEN_READ, nullptr, &disc.chd) !=
+        CHDERR_NONE) {
+        disc.chd = nullptr;
+        return false;
+    }
+    const chd_header* header = chd_get_header(disc.chd);
+    disc.hunkBytes = header->hunkbytes;
+    disc.unitBytes = header->unitbytes;
+    if (disc.unitBytes < SECTOR || disc.hunkBytes < disc.unitBytes ||
+        disc.hunkBytes % disc.unitBytes != 0 || disc.hunkBytes > (16u << 20)) {
+        return false;
+    }
+    disc.size = static_cast<int64_t>(header->logicalbytes / disc.unitBytes) * SECTOR;
+    if (disc.unitBytes != SECTOR) {
+        char track[256] = {0};
+        uint32_t length = 0, tag = 0;
+        uint8_t flags = 0;
+        if (chd_get_metadata(disc.chd, CDROM_TRACK_METADATA2_TAG, 0, track, sizeof(track) - 1,
+                             &length, &tag, &flags) != CHDERR_NONE) {
+            chd_get_metadata(disc.chd, CDROM_TRACK_METADATA_TAG, 0, track, sizeof(track) - 1,
+                             &length, &tag, &flags);
+        }
+        if (strstr(track, "MODE1_RAW") || strstr(track, "MODE1/2352")) disc.dataOffset = 16;
+        if (strstr(track, "MODE2_RAW") || strstr(track, "MODE2/2352")) disc.dataOffset = 24;
+    }
+    disc.block.resize(disc.hunkBytes);
+    return true;
+}
+
+// Copies out of one sector, returning how much.
+size_t readChd(Disc& disc, uint8_t* target, size_t length) {
+    int64_t sector = disc.position / SECTOR;
+    size_t within = static_cast<size_t>(disc.position % SECTOR);
+    uint32_t perHunk = disc.hunkBytes / disc.unitBytes;
+    int64_t hunk = sector / perHunk;
+    if (disc.cached != hunk) {
+        disc.cached = -1;
+        if (chd_read(disc.chd, static_cast<uint32_t>(hunk), disc.block.data()) != CHDERR_NONE) {
+            return 0;
+        }
+        disc.cached = hunk;
+    }
+    size_t step = std::min<size_t>(length, SECTOR - within);
+    size_t start = static_cast<size_t>(sector % perHunk) * disc.unitBytes + disc.dataOffset + within;
+    if (start + step > disc.block.size()) return 0;
+    memcpy(target, disc.block.data() + start, step);
+    return step;
+}
+
+void destroy(Disc* disc) {
+    if (disc->chd != nullptr) chd_close(disc->chd);
+    delete disc;
+}
+
 void* openDisc(const char*) {
     struct stat info{};
     if (discFd < 0 || fstat(discFd, &info) != 0) return nullptr;
     auto* disc = new Disc();
     disc->fd = discFd;
-    char magic[4];
-    if (readAt(discFd, magic, 4, 0) && memcmp(magic, "CISO", 4) == 0) {
+    char magic[8] = {0};
+    bool headed = readAt(discFd, magic, sizeof(magic), 0);
+    if (headed && memcmp(magic, "CISO", 4) == 0) {
         if (!openCso(*disc)) {
-            delete disc;
+            destroy(disc);
+            return nullptr;
+        }
+    } else if (headed && memcmp(magic, "MComprHD", 8) == 0) {
+        if (!openChd(*disc)) {
+            destroy(disc);
             return nullptr;
         }
     } else {
@@ -133,7 +235,10 @@ size_t readDisc(void* handle, void* buffer, size_t requested) {
     size_t done = 0;
     while (done < length) {
         size_t step = length - done;
-        if (disc.blockSize == 0) {
+        if (disc.chd != nullptr) {
+            step = readChd(disc, target + done, step);
+            if (step == 0) break;
+        } else if (disc.blockSize == 0) {
             if (!readAt(disc.fd, target + done, step, disc.position)) break;
         } else {
             int64_t number = disc.position / disc.blockSize;
@@ -149,7 +254,7 @@ size_t readDisc(void* handle, void* buffer, size_t requested) {
 }
 
 void closeDisc(void* handle) {
-    delete static_cast<Disc*>(handle);
+    destroy(static_cast<Disc*>(handle));
 }
 
 } // namespace

@@ -17,4 +17,7 @@
     <string name="builtin_ra_unlocked">Erfolg freigeschaltet: %1$s (%2$d)</string>
     <string name="builtin_ra_completed">Alle Erfolge erreicht: %1$s</string>
     <string name="builtin_ra_failed">RetroAchievements: %1$s</string>
+    <string name="builtin_fast_forward">Schneller Vorlauf</string>
+    <string name="builtin_hotkeys">L2: Zurückspulen · R2: Schneller Vorlauf</string>
+    <string name="builtin_hotkey_fast">R2: Schneller Vorlauf</string>
 </resources>

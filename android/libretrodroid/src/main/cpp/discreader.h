@@ -1,5 +1,5 @@
 // Added by NeoStation: lets rcheevos hash a disc image the app holds only as a
-// file descriptor, unpacking CSO (compressed ISO) on the way.
+// file descriptor, unpacking CSO and CHD (compressed images) on the way.
 #ifndef LIBRETRODROID_DISCREADER_H
 #define LIBRETRODROID_DISCREADER_H
 

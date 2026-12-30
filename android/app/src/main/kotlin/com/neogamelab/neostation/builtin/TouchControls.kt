@@ -22,6 +22,8 @@ internal class TouchControls(
     private val send: (action: Int, keyCode: Int) -> Unit,
     stick: (x: Float, y: Float) -> Unit,
     onMenu: () -> Unit,
+    rewind: ((Boolean) -> Unit)?,
+    onFastForward: () -> Unit,
 ) : FrameLayout(context) {
     private val pad = FrameLayout(context)
 
@@ -45,6 +47,27 @@ internal class TouchControls(
         key("START", KeyEvent.KEYCODE_BUTTON_START, middle, 48, 16)
 
         if (psp) addStick(stick)
+
+        // Held to rewind; tapped to switch fast forward on and off.
+        if (rewind != null) {
+            val back = button("◀◀")
+            back.setOnTouchListener { v, event ->
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        v.isPressed = true
+                        rewind(true)
+                    }
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                        v.isPressed = false
+                        rewind(false)
+                    }
+                }
+                true
+            }
+            pad.addView(back, params(Gravity.TOP or Gravity.CENTER_HORIZONTAL, -40, 8))
+        }
+        val fast = button("▶▶").apply { setOnClickListener { onFastForward() } }
+        pad.addView(fast, params(Gravity.TOP or Gravity.CENTER_HORIZONTAL, 40, 8))
 
         val menu = button("≡").apply { setOnClickListener { onMenu() } }
         addView(menu, params(Gravity.TOP or Gravity.CENTER_HORIZONTAL, 0, 8))

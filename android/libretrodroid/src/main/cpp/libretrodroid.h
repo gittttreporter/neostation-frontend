@@ -177,6 +177,7 @@ private:
     bool frameSubmitted = false;
     InitializationStage initializationStage = InitializationStage::New;
 
+    bool rewound = false;
     std::unique_ptr<Core> core;
     std::unique_ptr<Audio> audio;
     std::unique_ptr<Video> video;

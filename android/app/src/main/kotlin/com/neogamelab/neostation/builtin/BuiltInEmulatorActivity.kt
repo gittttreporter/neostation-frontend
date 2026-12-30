@@ -1,7 +1,7 @@
 package com.neogamelab.neostation.builtin
 
 import android.app.Activity
-import android.app.AlertDialog
+import android.app.Dialog
 import android.hardware.input.InputManager
 import android.os.Build
 import android.os.Bundle
@@ -18,6 +18,7 @@ import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.Toast
 import com.neogamelab.neostation.R
+import com.swordfish.libretrodroid.Rewind
 import com.swordfish.libretrodroid.Variable
 import com.swordfish.libretrodroid.VirtualFile
 import com.swordfish.libretrodroid.session.LibretroDroidSession
@@ -47,7 +48,15 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private var resumed = false
     private var isPsp = false
     private var extensions = emptySet<String>()
-    private var menu: AlertDialog? = null
+    private var menu: Dialog? = null
+    private var canRewind = false
+    private var hotkeys = false
+    private var fastForward = false
+    private var fastKey = false
+    private var fastTrigger = false
+    private var rewindTouch = false
+    private var rewindKey = false
+    private var rewindTrigger = false
     private var achievements: AchievementsController? = null
     private var romPath: String? = null
     private val held = mutableSetOf<Int>()
@@ -69,6 +78,11 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
             override fun surfaceDestroyed(holder: SurfaceHolder) = detach()
         })
         isPsp = intent.getStringExtra("CORE") == "ppsspp"
+        val system = intent.getStringExtra("SYSTEM")
+        // PSP states are far too large to keep many of.
+        canRewind = !isPsp
+        // These two use L2 and R2 as buttons of their own.
+        hotkeys = system != "2600" && system != "vb"
         controls = TouchControls(
             this,
             psp = isPsp,
@@ -79,6 +93,15 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                 )
             },
             onMenu = ::showMenu,
+            rewind = if (canRewind) {
+                { held ->
+                    rewindTouch = held
+                    updateSpeed()
+                }
+            } else {
+                null
+            },
+            onFastForward = ::toggleFastForward,
         )
         val root = FrameLayout(this)
         root.addView(surface)
@@ -132,6 +155,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                     initialSram = sramFile.takeIf { it.isFile }?.readBytes(),
                 )
                 sessionCreated = true
+                Rewind.setEnabled(canRewind)
                 attachIfReady()
                 LibretroDroidSession.state.collect { state ->
                     when (state) {
@@ -149,6 +173,28 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                 fail(e)
             }
         }
+    }
+
+    private fun toggleFastForward() {
+        fastForward = !fastForward
+        updateSpeed()
+    }
+
+    private fun updateSpeed() {
+        if (!sessionCreated) return
+        val fast = fastForward || fastKey || fastTrigger
+        LibretroDroidSession.frameSpeed = if (fast) FAST_FORWARD_SPEED else 1
+        if (canRewind) Rewind.setActive(rewindTouch || rewindKey || rewindTrigger)
+    }
+
+    /** Lets go of everything held, as its release may never arrive. */
+    private fun releaseSpeedKeys() {
+        fastKey = false
+        fastTrigger = false
+        rewindTouch = false
+        rewindKey = false
+        rewindTrigger = false
+        updateSpeed()
     }
 
     private fun startAchievements() {
@@ -169,7 +215,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         }
         // A CSO is unpacked as it is read, so it is hashed as the ISO inside.
         val type = rom.fileName.substringAfterLast('.').lowercase()
-        val name = "game." + if (type == "cso") "iso" else type
+        val name = "game." + if (type == "cso" || type == "chd") "iso" else type
         achievements = AchievementsController(this, scope, console)
             .also { it.start(name, rom.descriptor) }
     }
@@ -210,6 +256,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
 
     override fun onPause() {
         resumed = false
+        releaseSpeedKeys()
         if (isReady) {
             saveSram()
             LibretroDroidSession.stop()
@@ -285,29 +332,33 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         }
         held.forEach { LibretroDroidSession.sendKeyEvent(KeyEvent.ACTION_UP, it) }
         held.clear()
+        releaseSpeedKeys()
         LibretroDroidSession.stop()
-        val items = mutableListOf<Pair<Int, () -> Unit>>(
-            R.string.builtin_resume to {},
-            R.string.builtin_save_state to ::saveState,
-            R.string.builtin_load_state to ::loadState,
-        )
         var openingAccount = false
+        val dialog = NeoDialog(this, "NeoStation")
+            .item(getString(R.string.builtin_resume))
+            .item(getString(R.string.builtin_save_state), ::saveState)
+            .item(getString(R.string.builtin_load_state), ::loadState)
+            .item(
+                getString(R.string.builtin_fast_forward) + if (fastForward) "  ✓" else "",
+                ::toggleFastForward,
+            )
         achievements?.let { controller ->
-            items.add(
-                R.string.builtin_achievements to {
-                    openingAccount = true
-                    controller.showAccount(::resumeGame)
-                },
+            dialog.item(getString(R.string.builtin_achievements)) {
+                openingAccount = true
+                controller.showAccount(::resumeGame)
+            }
+        }
+        dialog.item(getString(R.string.builtin_quit), ::finish)
+        if (hotkeys && InputDevice.getDeviceIds().any(::isController)) {
+            dialog.message(
+                getString(
+                    if (canRewind) R.string.builtin_hotkeys else R.string.builtin_hotkey_fast,
+                ),
             )
         }
-        items.add(R.string.builtin_quit to ::finish)
-        menu = AlertDialog.Builder(this)
-            .setItems(items.map { getString(it.first) }.toTypedArray()) { _, which ->
-                items[which].second()
-            }
-            // The account dialog resumes the game itself when it closes.
-            .setOnDismissListener { if (!openingAccount) resumeGame() }
-            .show()
+        // The account dialog resumes the game itself when it closes.
+        menu = dialog.show { if (!openingAccount) resumeGame() }
     }
 
     private fun resumeGame() {
@@ -318,6 +369,14 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {
             if (event.action == KeyEvent.ACTION_UP) showMenu()
+            return true
+        }
+        if (hotkeys && (event.keyCode == KeyEvent.KEYCODE_BUTTON_L2 ||
+                event.keyCode == KeyEvent.KEYCODE_BUTTON_R2)
+        ) {
+            val down = event.action == KeyEvent.ACTION_DOWN
+            if (event.keyCode == KeyEvent.KEYCODE_BUTTON_L2) rewindKey = down else fastKey = down
+            updateSpeed()
             return true
         }
         // Controllers name the bottom button A, libretro names it B.
@@ -340,6 +399,22 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
         if (!event.isFromSource(InputDevice.SOURCE_JOYSTICK)) {
             return super.dispatchGenericMotionEvent(event)
+        }
+        // Many controllers report the triggers as axes rather than buttons.
+        if (hotkeys) {
+            val left = maxOf(
+                event.getAxisValue(MotionEvent.AXIS_LTRIGGER),
+                event.getAxisValue(MotionEvent.AXIS_BRAKE),
+            ) > 0.5f
+            val right = maxOf(
+                event.getAxisValue(MotionEvent.AXIS_RTRIGGER),
+                event.getAxisValue(MotionEvent.AXIS_GAS),
+            ) > 0.5f
+            if (left != rewindTrigger || right != fastTrigger) {
+                rewindTrigger = left
+                fastTrigger = right
+                updateSpeed()
+            }
         }
         val port = port(event.device)
         val hatX = event.getAxisValue(MotionEvent.AXIS_HAT_X)
@@ -369,11 +444,11 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     override fun onInputDeviceChanged(deviceId: Int) = updateControls()
 
     private fun updateControls() {
-        val hasPad = InputDevice.getDeviceIds().any {
-            (InputDevice.getDevice(it)?.controllerNumber ?: 0) > 0
-        }
+        val hasPad = InputDevice.getDeviceIds().any(::isController)
         controls.showPad(!hasPad)
     }
+
+    private fun isController(id: Int) = (InputDevice.getDevice(id)?.controllerNumber ?: 0) > 0
 
     @Suppress("DEPRECATION")
     private fun screenRefreshRate(): Float =
@@ -412,6 +487,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private companion object {
         const val TAG = "BuiltInEmulator"
         const val SAVE_TIMEOUT_MS = 2_000L
+        const val FAST_FORWARD_SPEED = 3
 
         var owner: BuiltInEmulatorActivity? = null
 

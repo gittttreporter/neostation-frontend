@@ -17,4 +17,7 @@
     <string name="builtin_ra_unlocked">Logro desbloqueado: %1$s (%2$d)</string>
     <string name="builtin_ra_completed">Todos los logros conseguidos: %1$s</string>
     <string name="builtin_ra_failed">RetroAchievements: %1$s</string>
+    <string name="builtin_fast_forward">Avance rápido</string>
+    <string name="builtin_hotkeys">L2: rebobinar · R2: avance rápido</string>
+    <string name="builtin_hotkey_fast">R2: avance rápido</string>
 </resources>

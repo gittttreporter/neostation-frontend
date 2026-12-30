@@ -26,6 +26,7 @@
 
 #include "libretrodroid.h"
 #include "achievements.h"
+#include "rewind.h"
 #include "utils/libretrodroidexception.h"
 #include "log.h"
 #include "core.h"
@@ -487,9 +488,24 @@ bool LibretroDroid::step() {
 
     {
         SharedContext::Scope context(sharedContext.get(), SharedContext::Target::Core);
-        for (size_t i = 0; i < frames * frameSpeed; i++) {
-            core->retro_run();
-            Achievements::getInstance().frame();
+        Rewind& rewind = Rewind::getInstance();
+        Rewind::Core states{
+            [this] { return core->retro_serialize_size(); },
+            [this](void* data, size_t size) { return core->retro_serialize(data, size); },
+            [this](const void* data, size_t size) { return core->retro_unserialize(data, size); },
+        };
+        if (rewind.isActive()) {
+            // One frame after each step back, to draw it. No achievements here.
+            if (rewind.stepBack(states)) core->retro_run();
+            rewound = true;
+        } else {
+            if (rewound) Achievements::getInstance().reset();
+            rewound = false;
+            for (size_t i = 0; i < frames * frameSpeed; i++) {
+                core->retro_run();
+                Achievements::getInstance().frame();
+                rewind.capture(states);
+            }
         }
     }
 
@@ -573,7 +589,7 @@ void LibretroDroid::handleVideoRefresh(
 }
 
 size_t LibretroDroid::handleAudioCallback(const int16_t *data, size_t frames) {
-    if (audio && audioEnabled) {
+    if (audio && audioEnabled && !Rewind::getInstance().isActive()) {
         audio->write(data, frames);
     }
     return frames;
