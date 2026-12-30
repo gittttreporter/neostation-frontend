@@ -50,61 +50,12 @@
       }
     },
     {
-      "name": "RetroArch64 Beetle NeoPop",
-      "default_core": true,
-      "unique_id": "ngpc.ra64.mednafen_ngp",
-      "description": "Supported extensions: zip, ngp, ngc, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  -e ROM {file.path}  -e LIBRETRO mednafen_ngp  -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg"
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 RACE",
-      "unique_id": "ngpc.ra64.race",
-      "description": "Supported extensions: zip, ngp, ngc, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  -e ROM {file.path}  -e LIBRETRO race  -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg"
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Beetle NeoPop",
-      "default_core": true,
-      "unique_id": "ngpc.ra32.mednafen_ngp",
-      "description": "Supported extensions: zip, ngp, ngc, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  -e ROM {file.path}  -e LIBRETRO mednafen_ngp  -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg"
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 RACE",
-      "unique_id": "ngpc.ra32.race",
-      "description": "Supported extensions: zip, ngp, ngc, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  -e ROM {file.path}  -e LIBRETRO race  -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg"
-        }
-      }
-    },
-    {
       "name": "RetroArch Beetle NeoPop",
       "default_core": true,
       "unique_id": "ngpc.ra.mednafen_ngp",
       "description": "Supported extensions: zip, ngp, ngc, 7z.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  -e ROM {file.path}  -e LIBRETRO mednafen_ngp  -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg"
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mednafen_ngp_libretro.dll \"{file.path}\""
@@ -127,9 +78,6 @@
       "description": "Supported extensions: zip, ngp, ngc, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  -e ROM {file.path}  -e LIBRETRO race  -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg"
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L race_libretro.dll \"{file.path}\""
@@ -152,9 +100,6 @@
       "description": "Supported extensions: 7z, ccd, cue, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbneo_libretro.dll \"{file.path}\""
@@ -172,24 +117,25 @@
       }
     },
     {
-      "name": "RetroArch64 FBNeo",
-      "unique_id": "ngpc.ra64.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
+      "name": "Built-in: Beetle NeoPop",
+      "default_standalone": true,
+      "unique_id": "ngpc.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_ngp\" --es SYSTEM \"ngpc\" --es EXT \"ngp,ngc\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 FBNeo",
-      "unique_id": "ngpc.ra32.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
+      "name": "Built-in: RACE",
+      "unique_id": "ngpc.com.neogamelab.neostation.race",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"race\" --es SYSTEM \"ngpc\" --es EXT \"ngp,ngc\" --activity-clear-task --activity-clear-top"
         }
       }
     }

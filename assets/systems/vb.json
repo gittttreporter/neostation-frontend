@@ -49,39 +49,12 @@
       }
     },
     {
-      "name": "RetroArch64 Beetle VB",
-      "default_core": true,
-      "unique_id": "vb.ra64.mednafen_vb",
-      "description": "Supported extensions: bin, vb, vboy.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_vb\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Beetle VB",
-      "default_core": true,
-      "unique_id": "vb.ra32.mednafen_vb",
-      "description": "Supported extensions: bin, vb, vboy.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_vb\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Beetle VB",
       "default_core": true,
       "unique_id": "vb.ra.mednafen_vb",
       "description": "Supported extensions: bin, vb, vboy.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_vb\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mednafen_vb_libretro.dll \"{file.path}\""
@@ -115,25 +88,11 @@
       }
     },
     {
-      "name": "RetroArch64 VBoy Color",
-      "unique_id": "vb.ra64.vboycolor",
-      "description": "VBoy Color core for RetroArch (Android arm64). Install the core in RetroArch first: Load Core > Install or Restore a Core > vboycolor_libretro_android.so. Supported extensions: bin, vb, vboy.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vboycolor\""
-        }
-      }
-    },
-    {
       "name": "RetroArch VBoy Color",
       "unique_id": "vb.ra.vboycolor",
       "description": "VBoy Color core for RetroArch. Add vboycolor_libretro and its .info file to RetroArch first (on Android: Load Core > Install or Restore a Core). Supported extensions: bin, vb, vboy.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vboycolor\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L vboycolor_libretro.dll \"{file.path}\""
@@ -147,6 +106,18 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L vboycolor_libretro.dylib \"{file.path}\""
+        }
+      }
+    },
+    {
+      "name": "Built-in: Beetle VB",
+      "default_standalone": true,
+      "unique_id": "vb.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_vb\" --es SYSTEM \"vb\" --es EXT \"bin,vb,vboy\" --activity-clear-task --activity-clear-top"
         }
       }
     }

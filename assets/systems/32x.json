@@ -58,9 +58,6 @@
       "is_retroachievements_compatible": true,
       "description": "Supported extensions: 32x, 68k, bin, chd, cue, gen, gg, iso, m3u, md, pco, sgd, smd, sms, 7z, zip.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"picodrive\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L picodrive_libretro.dll \"{file.path}\""
@@ -78,38 +75,11 @@
       }
     },
     {
-      "name": "RetroArch64 PicoDrive",
-      "default_core": true,
-      "unique_id": "32x.ra64.picodrive",
-      "is_retroachievements_compatible": true,
-      "description": "Supported extensions: 32x, 68k, bin, chd, cue, gen, gg, iso, m3u, md, pco, sgd, smd, sms, 7z, zip.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"picodrive\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 PicoDrive",
-      "default_core": true,
-      "unique_id": "32x.ra32.picodrive",
-      "is_retroachievements_compatible": true,
-      "description": "Supported extensions: 32x, 68k, bin, chd, cue, gen, gg, iso, m3u, md, pco, sgd, smd, sms, 7z, zip.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"picodrive\""
-        }
-      }
-    },
-    {
       "name": "RetroArch BlastEm",
       "unique_id": "32x.ra.blastem",
       "description": "Supported extensions: md, gen, smd, 68k, sgd, 32x, sms, gg, sg, sg1, sc, sc3, sf7, col, cue, toc, iso, chd, vgm, vgz, flac, wav, bin, rom, gz.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"blastem\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L blastem_libretro.dll \"{file.path}\""
@@ -127,24 +97,25 @@
       }
     },
     {
-      "name": "RetroArch64 BlastEm",
-      "unique_id": "32x.ra64.blastem",
-      "description": "Supported extensions: md, gen, smd, 68k, sgd, 32x, sms, gg, sg, sg1, sc, sc3, sf7, col, cue, toc, iso, chd, vgm, vgz, flac, wav, bin, rom, gz.",
+      "name": "Built-in: PicoDrive",
+      "default_standalone": true,
+      "unique_id": "32x.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"blastem\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"picodrive\" --es SYSTEM \"32x\" --es EXT \"32x,68k,bin,gen,gg,md,pco,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 BlastEm",
-      "unique_id": "32x.ra32.blastem",
-      "description": "Supported extensions: md, gen, smd, 68k, sgd, 32x, sms, gg, sg, sg1, sc, sc3, sf7, col, cue, toc, iso, chd, vgm, vgz, flac, wav, bin, rom, gz.",
+      "name": "Built-in: BlastEm",
+      "unique_id": "32x.com.neogamelab.neostation.blastem",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"blastem\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"blastem\" --es SYSTEM \"32x\" --es EXT \"32x,68k,bin,gen,gg,md,pco,sgd,smd,sms\" --activity-clear-task --activity-clear-top"
         }
       }
     }

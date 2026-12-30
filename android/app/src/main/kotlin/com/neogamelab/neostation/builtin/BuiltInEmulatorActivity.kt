@@ -34,7 +34,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Plays a game inside NeoStation with LibretroDroid, the engine behind Lemuroid.
- * Launched like any other emulator, with the extras ROM, CORE and SYSTEM.
+ * Launched like any other emulator, with the extras ROM, CORE,
+ * SYSTEM and EXT (the file types the system's cores open, comma separated).
  */
 class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private val scope = MainScope()
@@ -44,6 +45,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private lateinit var stateFile: File
     private var resumed = false
     private var isPsp = false
+    private var extensions = emptySet<String>()
     private var menu: AlertDialog? = null
     private val held = mutableSetOf<Int>()
 
@@ -84,6 +86,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
 
         val core = BuiltInCore.byName(intent.getStringExtra("CORE"))
         val location = intent.getStringExtra("ROM")
+        extensions = intent.getStringExtra("EXT").orEmpty().split(',').toSet()
         if (core == null || location.isNullOrEmpty()) {
             fail(IllegalArgumentException("Missing CORE or ROM"))
             return
@@ -144,10 +147,10 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     /** The game as the engine takes it, and the name its saves go under. */
     private fun openGame(core: BuiltInCore, location: String): Pair<SessionConfig.GameSource, String> {
         if (!isPsp) {
-            val rom = RomFiles.load(applicationContext, location, core.extensions)
+            val rom = RomFiles.load(applicationContext, location, extensions)
             return SessionConfig.GameSource.Path(rom.file.absolutePath) to rom.saveName
         }
-        val rom = RomFiles.open(applicationContext, location, core.extensions)
+        val rom = RomFiles.open(applicationContext, location, extensions)
         val file = VirtualFile("/virtual/file/path/${rom.fileName}", rom.descriptor)
         return SessionConfig.GameSource.VirtualFiles(listOf(file)) to
             rom.fileName.substringBeforeLast('.')

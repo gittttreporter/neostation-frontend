@@ -35,39 +35,12 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 Uzem",
-      "default_core": true,
-      "unique_id": "uze.ra64.uzem",
-      "description": "Supported extensions: uze.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"uzem\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Uzem",
-      "default_core": true,
-      "unique_id": "uze.ra32.uzem",
-      "description": "Supported extensions: uze.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"uzem\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Uzem",
       "default_core": true,
       "unique_id": "uze.ra.uzem",
       "description": "Supported extensions: uze.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"uzem\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L uzem_libretro.dll \"{file.path}\""
@@ -81,6 +54,18 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L uzem_libretro.dylib \"{file.path}\""
+        }
+      }
+    },
+    {
+      "name": "Built-in: Uzem",
+      "default_standalone": true,
+      "unique_id": "uze.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"uzem\" --es SYSTEM \"uze\" --es EXT \"uze\" --activity-clear-task --activity-clear-top"
         }
       }
     }

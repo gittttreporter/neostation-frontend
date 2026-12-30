@@ -44,9 +44,6 @@
       "is_retroachievements_compatible": true,
       "description": "Supported extensions: a26, bin, zip",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"stella\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L stella_libretro.dll \"{file.path}\""
@@ -60,96 +57,6 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L stella_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch Stella2014",
-      "unique_id": "atari2600.ra.stella2014",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: a26, bin, zip",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"stella2014\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch Stella2023",
-      "unique_id": "atari2600.ra.stella2023",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: a26, bin, zip",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"stella2023\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Stella",
-      "default_core": true,
-      "unique_id": "2600.ra64.stella",
-      "is_retroachievements_compatible": true,
-      "description": "Supported extensions: a26, bin, zip",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"stella\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Stella2014",
-      "unique_id": "2600.ra64.stella2014",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: a26, bin, zip",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"stella2014\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Stella2023",
-      "unique_id": "2600.ra64.stella2023",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: a26, bin, zip",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"stella2023\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Stella",
-      "default_core": true,
-      "unique_id": "2600.ra32.stella",
-      "is_retroachievements_compatible": true,
-      "description": "Supported extensions: a26, bin, zip",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"stella\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Stella2014",
-      "unique_id": "atari2600.ra32.stella2014",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: a26, bin, zip",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"stella2014\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Stella2023",
-      "unique_id": "2600.ra32.stella2023",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: a26, bin, zip",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"stella2023\""
         }
       }
     },
@@ -193,6 +100,40 @@
         "macos": {
           "executable": "stella",
           "args": "{file.path}"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Stella",
+      "default_standalone": true,
+      "unique_id": "2600.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"stella\" --es SYSTEM \"2600\" --es EXT \"a26,bin\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Stella2014",
+      "unique_id": "2600.com.neogamelab.neostation.stella2014",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"stella2014\" --es SYSTEM \"2600\" --es EXT \"a26,bin\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Stella2023",
+      "unique_id": "2600.com.neogamelab.neostation.stella2023",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"stella2023\" --es SYSTEM \"2600\" --es EXT \"a26,bin\" --activity-clear-task --activity-clear-top"
         }
       }
     }

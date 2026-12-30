@@ -64,126 +64,11 @@
       }
     },
     {
-      "name": "RetroArch64 Nestopia",
-      "unique_id": "nes.ra64.nestopia",
-      "description": "Supported extensions: fds, nes, unf, unif, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"nestopia\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 FCEUmm",
-      "default_core": true,
-      "unique_id": "nes.ra64.fceumm",
-      "description": "Supported extensions: fds, nes, unf, unif.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fceumm\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Mesen",
-      "unique_id": "nes.ra64.mesen",
-      "description": "Supported extensions: fds, nes, unf, unif.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mesen\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 QuickNES",
-      "unique_id": "nes.ra64.quicknes",
-      "description": "Supported extensions: nes.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"quicknes\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 bnes",
-      "unique_id": "nes.ra64.bnes",
-      "description": "Supported extensions: nes.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"bnes\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Nestopia",
-      "unique_id": "nes.ra32.nestopia",
-      "description": "Supported extensions: fds, nes, unf, unif, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"nestopia\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FCEUmm",
-      "default_core": true,
-      "unique_id": "nes.ra32.fceumm",
-      "description": "Supported extensions: fds, nes, unf, unif.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fceumm\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Mesen",
-      "unique_id": "nes.ra32.mesen",
-      "description": "Supported extensions: fds, nes, unf, unif.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mesen\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 QuickNES",
-      "unique_id": "nes.ra32.quicknes",
-      "description": "Supported extensions: nes.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"quicknes\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 bnes",
-      "unique_id": "nes.ra32.bnes",
-      "description": "Supported extensions: nes.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"bnes\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Nestopia",
       "unique_id": "nes.ra.nestopia",
       "description": "Supported extensions: fds, nes, unf, unif, zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"nestopia\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L nestopia_libretro.dll \"{file.path}\""
@@ -207,9 +92,6 @@
       "description": "Supported extensions: fds, nes, unf, unif.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fceumm\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fceumm_libretro.dll \"{file.path}\""
@@ -232,9 +114,6 @@
       "description": "Supported extensions: fds, nes, unf, unif.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mesen\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mesen_libretro.dll \"{file.path}\""
@@ -257,9 +136,6 @@
       "description": "Supported extensions: nes.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"quicknes\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L quicknes_libretro.dll \"{file.path}\""
@@ -282,9 +158,6 @@
       "description": "Supported extensions: nes.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"bnes\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L bnes_libretro.dll \"{file.path}\""
@@ -307,9 +180,6 @@
       "description": "Supported extensions: 7z, ccd, cue, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbneo_libretro.dll \"{file.path}\""
@@ -327,36 +197,11 @@
       }
     },
     {
-      "name": "RetroArch64 FBNeo",
-      "unique_id": "nes.ra64.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FBNeo",
-      "unique_id": "nes.ra32.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
       "name": "RetroArch fixNES",
       "unique_id": "nes.ra.fixnes",
       "description": "Supported extensions: nes, fds, qd, nsf.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fixnes\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fixnes_libretro.dll \"{file.path}\""
@@ -374,35 +219,14 @@
       }
     },
     {
-      "name": "RetroArch64 fixNES",
-      "unique_id": "nes.ra64.fixnes",
-      "description": "Supported extensions: nes, fds, qd, nsf.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fixnes\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 fixNES",
-      "unique_id": "nes.ra32.fixnes",
-      "description": "Supported extensions: nes, fds, qd, nsf.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fixnes\""
-        }
-      }
-    },
-    {
       "name": "Built-in: FCEUmm",
+      "default_standalone": true,
       "unique_id": "nes.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fceumm\" --es SYSTEM \"nes\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fceumm\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -413,7 +237,7 @@
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"nestopia\" --es SYSTEM \"nes\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"nestopia\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -424,7 +248,29 @@
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mesen\" --es SYSTEM \"nes\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mesen\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: QuickNES",
+      "unique_id": "nes.com.neogamelab.neostation.quicknes",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"quicknes\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: fixNES",
+      "unique_id": "nes.com.neogamelab.neostation.fixnes",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fixnes\" --es SYSTEM \"nes\" --es EXT \"bin,fds,nes,nsf,qd,rom,unf,unif\" --activity-clear-task --activity-clear-top"
         }
       }
     }

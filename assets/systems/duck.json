@@ -35,39 +35,12 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 SameDuck",
-      "default_core": true,
-      "unique_id": "duck.ra64.sameduck",
-      "description": "Supported extensions: bin.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"sameduck\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 SameDuck",
-      "default_core": true,
-      "unique_id": "duck.ra32.sameduck",
-      "description": "Supported extensions: bin.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"sameduck\""
-        }
-      }
-    },
-    {
       "name": "RetroArch SameDuck",
       "default_core": true,
       "unique_id": "duck.ra.sameduck",
       "description": "Supported extensions: bin.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"sameduck\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L sameduck_libretro.dll \"{file.path}\""
@@ -81,6 +54,18 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L sameduck_libretro.dylib \"{file.path}\""
+        }
+      }
+    },
+    {
+      "name": "Built-in: SameDuck",
+      "default_standalone": true,
+      "unique_id": "duck.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"sameduck\" --es SYSTEM \"duck\" --es EXT \"bin\" --activity-clear-task --activity-clear-top"
         }
       }
     }

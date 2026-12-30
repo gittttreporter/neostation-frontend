@@ -53,83 +53,12 @@
       }
     },
     {
-      "name": "RetroArch64 Beetle SuperGrafx",
-      "default_core": true,
-      "unique_id": "pce.ra64.mednafen_supergrafx",
-      "description": "Supported extensions: pce, sgx, cue, ccd, chd, pce.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_supergrafx\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Beetle PCE Fast",
-      "unique_id": "pce.ra64.mednafen_pce_fast",
-      "description": "Supported extensions: ccd, chd, cue, m3u, pce, toc.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_pce_fast\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Beetle PCE",
-      "unique_id": "pce.ra64.mednafen_pce",
-      "description": "Supported extensions: ccd, chd, cue, m3u, pce, sgx, toc, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_pce\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Beetle SuperGrafx",
-      "default_core": true,
-      "unique_id": "pce.ra32.mednafen_supergrafx",
-      "description": "Supported extensions: pce, sgx, cue, ccd, chd, pce.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_supergrafx\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Beetle PCE Fast",
-      "unique_id": "pce.ra32.mednafen_pce_fast",
-      "description": "Supported extensions: ccd, chd, cue, m3u, pce, toc.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_pce_fast\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Beetle PCE",
-      "unique_id": "pce.ra32.mednafen_pce",
-      "description": "Supported extensions: ccd, chd, cue, m3u, pce, sgx, toc, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_pce\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Beetle SuperGrafx",
       "default_core": true,
       "unique_id": "pce.ra.mednafen_supergrafx",
       "description": "Supported extensions: pce, sgx, cue, ccd, chd, pce.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_supergrafx\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mednafen_supergrafx_libretro.dll \"{file.path}\""
@@ -152,9 +81,6 @@
       "description": "Supported extensions: ccd, chd, cue, m3u, pce, toc.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_pce_fast\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mednafen_pce_fast_libretro.dll \"{file.path}\""
@@ -177,9 +103,6 @@
       "description": "Supported extensions: ccd, chd, cue, m3u, pce, sgx, toc, zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_pce\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mednafen_pce_libretro.dll \"{file.path}\""
@@ -202,9 +125,6 @@
       "description": "Supported extensions: 7z, ccd, cue, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbneo_libretro.dll \"{file.path}\""
@@ -222,36 +142,11 @@
       }
     },
     {
-      "name": "RetroArch64 FBNeo",
-      "unique_id": "pce.ra64.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FBNeo",
-      "unique_id": "pce.ra32.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Geargrafx",
       "unique_id": "pce.ra.geargrafx",
       "description": "Supported extensions: pce, sgx, hes, cue, chd, mmi.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"geargrafx\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L geargrafx_libretro.dll \"{file.path}\""
@@ -269,24 +164,47 @@
       }
     },
     {
-      "name": "RetroArch64 Geargrafx",
-      "unique_id": "pce.ra64.geargrafx",
-      "description": "Supported extensions: pce, sgx, hes, cue, chd, mmi.",
+      "name": "Built-in: Beetle SuperGrafx",
+      "default_standalone": true,
+      "unique_id": "pce.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"geargrafx\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_supergrafx\" --es SYSTEM \"pce\" --es EXT \"pce,sgx\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 Geargrafx",
-      "unique_id": "pce.ra32.geargrafx",
-      "description": "Supported extensions: pce, sgx, hes, cue, chd, mmi.",
+      "name": "Built-in: Beetle PCE Fast",
+      "unique_id": "pce.com.neogamelab.neostation.mednafen_pce_fast",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"geargrafx\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_pce_fast\" --es SYSTEM \"pce\" --es EXT \"pce,sgx\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Beetle PCE",
+      "unique_id": "pce.com.neogamelab.neostation.mednafen_pce",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_pce\" --es SYSTEM \"pce\" --es EXT \"pce,sgx\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Geargrafx",
+      "unique_id": "pce.com.neogamelab.neostation.geargrafx",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"geargrafx\" --es SYSTEM \"pce\" --es EXT \"pce,sgx\" --activity-clear-task --activity-clear-top"
         }
       }
     }

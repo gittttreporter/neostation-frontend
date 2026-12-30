@@ -50,39 +50,12 @@
       }
     },
     {
-      "name": "RetroArch64 Beetle Cygne",
-      "default_core": true,
-      "unique_id": "ws.ra64.mednafen_wswan",
-      "description": "Supported extensions: ws, wsc, pc2, 7z, zip",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_wswan\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Beetle Cygne",
-      "default_core": true,
-      "unique_id": "ws.ra32.mednafen_wswan",
-      "description": "Supported extensions: ws, wsc, pc2, 7z, zip",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_wswan\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Beetle Cygne",
       "default_core": true,
       "unique_id": "ws.ra.mednafen_wswan",
       "description": "Supported extensions: ws, wsc, pc2, 7z, zip",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_wswan\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mednafen_wswan_libretro.dll \"{file.path}\""
@@ -96,6 +69,18 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L mednafen_wswan_libretro.dylib \"{file.path}\""
+        }
+      }
+    },
+    {
+      "name": "Built-in: Beetle Cygne",
+      "default_standalone": true,
+      "unique_id": "ws.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mednafen_wswan\" --es SYSTEM \"ws\" --es EXT \"ws,wsc,pc2\" --activity-clear-task --activity-clear-top"
         }
       }
     }

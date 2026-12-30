@@ -35,39 +35,12 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 Vecx",
-      "default_core": true,
-      "unique_id": "vect.ra64.vecx",
-      "description": "Supported extensions: bin, vec, zip, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vecx\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Vecx",
-      "default_core": true,
-      "unique_id": "vect.ra32.vecx",
-      "description": "Supported extensions: bin, vec, zip, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vecx\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Vecx",
       "default_core": true,
       "unique_id": "vect.ra.vecx",
       "description": "Supported extensions: bin, vec, zip, 7z.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vecx\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L vecx_libretro.dll \"{file.path}\""
@@ -81,6 +54,18 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L vecx_libretro.dylib \"{file.path}\""
+        }
+      }
+    },
+    {
+      "name": "Built-in: Vecx",
+      "default_standalone": true,
+      "unique_id": "vect.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"vecx\" --es SYSTEM \"vect\" --es EXT \"bin,vec\" --activity-clear-task --activity-clear-top"
         }
       }
     }

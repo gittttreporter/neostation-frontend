@@ -37,39 +37,12 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 Pokémini",
-      "default_core": true,
-      "unique_id": "mini.ra64.pokemini",
-      "description": "Supported extensions: min.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"pokemini\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Pokémini",
-      "default_core": true,
-      "unique_id": "mini.ra32.pokemini",
-      "description": "Supported extensions: min.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"pokemini\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Pokémini",
       "default_core": true,
       "unique_id": "mini.ra.pokemini",
       "description": "Supported extensions: min.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"pokemini\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L pokemini_libretro.dll \"{file.path}\""
@@ -83,6 +56,18 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L pokemini_libretro.dylib \"{file.path}\""
+        }
+      }
+    },
+    {
+      "name": "Built-in: Pokémini",
+      "default_standalone": true,
+      "unique_id": "mini.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"pokemini\" --es SYSTEM \"mini\" --es EXT \"min\" --activity-clear-task --activity-clear-top"
         }
       }
     }

@@ -29,39 +29,12 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 TIC80",
-      "default_core": true,
-      "unique_id": "tic80.ra64.tic80",
-      "description": "Supported extensions: tic.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"tic80\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 TIC80",
-      "default_core": true,
-      "unique_id": "tic80.ra32.tic80",
-      "description": "Supported extensions: tic.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"tic80\""
-        }
-      }
-    },
-    {
       "name": "RetroArch TIC80",
       "default_core": true,
       "unique_id": "tic80.ra.tic80",
       "description": "Supported extensions: tic.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"tic80\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L tic80_libretro.dll \"{file.path}\""
@@ -75,6 +48,18 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L tic80_libretro.dylib \"{file.path}\""
+        }
+      }
+    },
+    {
+      "name": "Built-in: TIC80",
+      "default_standalone": true,
+      "unique_id": "tic80.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"tic80\" --es SYSTEM \"tic80\" --es EXT \"tic\" --activity-clear-task --activity-clear-top"
         }
       }
     }

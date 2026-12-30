@@ -66,38 +66,14 @@
       }
     },
     {
-      "name": "RetroArch64 PPSSPP",
-      "default_core": true,
-      "unique_id": "pspminis.ra64.ppsspp",
-      "description": "Supported extensions: cso, elf, iso, pbp, prx.",
+      "name": "Built-in: PPSSPP",
+      "default_standalone": true,
+      "unique_id": "pspminis.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"ppsspp\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 PPSSPP",
-      "default_core": true,
-      "unique_id": "pspminis.ra32.ppsspp",
-      "description": "Supported extensions: cso, elf, iso, pbp, prx.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"ppsspp\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch PPSSPP",
-      "default_core": true,
-      "unique_id": "pspminis.ra.ppsspp",
-      "description": "Supported extensions: cso, elf, iso, pbp, prx.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"ppsspp\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"ppsspp\" --es SYSTEM \"pspminis\" --es EXT \"iso,cso,chd,pbp,elf,prx\" --activity-clear-task --activity-clear-top"
         }
       }
     }

@@ -37,39 +37,12 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 Potator",
-      "default_core": true,
-      "unique_id": "wsv.ra64.potator",
-      "description": "Supported extensions: bin, sv, zip, 7z",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"potator\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Potator",
-      "default_core": true,
-      "unique_id": "wsv.ra32.potator",
-      "description": "Supported extensions: bin, sv, zip, 7z",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"potator\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Potator",
       "default_core": true,
       "unique_id": "wsv.ra.potator",
       "description": "Supported extensions: bin, sv, zip, 7z",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"potator\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L potator_libretro.dll \"{file.path}\""
@@ -83,6 +56,18 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L potator_libretro.dylib \"{file.path}\""
+        }
+      }
+    },
+    {
+      "name": "Built-in: Potator",
+      "default_standalone": true,
+      "unique_id": "wsv.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"potator\" --es SYSTEM \"wsv\" --es EXT \"bin,sv\" --activity-clear-task --activity-clear-top"
         }
       }
     }

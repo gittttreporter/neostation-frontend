@@ -144,193 +144,12 @@
       }
     },
     {
-      "name": "RetroArch64 Gambatte",
-      "default_core": true,
-      "unique_id": "gbc-hacks.ra64.gambatte",
-      "description": "Supported extensions: dmg, gb, gbc, zip, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"gambatte\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Gearboy",
-      "unique_id": "gbc-hacks.ra64.gearboy",
-      "description": "Supported extensions: cgb, dmg, gb, gbc, sgb.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"gearboy\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 SameBoy",
-      "unique_id": "gbc-hacks.ra64.sameboy",
-      "description": "Supported extensions: gb, gbc.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"sameboy\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 TGB Dual",
-      "unique_id": "gbc-hacks.ra64.tgbdual",
-      "description": "Supported extensions: gb, gbc, sgb, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"tgbdual\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 DoubleCherryGB",
-      "unique_id": "gbc-hacks.ra64.DoubleCherryGB",
-      "description": "Supported extensions: dmg, cgb, gb, gbc, sgb, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"DoubleCherryGB\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Mesen-S",
-      "unique_id": "gbc-hacks.ra64.mesen-s",
-      "description": "Supported extensions: gb, gbc.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mesen-s\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 VBA-M",
-      "unique_id": "gbc-hacks.ra64.vbam",
-      "description": "Supported extensions: cgb, dmg, gb, gba, gbc, sgb.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vbam\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 mGBA",
-      "unique_id": "gbc-hacks.ra64.mgba",
-      "description": "Supported extensions: gb, gba, gbc, zip, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mgba\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Gambatte",
-      "default_core": true,
-      "unique_id": "gbc-hacks.ra32.gambatte",
-      "description": "Supported extensions: dmg, gb, gbc, zip, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"gambatte\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Gearboy",
-      "unique_id": "gbc-hacks.ra32.gearboy",
-      "description": "Supported extensions: cgb, dmg, gb, gbc, sgb.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"gearboy\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 SameBoy",
-      "unique_id": "gbc-hacks.ra32.sameboy",
-      "description": "Supported extensions: gb, gbc.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"sameboy\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 TGB Dual",
-      "unique_id": "gbc-hacks.ra32.tgbdual",
-      "description": "Supported extensions: gb, gbc, sgb, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"tgbdual\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 DoubleCherryGB",
-      "unique_id": "gbc-hacks.ra32.DoubleCherryGB",
-      "description": "Supported extensions: dmg, cgb, gb, gbc, sgb, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"DoubleCherryGB\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Mesen-S",
-      "unique_id": "gbc-hacks.ra32.mesen-s",
-      "description": "Supported extensions: gb, gbc.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mesen-s\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 VBA-M",
-      "unique_id": "gbc-hacks.ra32.vbam",
-      "description": "Supported extensions: cgb, dmg, gb, gba, gbc, sgb.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vbam\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 mGBA",
-      "unique_id": "gbc-hacks.ra32.mgba",
-      "description": "Supported extensions: gb, gba, gbc, zip, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mgba\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Gambatte",
       "default_core": true,
       "unique_id": "gbc-hacks.ra.gambatte",
       "description": "Supported extensions: dmg, gb, gbc, zip, 7z.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"gambatte\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L gambatte_libretro.dll \"{file.path}\""
@@ -353,9 +172,6 @@
       "description": "Supported extensions: cgb, dmg, gb, gbc, sgb.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"gearboy\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L gearboy_libretro.dll \"{file.path}\""
@@ -378,9 +194,6 @@
       "description": "Supported extensions: gb, gbc.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"sameboy\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L sameboy_libretro.dll \"{file.path}\""
@@ -403,9 +216,6 @@
       "description": "Supported extensions: gb, gbc, sgb, zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"tgbdual\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L tgbdual_libretro.dll \"{file.path}\""
@@ -428,9 +238,6 @@
       "description": "Supported extensions: dmg, cgb, gb, gbc, sgb, zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"DoubleCherryGB\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L DoubleCherryGB_libretro.dll \"{file.path}\""
@@ -453,9 +260,6 @@
       "description": "Supported extensions: gb, gbc.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mesen-s\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mesen-s_libretro.dll \"{file.path}\""
@@ -478,9 +282,6 @@
       "description": "Supported extensions: cgb, dmg, gb, gba, gbc, sgb.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vbam\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L vbam_libretro.dll \"{file.path}\""
@@ -503,9 +304,6 @@
       "description": "Supported extensions: gb, gba, gbc, zip, 7z.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mgba\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mgba_libretro.dll \"{file.path}\""
@@ -528,9 +326,6 @@
       "description": "Supported extensions: gb, gbc, gbs.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fixgb\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fixgb_libretro.dll \"{file.path}\""
@@ -544,28 +339,6 @@
         "macos": {
           "executable": "retroarch",
           "args": "-L fixgb_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 fixGB",
-      "unique_id": "gbc-hacks.ra64.fixgb",
-      "description": "Supported extensions: gb, gbc, gbs.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fixgb\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 fixGB",
-      "unique_id": "gbc-hacks.ra32.fixgb",
-      "description": "Supported extensions: gb, gbc, gbs.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fixgb\""
         }
       }
     },
@@ -588,6 +361,106 @@
         "macos": {
           "executable": "retroarch",
           "args": "-L nside_sfc_balanced_libretro.dylib \"{file.path}\""
+        }
+      }
+    },
+    {
+      "name": "Built-in: Gambatte",
+      "default_standalone": true,
+      "unique_id": "gbc-hacks.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gambatte\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Gearboy",
+      "unique_id": "gbc-hacks.com.neogamelab.neostation.gearboy",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gearboy\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: SameBoy",
+      "unique_id": "gbc-hacks.com.neogamelab.neostation.sameboy",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"sameboy\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: TGB Dual",
+      "unique_id": "gbc-hacks.com.neogamelab.neostation.tgbdual",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"tgbdual\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: DoubleCherryGB",
+      "unique_id": "gbc-hacks.com.neogamelab.neostation.DoubleCherryGB",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"DoubleCherryGB\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Mesen-S",
+      "unique_id": "gbc-hacks.com.neogamelab.neostation.mesen-s",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mesen-s\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: VBA-M",
+      "unique_id": "gbc-hacks.com.neogamelab.neostation.vbam",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"vbam\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: mGBA",
+      "unique_id": "gbc-hacks.com.neogamelab.neostation.mgba",
+      "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mgba\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: fixGB",
+      "unique_id": "gbc-hacks.com.neogamelab.neostation.fixgb",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fixgb\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --activity-clear-task --activity-clear-top"
         }
       }
     }

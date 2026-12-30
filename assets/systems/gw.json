@@ -32,50 +32,12 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 GW",
-      "default_core": true,
-      "unique_id": "gw.ra64.gw",
-      "description": "Supported extensions: mgw.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"gw\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 MAME/MESS",
-      "unique_id": "gw.ra64.mamemess",
-      "description": "Supported extensions: zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"mamemess\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 GW",
-      "default_core": true,
-      "unique_id": "gw.ra32.gw",
-      "description": "Supported extensions: mgw.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"gw\""
-        }
-      }
-    },
-    {
       "name": "RetroArch GW",
       "default_core": true,
       "unique_id": "gw.ra.gw",
       "description": "Supported extensions: mgw.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"gw\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L gw_libretro.dll \"{file.path}\""
@@ -98,9 +60,6 @@
       "description": "Supported extensions: zip",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"mamemess\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mamemess_libretro.dll \"{file.path}\""
@@ -114,6 +73,18 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L mamemess_libretro.dylib \"{file.path}\""
+        }
+      }
+    },
+    {
+      "name": "Built-in: GW",
+      "default_standalone": true,
+      "unique_id": "gw.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gw\" --es SYSTEM \"gw\" --es EXT \"mgw\" --activity-clear-task --activity-clear-top"
         }
       }
     }

@@ -16,7 +16,6 @@ import java.util.zip.ZipInputStream
  */
 internal class BuiltInCore(
     val name: String,
-    val extensions: Set<String>,
     private val sha256: Map<String, String>? = null,
 ) {
     /** Returns the core on disk, downloading it on first use. Call off the main thread. */
@@ -143,13 +142,18 @@ internal class BuiltInCore(
             return digest.digest().joinToString("") { "%02x".format(it) }
         }
 
-        fun byName(name: String?): BuiltInCore? = ALL[name]
+        /** The pinned core of that name, or libretro's latest one. */
+        fun byName(name: String?): BuiltInCore? = when {
+            name == null || !NAME.matches(name) -> null
+            else -> PINNED[name] ?: BuiltInCore(name)
+        }
 
-        private val ALL: Map<String, BuiltInCore>
+        private val NAME = Regex("[A-Za-z0-9_-]+")
+
+        private val PINNED: Map<String, BuiltInCore>
             get() = listOf(
                 BuiltInCore(
                     "fceumm",
-                    setOf("nes", "fds", "unf", "unif"),
                     mapOf(
                         "arm64-v8a" to
                             "dd8d04bbd203abde4559d53e878c9937a8a9d862eb95dd0d67d9719dca509666",
@@ -161,7 +165,6 @@ internal class BuiltInCore(
                 ),
                 BuiltInCore(
                     "snes9x",
-                    setOf("sfc", "smc", "swc", "fig", "bs"),
                     mapOf(
                         "arm64-v8a" to
                             "59a0f4c1c5067467e6ef132a6764da2758f7687e05ee3c2d386cfbade99951c5",
@@ -173,7 +176,6 @@ internal class BuiltInCore(
                 ),
                 BuiltInCore(
                     "gambatte",
-                    setOf("gb", "gbc", "dmg"),
                     mapOf(
                         "arm64-v8a" to
                             "d10b923679f6d117370a7369204fe80d749c8d857b03b30565178d8fcaca8fcc",
@@ -185,7 +187,6 @@ internal class BuiltInCore(
                 ),
                 BuiltInCore(
                     "mgba",
-                    setOf("gba", "gb", "gbc"),
                     mapOf(
                         "arm64-v8a" to
                             "a1ff030b245016dea59a8cb56d56d7810491af07bc11a1b20ac4dce2908194be",
@@ -197,7 +198,6 @@ internal class BuiltInCore(
                 ),
                 BuiltInCore(
                     "genesis_plus_gx",
-                    setOf("md", "gen", "smd", "bin", "68k", "sgd"),
                     mapOf(
                         "arm64-v8a" to
                             "20723c106d23177dc38f69b1415021ed7acec0ac54927dca3cbb0e20937692e1",
@@ -209,7 +209,6 @@ internal class BuiltInCore(
                 ),
                 BuiltInCore(
                     "ppsspp",
-                    setOf("iso", "cso", "chd", "pbp", "elf", "prx"),
                     mapOf(
                         "arm64-v8a" to
                             "47a5d3e1d1b9072eafb0b5dc4894f27c881520238755ed1cfa7ad45f2380110a",
@@ -219,14 +218,6 @@ internal class BuiltInCore(
                             "b8ab3f7d64e00349839dde9ea2fd000753c55c4555e724bed126e30362b9c5a4",
                     ),
                 ),
-                BuiltInCore("nestopia", setOf("nes", "fds", "unf", "unif")),
-                BuiltInCore("mesen", setOf("nes", "fds", "unf", "unif")),
-                BuiltInCore("snes9x2010", setOf("sfc", "smc", "swc", "fig")),
-                BuiltInCore("bsnes", setOf("sfc", "smc")),
-                BuiltInCore("mesen-s", setOf("sfc", "smc", "swc", "fig")),
-                BuiltInCore("sameboy", setOf("gb", "gbc", "dmg")),
-                BuiltInCore("vba_next", setOf("gba")),
-                BuiltInCore("picodrive", setOf("md", "gen", "smd", "bin", "68k", "sgd")),
             ).associateBy { it.name }
     }
 }

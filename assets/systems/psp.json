@@ -97,39 +97,12 @@
       }
     },
     {
-      "name": "RetroArch64 PPSSPP",
-      "default_core": true,
-      "unique_id": "psp.ra64.ppsspp",
-      "description": "Supported extensions: cso, elf, iso, pbp, prx.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"ppsspp\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 PPSSPP",
-      "default_core": true,
-      "unique_id": "psp.ra32.ppsspp",
-      "description": "Supported extensions: cso, elf, iso, pbp, prx.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"ppsspp\""
-        }
-      }
-    },
-    {
       "name": "RetroArch PPSSPP",
       "default_core": true,
       "unique_id": "psp.ra.ppsspp",
       "description": "Supported extensions: cso, elf, iso, pbp, prx.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"ppsspp\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L ppsspp_libretro.dll \"{file.path}\""
@@ -148,12 +121,13 @@
     },
     {
       "name": "Built-in: PPSSPP",
+      "default_standalone": true,
       "unique_id": "psp.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"ppsspp\" --es SYSTEM \"psp\" --activity-clear-task --activity-clear-top"
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"ppsspp\" --es SYSTEM \"psp\" --es EXT \"iso,cso,chd,pbp,elf,prx\" --activity-clear-task --activity-clear-top"
         }
       }
     }
