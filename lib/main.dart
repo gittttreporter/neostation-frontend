@@ -1,6 +1,7 @@
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:neostation/widgets/brand_logo.dart';
+import 'package:neostation/services/built_in_save_folders.dart';
 import 'package:neostation/services/startup_language.dart';
 import 'package:neostation/widgets/west_button_glyph.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
@@ -461,6 +462,9 @@ void main() async {
   // an earlier failure, every path) is still missing: try again now. Does
   // nothing when it already finished.
   await fileProvider.initialize();
+
+  // Before any sync can run, so it finds the built-in emulator's saves.
+  await BuiltInSaveFolders.register();
 
   // Which games may still be open in an emulator, from before this start
   // (cleared by a reboot): no sync but a launch writes their saves. Read
