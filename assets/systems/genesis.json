@@ -368,13 +368,24 @@
       }
     },
     {
-      "name": "Built-in (Lemuroid engine)",
+      "name": "Built-in: Genesis Plus GX",
       "unique_id": "genesis.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
           "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"genesis_plus_gx\" --es SYSTEM \"genesis\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: PicoDrive",
+      "unique_id": "genesis.com.neogamelab.neostation.picodrive",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"picodrive\" --es SYSTEM \"genesis\" --activity-clear-task --activity-clear-top"
         }
       }
     }

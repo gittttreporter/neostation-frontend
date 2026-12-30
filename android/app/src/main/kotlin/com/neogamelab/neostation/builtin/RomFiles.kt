@@ -2,6 +2,7 @@ package com.neogamelab.neostation.builtin
 
 import android.content.Context
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
 import java.io.File
 import java.io.IOException
@@ -11,10 +12,12 @@ import java.util.zip.ZipInputStream
 /** A ROM copied into the cache, where a core can open it by path. */
 internal class LoadedRom(val file: File, val saveName: String)
 
+internal class OpenRom(val descriptor: ParcelFileDescriptor, val fileName: String)
+
 internal object RomFiles {
     /** Copies the ROM at [location] (content URI, file URI or path). Call off the main thread. */
     fun load(context: Context, location: String, extensions: Set<String>): LoadedRom {
-        val uri = if (location.startsWith("/")) Uri.fromFile(File(location)) else Uri.parse(location)
+        val uri = toUri(location)
         val name = displayName(context, uri)
         val extension = name.substringAfterLast('.', "").lowercase()
         val dir = File(context.cacheDir, "builtin").apply { mkdirs() }
@@ -31,6 +34,23 @@ internal object RomFiles {
         }
         return LoadedRom(file, name.substringBeforeLast('.'))
     }
+
+    /** Opens a large ROM where it is, so the core can read it without a copy. */
+    fun open(context: Context, location: String, extensions: Set<String>): OpenRom {
+        val uri = toUri(location)
+        val name = displayName(context, uri)
+        val extension = name.substringAfterLast('.', "").lowercase()
+        if (extension !in extensions) throw IOException("Unsupported file type: .$extension")
+        val descriptor = if (uri.scheme == "file") {
+            ParcelFileDescriptor.open(File(uri.path!!), ParcelFileDescriptor.MODE_READ_ONLY)
+        } else {
+            context.contentResolver.openFileDescriptor(uri, "r")
+        } ?: throw IOException("Cannot open $name")
+        return OpenRom(descriptor, name)
+    }
+
+    private fun toUri(location: String): Uri =
+        if (location.startsWith("/")) Uri.fromFile(File(location)) else Uri.parse(location)
 
     private fun unzip(input: InputStream, dir: File, extensions: Set<String>): File {
         val zip = ZipInputStream(input)

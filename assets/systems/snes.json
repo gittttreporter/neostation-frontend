@@ -1084,13 +1084,46 @@
       }
     },
     {
-      "name": "Built-in (Lemuroid engine)",
+      "name": "Built-in: Snes9x",
       "unique_id": "snes.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
           "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x\" --es SYSTEM \"snes\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Snes9x 2010",
+      "unique_id": "snes.com.neogamelab.neostation.snes9x2010",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"snes9x2010\" --es SYSTEM \"snes\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Mesen-S",
+      "unique_id": "snes.com.neogamelab.neostation.mesen-s",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mesen-s\" --es SYSTEM \"snes\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: bsnes",
+      "unique_id": "snes.com.neogamelab.neostation.bsnes",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"bsnes\" --es SYSTEM \"snes\" --activity-clear-task --activity-clear-top"
         }
       }
     }

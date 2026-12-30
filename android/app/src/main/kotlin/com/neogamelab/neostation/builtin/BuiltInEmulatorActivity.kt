@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.hardware.input.InputManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Process
 import android.util.Log
 import android.view.InputDevice
 import android.view.KeyEvent
@@ -17,6 +18,8 @@ import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.Toast
 import com.neogamelab.neostation.R
+import com.swordfish.libretrodroid.Variable
+import com.swordfish.libretrodroid.VirtualFile
 import com.swordfish.libretrodroid.session.LibretroDroidSession
 import com.swordfish.libretrodroid.session.SessionConfig
 import com.swordfish.libretrodroid.session.SessionState
@@ -40,6 +43,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private lateinit var sramFile: File
     private lateinit var stateFile: File
     private var resumed = false
+    private var isPsp = false
     private var menu: AlertDialog? = null
     private val held = mutableSetOf<Int>()
 
@@ -59,9 +63,18 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
 
             override fun surfaceDestroyed(holder: SurfaceHolder) = detach()
         })
-        controls = TouchControls(this, { action, key ->
-            LibretroDroidSession.sendKeyEvent(action, key)
-        }, ::showMenu)
+        isPsp = intent.getStringExtra("CORE") == "ppsspp"
+        controls = TouchControls(
+            this,
+            psp = isPsp,
+            send = { action, key -> LibretroDroidSession.sendKeyEvent(action, key) },
+            stick = { x, y ->
+                LibretroDroidSession.sendMotionEvent(
+                    LibretroDroidSession.MOTION_SOURCE_ANALOG_LEFT, x, y,
+                )
+            },
+            onMenu = ::showMenu,
+        )
         val root = FrameLayout(this)
         root.addView(surface)
         root.addView(controls)
@@ -84,22 +97,28 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private fun start(core: BuiltInCore, location: String, system: String) {
         scope.launch {
             try {
-                val (coreFile, rom) = withContext(Dispatchers.IO) {
-                    core.obtain(applicationContext) to
-                        RomFiles.load(applicationContext, location, core.extensions)
-                }
                 val base = File(getExternalFilesDir(null) ?: filesDir, "builtin")
                 val saves = File(base, "saves/${safe(system)}").apply { mkdirs() }
                 val systemDir = File(base, "system").apply { mkdirs() }
-                sramFile = File(saves, "${rom.saveName}.srm")
-                stateFile = File(saves, "${rom.saveName}.${core.name}.state")
+                val coreFile = withContext(Dispatchers.IO) {
+                    if (isPsp) BuiltInCore.installPpssppAssets(applicationContext, systemDir)
+                    core.obtain(applicationContext)
+                }
+                val (game, saveName) = withContext(Dispatchers.IO) { openGame(core, location) }
+                sramFile = File(saves, "$saveName.srm")
+                stateFile = File(saves, "$saveName.${core.name}.state")
 
                 LibretroDroidSession.create(
                     SessionConfig(
                         coreFilePath = coreFile.absolutePath,
-                        game = SessionConfig.GameSource.Path(rom.file.absolutePath),
+                        game = game,
                         systemDirectory = systemDir.absolutePath,
                         savesDirectory = saves.absolutePath,
+                        variables = if (isPsp) {
+                            arrayOf(Variable("ppsspp_frame_duplication", "enabled"))
+                        } else {
+                            emptyArray()
+                        },
                         glesVersion = SessionConfig.GlesVersion.GLES_3,
                         refreshRate = screenRefreshRate(),
                     ),
@@ -120,6 +139,18 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                 fail(e)
             }
         }
+    }
+
+    /** The game as the engine takes it, and the name its saves go under. */
+    private fun openGame(core: BuiltInCore, location: String): Pair<SessionConfig.GameSource, String> {
+        if (!isPsp) {
+            val rom = RomFiles.load(applicationContext, location, core.extensions)
+            return SessionConfig.GameSource.Path(rom.file.absolutePath) to rom.saveName
+        }
+        val rom = RomFiles.open(applicationContext, location, core.extensions)
+        val file = VirtualFile("/virtual/file/path/${rom.fileName}", rom.descriptor)
+        return SessionConfig.GameSource.VirtualFiles(listOf(file)) to
+            rom.fileName.substringBeforeLast('.')
     }
 
     private fun attachIfReady() {
@@ -158,6 +189,8 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         menu?.dismiss()
         endSession()
         super.onDestroy()
+        // Cores keep global state, so each game gets a fresh ":player" process.
+        if (isFinishing && owner == null) Process.killProcess(Process.myPid())
     }
 
     private fun endSession() {
@@ -266,9 +299,16 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         val port = port(event.device)
         val hatX = event.getAxisValue(MotionEvent.AXIS_HAT_X)
         val hatY = event.getAxisValue(MotionEvent.AXIS_HAT_Y)
-        // None of these systems has a stick, so the left stick drives the d-pad too.
-        val x = if (hatX != 0f) hatX else digital(event.getAxisValue(MotionEvent.AXIS_X))
-        val y = if (hatY != 0f) hatY else digital(event.getAxisValue(MotionEvent.AXIS_Y))
+        val stickX = event.getAxisValue(MotionEvent.AXIS_X)
+        val stickY = event.getAxisValue(MotionEvent.AXIS_Y)
+        if (isPsp) {
+            LibretroDroidSession.sendMotionEvent(
+                LibretroDroidSession.MOTION_SOURCE_ANALOG_LEFT, stickX, stickY, port,
+            )
+        }
+        // The other systems have no stick, so there it drives the d-pad too.
+        val x = if (hatX != 0f || isPsp) hatX else digital(stickX)
+        val y = if (hatY != 0f || isPsp) hatY else digital(stickY)
         LibretroDroidSession.sendMotionEvent(LibretroDroidSession.MOTION_SOURCE_DPAD, x, y, port)
         return true
     }

@@ -11,11 +11,16 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
 
-/** A plain on-screen pad. [send] takes the Android key code the engine understands. */
+/**
+ * A plain on-screen pad. [send] takes the Android key code the engine understands,
+ * [stick] the analog position, which only the PSP has.
+ */
 @SuppressLint("ViewConstructor", "ClickableViewAccessibility")
 internal class TouchControls(
     context: Context,
+    psp: Boolean,
     private val send: (action: Int, keyCode: Int) -> Unit,
+    stick: (x: Float, y: Float) -> Unit,
     onMenu: () -> Unit,
 ) : FrameLayout(context) {
     private val pad = FrameLayout(context)
@@ -29,15 +34,17 @@ internal class TouchControls(
         key("◀", KeyEvent.KEYCODE_DPAD_LEFT, left, 16, 80)
         key("▶", KeyEvent.KEYCODE_DPAD_RIGHT, left, 128, 80)
         // Libretro's layout: A on the right, B at the bottom.
-        key("A", KeyEvent.KEYCODE_BUTTON_A, right, 16, 80)
-        key("B", KeyEvent.KEYCODE_BUTTON_B, right, 72, 24)
-        key("X", KeyEvent.KEYCODE_BUTTON_X, right, 72, 136)
-        key("Y", KeyEvent.KEYCODE_BUTTON_Y, right, 128, 80)
+        key(if (psp) "○" else "A", KeyEvent.KEYCODE_BUTTON_A, right, 16, 80)
+        key(if (psp) "✕" else "B", KeyEvent.KEYCODE_BUTTON_B, right, 72, 24)
+        key(if (psp) "△" else "X", KeyEvent.KEYCODE_BUTTON_X, right, 72, 136)
+        key(if (psp) "□" else "Y", KeyEvent.KEYCODE_BUTTON_Y, right, 128, 80)
         key("L", KeyEvent.KEYCODE_BUTTON_L1, Gravity.TOP or Gravity.START, 16, 16)
         key("R", KeyEvent.KEYCODE_BUTTON_R1, Gravity.TOP or Gravity.END, 16, 16)
         val middle = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
         key("SELECT", KeyEvent.KEYCODE_BUTTON_SELECT, middle, -48, 16)
         key("START", KeyEvent.KEYCODE_BUTTON_START, middle, 48, 16)
+
+        if (psp) addStick(stick)
 
         val menu = button("≡").apply { setOnClickListener { onMenu() } }
         addView(menu, params(Gravity.TOP or Gravity.CENTER_HORIZONTAL, 0, 8))
@@ -64,6 +71,23 @@ internal class TouchControls(
             true
         }
         pad.addView(view, params(gravity, x, y))
+    }
+
+    private fun addStick(stick: (x: Float, y: Float) -> Unit) {
+        val view = button("●")
+        view.setOnTouchListener { v, event ->
+            val released = event.actionMasked == MotionEvent.ACTION_UP ||
+                event.actionMasked == MotionEvent.ACTION_CANCEL
+            val x = if (released) 0f else (event.x / v.width * 2 - 1).coerceIn(-1f, 1f)
+            val y = if (released) 0f else (event.y / v.height * 2 - 1).coerceIn(-1f, 1f)
+            stick(x, y)
+            true
+        }
+        val size = (96 * resources.displayMetrics.density).toInt()
+        val place = params(Gravity.BOTTOM or Gravity.START, 196, 88)
+        place.width = size
+        place.height = size
+        pad.addView(view, place)
     }
 
     private fun button(label: String) = TextView(context).apply {

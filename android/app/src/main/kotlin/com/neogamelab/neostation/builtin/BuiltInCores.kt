@@ -7,65 +7,141 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import java.util.zip.ZipInputStream
 
-/** A libretro core, pinned to one release of LemuroidCores and checked by SHA-256. */
+/**
+ * A libretro core. With [sha256] it is pinned to one release of LemuroidCores and
+ * checked. Without, it is the latest build from libretro's own server, trusted on
+ * HTTPS alone, as RetroArch does, and kept once downloaded.
+ */
 internal class BuiltInCore(
     val name: String,
     val extensions: Set<String>,
-    private val sha256: Map<String, String>,
+    private val sha256: Map<String, String>? = null,
 ) {
-    private val fileName = "lib${name}_libretro_android.so"
-
     /** Returns the core on disk, downloading it on first use. Call off the main thread. */
     fun obtain(context: Context): File {
-        val abi = Build.SUPPORTED_ABIS.firstOrNull { it in sha256 }
-            ?: throw IOException("No $name core for this device")
-        val expected = sha256.getValue(abi)
+        val abi = Build.SUPPORTED_ABIS.firstOrNull {
+            if (sha256 != null) it in sha256 else it in BUILDBOT_ABIS
+        } ?: throw IOException("No $name core for this device")
+        return if (sha256 != null) pinned(context, abi, sha256.getValue(abi)) else latest(context, abi)
+    }
+
+    private fun pinned(context: Context, abi: String, expected: String): File {
+        val fileName = "lib${name}_libretro_android.so"
         val dir = File(context.filesDir, "builtin/cores/$VERSION").apply { mkdirs() }
         val core = File(dir, fileName)
-        if (core.isFile && hash(core) == expected) return core
+        val url = "$BASE/$VERSION/lemuroid_core_$name/src/main/jniLibs/$abi/$fileName"
+        downloadVerified(url, core, expected)
+        return core
+    }
 
-        val url = URL("$BASE/$VERSION/lemuroid_core_$name/src/main/jniLibs/$abi/$fileName")
-        val partial = File(dir, "$fileName.download")
+    private fun latest(context: Context, abi: String): File {
+        val fileName = "${name}_libretro_android.so"
+        val dir = File(context.filesDir, "builtin/cores/latest").apply { mkdirs() }
+        val core = File(dir, fileName)
+        if (core.isFile) return core
+
+        val archive = File(dir, "$fileName.zip")
+        val partial = File(dir, "$fileName.part")
         try {
-            val connection = url.openConnection() as HttpURLConnection
-            connection.connectTimeout = TIMEOUT_MS
-            connection.readTimeout = TIMEOUT_MS
-            try {
-                if (connection.responseCode != HttpURLConnection.HTTP_OK) {
-                    throw IOException("Core download failed: HTTP ${connection.responseCode}")
+            download("$BUILDBOT/$abi/$fileName.zip", archive)
+            ZipInputStream(archive.inputStream()).use { zip ->
+                while (true) {
+                    val entry = zip.nextEntry ?: throw IOException("No core in the download")
+                    if (entry.name == fileName) break
                 }
-                connection.inputStream.use { input ->
-                    partial.outputStream().use { input.copyTo(it) }
-                }
-            } finally {
-                connection.disconnect()
+                partial.outputStream().use { zip.copyTo(it) }
             }
-            if (hash(partial) != expected) throw IOException("Core checksum mismatch: $name")
             if (!partial.renameTo(core)) throw IOException("Cannot save core: $name")
             return core
         } finally {
+            archive.delete()
             partial.delete()
         }
-    }
-
-    private fun hash(file: File): String {
-        val digest = MessageDigest.getInstance("SHA-256")
-        file.inputStream().use { input ->
-            val buffer = ByteArray(64 * 1024)
-            while (true) {
-                val read = input.read(buffer)
-                if (read < 0) break
-                digest.update(buffer, 0, read)
-            }
-        }
-        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
     companion object {
         private const val VERSION = "1.18"
         private const val BASE = "https://github.com/Swordfish90/LemuroidCores/raw"
+        private const val BUILDBOT = "https://buildbot.libretro.com/nightly/android/latest"
+        private val BUILDBOT_ABIS = setOf("arm64-v8a", "armeabi-v7a", "x86_64")
         private const val TIMEOUT_MS = 20_000
+        private const val PPSSPP_ASSETS =
+            "eb9fd78c91f5045fb047141d4c824366c45282cae1bbb47d16e0b6c45f417256"
+
+        /** The files PPSSPP needs next to it, unpacked into [systemDir]/PPSSPP. */
+        fun installPpssppAssets(context: Context, systemDir: File) {
+            val target = File(systemDir, "PPSSPP")
+            val marker = File(target, ".neostation-$VERSION")
+            if (marker.isFile) return
+
+            val archive = File(context.cacheDir, "ppsspp-assets.zip")
+            try {
+                downloadVerified("$BASE/$VERSION/assets/ppsspp.zip", archive, PPSSPP_ASSETS)
+                target.mkdirs()
+                val root = target.canonicalPath + File.separator
+                ZipInputStream(archive.inputStream()).use { zip ->
+                    while (true) {
+                        val entry = zip.nextEntry ?: break
+                        val file = File(target, entry.name)
+                        if (!file.canonicalPath.startsWith(root)) {
+                            throw IOException("Unsafe path in the PPSSPP files")
+                        }
+                        if (entry.isDirectory) {
+                            file.mkdirs()
+                        } else {
+                            file.parentFile?.mkdirs()
+                            file.outputStream().use { zip.copyTo(it) }
+                        }
+                    }
+                }
+                marker.createNewFile()
+            } finally {
+                archive.delete()
+            }
+        }
+
+        private fun downloadVerified(url: String, target: File, expected: String) {
+            if (target.isFile && hash(target) == expected) return
+            val partial = File(target.path + ".download")
+            try {
+                download(url, partial)
+                if (hash(partial) != expected) throw IOException("Checksum mismatch: ${target.name}")
+                if (!partial.renameTo(target)) throw IOException("Cannot save ${target.name}")
+            } finally {
+                partial.delete()
+            }
+        }
+
+        private fun download(url: String, target: File) {
+            val connection = URL(url).openConnection() as HttpURLConnection
+            connection.connectTimeout = TIMEOUT_MS
+            connection.readTimeout = TIMEOUT_MS
+            try {
+                if (connection.responseCode != HttpURLConnection.HTTP_OK) {
+                    throw IOException("Download failed: HTTP ${connection.responseCode}")
+                }
+                connection.inputStream.use { input ->
+                    target.outputStream().use { input.copyTo(it) }
+                }
+            } finally {
+                connection.disconnect()
+            }
+        }
+
+        private fun hash(file: File): String {
+            val digest = MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buffer = ByteArray(64 * 1024)
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    digest.update(buffer, 0, read)
+                }
+            }
+            return digest.digest().joinToString("") { "%02x".format(it) }
+        }
 
         fun byName(name: String?): BuiltInCore? = ALL[name]
 
@@ -131,6 +207,26 @@ internal class BuiltInCore(
                             "f943eeb7226233fd5825a2a9d22f7765ecc0217e4bddefefae25d0fe0c4a60e6",
                     ),
                 ),
+                BuiltInCore(
+                    "ppsspp",
+                    setOf("iso", "cso", "chd", "pbp", "elf", "prx"),
+                    mapOf(
+                        "arm64-v8a" to
+                            "47a5d3e1d1b9072eafb0b5dc4894f27c881520238755ed1cfa7ad45f2380110a",
+                        "armeabi-v7a" to
+                            "6f5c3c88cb796090af0f50da2313cc03c87772d4356f944c0781ba2cc8462ca8",
+                        "x86_64" to
+                            "b8ab3f7d64e00349839dde9ea2fd000753c55c4555e724bed126e30362b9c5a4",
+                    ),
+                ),
+                BuiltInCore("nestopia", setOf("nes", "fds", "unf", "unif")),
+                BuiltInCore("mesen", setOf("nes", "fds", "unf", "unif")),
+                BuiltInCore("snes9x2010", setOf("sfc", "smc", "swc", "fig")),
+                BuiltInCore("bsnes", setOf("sfc", "smc")),
+                BuiltInCore("mesen-s", setOf("sfc", "smc", "swc", "fig")),
+                BuiltInCore("sameboy", setOf("gb", "gbc", "dmg")),
+                BuiltInCore("vba_next", setOf("gba")),
+                BuiltInCore("picodrive", setOf("md", "gen", "smd", "bin", "68k", "sgd")),
             ).associateBy { it.name }
     }
 }

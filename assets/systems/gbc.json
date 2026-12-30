@@ -638,13 +638,35 @@
       }
     },
     {
-      "name": "Built-in (Lemuroid engine)",
+      "name": "Built-in: Gambatte",
       "unique_id": "gbc.com.neogamelab.neostation",
       "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
           "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"gambatte\" --es SYSTEM \"gbc\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: mGBA",
+      "unique_id": "gbc.com.neogamelab.neostation.mgba",
+      "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mgba\" --es SYSTEM \"gbc\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: SameBoy",
+      "unique_id": "gbc.com.neogamelab.neostation.sameboy",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"sameboy\" --es SYSTEM \"gbc\" --activity-clear-task --activity-clear-top"
         }
       }
     }

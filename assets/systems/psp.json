@@ -145,6 +145,17 @@
           "args": "-L ppsspp_libretro.dylib \"{file.path}\""
         }
       }
+    },
+    {
+      "name": "Built-in: PPSSPP",
+      "unique_id": "psp.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads the emulator core on first use.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"ppsspp\" --es SYSTEM \"psp\" --activity-clear-task --activity-clear-top"
+        }
+      }
     }
   ],
   "neosync": {
