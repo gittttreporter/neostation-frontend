@@ -127,6 +127,37 @@ class LauncherService {
     };
   }
 
+  /// The built-in Android emulator entry to launch in place of [playerId],
+  /// an entry that can't be launched here: a RetroArch choice saved before the
+  /// built-in cores replaced it. Null when the system has no built-in entry.
+  ///
+  /// The entry for the same core wins, then the system's default one.
+  String? builtInReplacement(String systemId, String? playerId) {
+    final config = _configs[systemId];
+    if (config == null) return null;
+    final builtIns = ((config['emulators'] ?? config['players'] ?? []) as List)
+        .where((player) {
+          final android = player['platforms']?['android'];
+          return android?['launch_arguments']?.toString().contains(
+                '.builtin.BuiltInEmulatorActivity',
+              ) ??
+              false;
+        })
+        .toList();
+    if (builtIns.isEmpty) return null;
+
+    final core = playerId?.split('.').last.toLowerCase();
+    final match = builtIns.firstWhere(
+      (player) =>
+          player['unique_id'].toString().split('.').last.toLowerCase() == core,
+      orElse: () => builtIns.firstWhere(
+        (player) => player['default_standalone'] == true,
+        orElse: () => builtIns.first,
+      ),
+    );
+    return match['unique_id']?.toString();
+  }
+
   /// Generates a comprehensive launch command or intent specification for a game.
   ///
   /// Resolves placeholders, platform-specific arguments, and Android intent

@@ -178,11 +178,38 @@ class GameLaunchService {
       }
 
       if (configLoaded) {
-        final launchCmd = LauncherService.instance.getLaunchCommand(
+        var launchCmd = LauncherService.instance.getLaunchCommand(
           system,
           game,
           preferredPlayerId,
         );
+
+        // The built-in emulator needs the core and game its entry passes, so
+        // it must not be left to the standalone fallback below, which passes
+        // neither.
+        if (launchCmd.isEmpty && Platform.isAndroid) {
+          final fallback = await _getStandaloneEmulatorForSystem(
+            system,
+            preferredUniqueId: preferredPlayerId,
+          );
+          if (!context.mounted) return GameLaunchResult.failure('', '');
+          final package = fallback?['android_package_name']?.toString();
+          final builtIn =
+              package == null || package == 'com.neogamelab.neostation'
+              ? LauncherService.instance.builtInReplacement(
+                  system.folderName,
+                  preferredPlayerId,
+                )
+              : null;
+          if (builtIn != null) {
+            _log.i('[EmuSel] "$preferredPlayerId" replaced by $builtIn');
+            launchCmd = LauncherService.instance.getLaunchCommand(
+              system,
+              game,
+              builtIn,
+            );
+          }
+        }
 
         if (launchCmd.isNotEmpty) {
           if (Platform.isAndroid &&
