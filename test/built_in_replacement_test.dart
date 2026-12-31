@@ -11,7 +11,7 @@ void main() {
   });
 
   test('a removed RetroArch choice keeps its core', () {
-    for (final id in ['gb.ra.sameboy', 'gb.ra64.sameboy', 'gb.ra.fixgb']) {
+    for (final id in ['gb.ra.sameboy', 'gb.ra64.sameboy', 'gb.ra.mgba']) {
       expect(
         launcher.builtInReplacement('gb', id),
         'gb.com.neogamelab.neostation.${id.split('.').last}',
@@ -24,5 +24,14 @@ void main() {
 
     expect(fallback, 'gb.com.neogamelab.neostation');
     expect(launcher.builtInReplacement('gb', null), fallback);
+  });
+
+  test('fixGB, removed for its black screen, moves to the default core', () {
+    for (final id in ['gb.ra.fixgb', 'gb.com.neogamelab.neostation.fixgb']) {
+      expect(
+        launcher.builtInReplacement('gb', id),
+        'gb.com.neogamelab.neostation',
+      );
+    }
   });
 }

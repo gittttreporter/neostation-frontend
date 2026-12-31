@@ -452,17 +452,6 @@
           "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"mgba\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
         }
       }
-    },
-    {
-      "name": "Built-in: fixGB",
-      "unique_id": "gbc-hacks.com.neogamelab.neostation.fixgb",
-      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.localuri}\" --es CORE \"fixgb\" --es SYSTEM \"gbc-hacks\" --es EXT \"bin,cgb,dmg,gb,gbc,gbs,rom,sgb\" --es RA \"6\" --activity-clear-task --activity-clear-top"
-        }
-      }
     }
   ],
   "neosync": {
