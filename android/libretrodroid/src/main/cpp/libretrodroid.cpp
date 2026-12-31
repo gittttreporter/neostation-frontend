@@ -27,6 +27,7 @@
 #include "libretrodroid.h"
 #include "achievements.h"
 #include "rewind.h"
+#include "pixelconvert.h"
 #include "utils/libretrodroidexception.h"
 #include "log.h"
 #include "core.h"
@@ -197,7 +198,12 @@ void LibretroDroid::onContextCreated() {
         Environment::getInstance().isUseDepth(),
         Environment::getInstance().isUseStencil(),
         openglESVersion,
-        Environment::getInstance().getPixelFormat(),
+        // 32-bit frames drawn by the core itself are packed to 16-bit first, see
+        // handleVideoRefresh: they showed as a black screen otherwise.
+        !Environment::getInstance().isUseHwAcceleration() &&
+                Environment::getInstance().getPixelFormat() == RETRO_PIXEL_FORMAT_XRGB8888
+            ? RETRO_PIXEL_FORMAT_RGB565
+            : Environment::getInstance().getPixelFormat(),
         sharedContext.get()
     };
 
@@ -583,7 +589,13 @@ void LibretroDroid::handleVideoRefresh(
     if (video && data != nullptr) {
         frameSubmitted = true;
         SharedContext::Scope context(sharedContext.get(), SharedContext::Target::Frontend);
-        video->onNewFrame(data, width, height, pitch);
+        if (!Environment::getInstance().isUseHwAcceleration() &&
+            Environment::getInstance().getPixelFormat() == RETRO_PIXEL_FORMAT_XRGB8888) {
+            xrgb8888ToRgb565(data, width, height, pitch, convertedFrame);
+            video->onNewFrame(convertedFrame.data(), width, height, width * sizeof(uint16_t));
+        } else {
+            video->onNewFrame(data, width, height, pitch);
+        }
         video->renderFrame();
     }
 }

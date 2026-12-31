@@ -178,6 +178,7 @@ private:
     InitializationStage initializationStage = InitializationStage::New;
 
     bool rewound = false;
+    std::vector<uint16_t> convertedFrame;
     std::unique_ptr<Core> core;
     std::unique_ptr<Audio> audio;
     std::unique_ptr<Video> video;
