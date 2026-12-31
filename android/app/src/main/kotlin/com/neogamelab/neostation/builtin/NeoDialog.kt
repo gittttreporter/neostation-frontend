@@ -13,7 +13,6 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -76,22 +75,6 @@ internal class NeoDialog(private val activity: Activity, title: String) {
         content.addView(label(text, 13f, faded(theme.onSurface, 0.7f)).apply {
             setPadding(dp(4), 0, dp(4), dp(10))
         })
-    }
-
-    fun field(hint: String, inputType: Int): EditText {
-        val field = EditText(activity).apply {
-            this.hint = hint
-            this.inputType = inputType
-            setSingleLine()
-            textSize = 14f
-            setTextColor(theme.onSurface)
-            setHintTextColor(faded(theme.onSurface, 0.45f))
-            typeface = theme.font ?: Typeface.DEFAULT
-            background = states(faded(theme.onSurface, 0.06f), faded(theme.onSurface, 0.16f))
-            setPadding(dp(12), dp(8), dp(12), dp(8))
-        }
-        add(field)
-        return field
     }
 
     /** A row that closes the dialog, then runs [action]. */

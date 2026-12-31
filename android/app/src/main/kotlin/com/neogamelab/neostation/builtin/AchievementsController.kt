@@ -1,39 +1,36 @@
 package com.neogamelab.neostation.builtin
 
 import android.app.Activity
-import android.content.Context
 import android.os.Build
 import android.os.ParcelFileDescriptor
-import android.text.InputType
 import android.util.Log
 import android.widget.Toast
 import com.neogamelab.neostation.R
 import com.swordfish.libretrodroid.Achievements
+import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 /**
- * RetroAchievements (softcore) for the built-in emulator. NeoStation itself
- * only holds the web API key, which can't unlock anything, so the player signs
- * in here once; only the token that comes back is kept.
+ * RetroAchievements (softcore) for the built-in emulator. The player signs in
+ * on NeoStation's RetroAchievements screen, and `BuiltInRaLogin` in Dart
+ * leaves the username and token in a file read here.
  */
 internal class AchievementsController(
     private val activity: Activity,
     private val scope: CoroutineScope,
     private val console: Int,
 ) : Achievements.Listener {
-    private val prefs =
-        activity.getSharedPreferences("retroachievements", Context.MODE_PRIVATE)
+    private val loginFile = File(activity.filesDir, "builtin_ra.json")
     private var romPath: String? = null
     private var disc: ParcelFileDescriptor? = null
     private var userAgent = ""
     private var closed = false
-
-    private val username get() = prefs.getString(USER, null)
 
     /** [path] and [descriptor] are as for [Achievements.loadGame]; this closes the latter. */
     fun start(path: String, descriptor: ParcelFileDescriptor? = null) {
@@ -42,8 +39,14 @@ internal class AchievementsController(
         Achievements.create(this)
         userAgent = "NeoStation/${version()} (Android ${Build.VERSION.RELEASE}) " +
             Achievements.userAgentClause().decodeToString()
-        val name = username ?: return
-        val token = prefs.getString(TOKEN, null) ?: return
+        val login = try {
+            JSONObject(loginFile.readText())
+        } catch (e: Exception) {
+            return
+        }
+        val name = login.optString("username")
+        val token = login.optString("token")
+        if (name.isEmpty() || token.isEmpty()) return
         Achievements.loginWithToken(name.toByteArray(), token.toByteArray())
         load()
     }
@@ -56,38 +59,6 @@ internal class AchievementsController(
     }
 
     fun onStateLoaded() = Achievements.reset()
-
-    /** The menu entry: signs in, or shows who is signed in. */
-    fun showAccount(onDismiss: () -> Unit) {
-        val name = username
-        val dialog = NeoDialog(activity, activity.getString(R.string.builtin_achievements))
-        if (name != null) {
-            dialog.message(activity.getString(R.string.builtin_ra_signed_in, name))
-                .item(activity.getString(android.R.string.ok))
-                .item(activity.getString(R.string.builtin_ra_sign_out)) {
-                    prefs.edit().clear().apply()
-                    Achievements.logout()
-                }
-        } else {
-            val user = dialog.field(
-                activity.getString(R.string.builtin_ra_username),
-                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
-            )
-            val password = dialog.field(
-                activity.getString(R.string.builtin_ra_password),
-                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD,
-            )
-            dialog.item(activity.getString(R.string.builtin_ra_sign_in)) {
-                val typed = user.text.toString().trim()
-                val secret = password.text.toString()
-                if (typed.isNotEmpty() && secret.isNotEmpty()) {
-                    Achievements.loginWithPassword(typed.toByteArray(), secret.toByteArray())
-                    load()
-                }
-            }.item(activity.getString(android.R.string.cancel))
-        }
-        dialog.show(onDismiss)
-    }
 
     private fun load() {
         val path = romPath ?: return
@@ -127,18 +98,10 @@ internal class AchievementsController(
     }
 
     override fun onLogin(result: Int, username: ByteArray?, token: ByteArray?, error: ByteArray?) {
-        if (result == 0 && username != null && token != null) {
-            prefs.edit()
-                .putString(USER, username.decodeToString())
-                .putString(TOKEN, token.decodeToString())
-                .apply()
-        } else {
-            // A network failure keeps the token for next time.
-            if (result == INVALID_CREDENTIALS || result == EXPIRED_TOKEN) {
-                prefs.edit().clear().apply()
-            }
-            toast(failure(error))
-        }
+        if (result == 0) return
+        // A network failure keeps the token for next time.
+        if (result == INVALID_CREDENTIALS || result == EXPIRED_TOKEN) loginFile.delete()
+        toast(failure(error))
     }
 
     override fun onGameLoaded(title: ByteArray?, unlocked: Int, total: Int, error: ByteArray?) {
@@ -176,8 +139,6 @@ internal class AchievementsController(
 
     private companion object {
         const val TAG = "BuiltInAchievements"
-        const val USER = "username"
-        const val TOKEN = "token"
         const val TIMEOUT_MS = 15_000
 
         // From rcheevos: RC_API_SERVER_RESPONSE_RETRYABLE_CLIENT_ERROR and rc_error.h.

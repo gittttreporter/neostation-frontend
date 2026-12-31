@@ -334,7 +334,6 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         held.clear()
         releaseSpeedKeys()
         LibretroDroidSession.stop()
-        var openingAccount = false
         val dialog = NeoDialog(this, "NeoStation")
             .item(getString(R.string.builtin_resume))
             .item(getString(R.string.builtin_save_state), ::saveState)
@@ -343,12 +342,6 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                 getString(R.string.builtin_fast_forward) + if (fastForward) "  ✓" else "",
                 ::toggleFastForward,
             )
-        achievements?.let { controller ->
-            dialog.item(getString(R.string.builtin_achievements)) {
-                openingAccount = true
-                controller.showAccount(::resumeGame)
-            }
-        }
         dialog.item(getString(R.string.builtin_quit), ::finish)
         if (hotkeys && InputDevice.getDeviceIds().any(::isController)) {
             dialog.message(
@@ -357,8 +350,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                 ),
             )
         }
-        // The account dialog resumes the game itself when it closes.
-        menu = dialog.show { if (!openingAccount) resumeGame() }
+        menu = dialog.show(::resumeGame)
     }
 
     private fun resumeGame() {

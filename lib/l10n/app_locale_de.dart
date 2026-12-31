@@ -1579,6 +1579,10 @@ const Map<String, dynamic> appLocaleDe = {
   AppLocale.raRateLimited: 'RetroAchievements ist gerade ausgelastet. Bitte warte einen Moment und versuche es erneut.',
   AppLocale.raApiKey: 'API-Schlüssel',
   AppLocale.raEnterApiKey: 'Gib deinen API-Schlüssel ein',
+  AppLocale.raPasswordHint: 'Passwort, für Erfolge',
+  AppLocale.raPasswordRejected: 'RetroAchievements hat das Passwort abgelehnt',
+  AppLocale.raPasswordUnchecked:
+      'Das Passwort konnte nicht geprüft werden. Versuche es erneut.',
   AppLocale.raGetApiKey: 'API-Schlüssel holen',
   AppLocale.raApiKeyHelp: 'Öffne dein RetroAchievements-Kontrollzentrum, um deinen persönlichen Web-API-Schlüssel zu kopieren.',
   AppLocale.raNoRecentUnlocks:

@@ -110,8 +110,8 @@ extension _GamepadNav on _RAContentState {
   void _selectCurrent() {
     if (!_signedIn) {
       if (focusSelectedField()) return;
-      // Login sits right under the fields (slot 2), "Get API key" under it.
-      if (selectedSlot == 3) {
+      // Login sits right under the fields, "Get API key" under it.
+      if (selectedSlot == submitSlot) {
         _openRaControlPanel();
         return;
       }

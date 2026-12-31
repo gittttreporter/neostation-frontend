@@ -20,7 +20,7 @@ extension _LoginForm on _RAContentState {
 
   Future<void> _connectToRA() async {
     final raProvider = context.read<RetroAchievementsProvider>();
-    if (raProvider.isLoading) return;
+    if (raProvider.isLoading || _signingIn) return;
     // Same up-front check (and message) as the ScreenScraper login: without it
     // an empty submit round-trips to the API and surfaces a raw connection
     // error instead of telling the user what is missing.
@@ -34,10 +34,40 @@ extension _LoginForm on _RAContentState {
       return;
     }
     final apiKey = _apiKeyController.text.trim();
+    // Optional: without it the profile still shows, but nothing unlocks.
+    Map<String, String>? emulatorLogin;
+    final password = _passwordController.text;
+    if (_asksPassword && password.isNotEmpty) {
+      rebuild(() => _signingIn = true);
+      String? failure;
+      try {
+        emulatorLogin = await BuiltInRaLogin.signIn(
+          _usernameController.text,
+          password,
+        );
+        if (emulatorLogin == null) failure = AppLocale.raPasswordRejected;
+      } catch (e) {
+        failure = AppLocale.raPasswordUnchecked;
+      }
+      if (!mounted) return;
+      rebuild(() => _signingIn = false);
+      if (failure != null) {
+        AppNotification.showNotification(
+          context,
+          failure.getString(context),
+          type: NotificationType.error,
+        );
+        return;
+      }
+    }
     final success = await raProvider.connect(
       _usernameController.text,
       apiKey: apiKey,
     );
+    if (success) {
+      await BuiltInRaLogin.store(emulatorLogin);
+      _passwordController.clear();
+    }
     if (!mounted) return;
     if (success) {
       // A login that could not be stored still works for this session, so say
@@ -302,27 +332,60 @@ extension _LoginForm on _RAContentState {
                 ),
                 enabled: !raProvider.isLoading,
                 style: TextStyle(fontSize: 12.r),
-                textInputAction: TextInputAction.done,
-                onFieldSubmitted: (_) => _connectToRA(),
+                textInputAction: _asksPassword
+                    ? TextInputAction.next
+                    : TextInputAction.done,
+                onFieldSubmitted: (_) => _asksPassword
+                    ? _passwordFocus.requestFocus()
+                    : _connectToRA(),
               ),
             ),
           ),
         ),
+        if (_asksPassword) ...[
+          SizedBox(height: 6.r),
+          ConstrainedBox(
+            constraints: field,
+            child: _buildFieldHighlight(
+              slot: 2,
+              theme: theme,
+              child: SizedBox(
+                height: 34.r,
+                child: TextFormField(
+                  controller: _passwordController,
+                  focusNode: _passwordFocus,
+                  obscureText: true,
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  decoration: _raInputDecoration(
+                    theme,
+                    label: AppLocale.password.getString(context),
+                    selected: isSelected(2),
+                    hint: AppLocale.raPasswordHint.getString(context),
+                  ),
+                  enabled: !raProvider.isLoading && !_signingIn,
+                  style: TextStyle(fontSize: 12.r),
+                  textInputAction: TextInputAction.done,
+                  onFieldSubmitted: (_) => _connectToRA(),
+                ),
+              ),
+            ),
+          ),
+        ],
         SizedBox(height: 8.r),
         _raButton(
           theme,
-          slot: 2,
+          slot: submitSlot - 1,
           label: AppLocale.login.getString(context),
-          onTap: raProvider.isLoading ? null : _connectToRA,
+          onTap: raProvider.isLoading || _signingIn ? null : _connectToRA,
           primary: true,
-          busy: raProvider.isLoading,
+          busy: raProvider.isLoading || _signingIn,
         ),
         SizedBox(height: 8.r),
-        // Where RetroAchievements shows the personal Web API key, so the app
-        // never handles a password.
+        // Where RetroAchievements shows the personal Web API key.
         _raButton(
           theme,
-          slot: 3,
+          slot: submitSlot,
           label: AppLocale.raGetApiKey.getString(context),
           onTap: _openRaControlPanel,
         ),

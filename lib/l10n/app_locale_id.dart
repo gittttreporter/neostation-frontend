@@ -1569,6 +1569,9 @@ const Map<String, dynamic> appLocaleId = {
   AppLocale.raRateLimited: 'RetroAchievements sedang sibuk saat ini. Tunggu sebentar lalu coba lagi.',
   AppLocale.raApiKey: 'Kunci API',
   AppLocale.raEnterApiKey: 'Masukkan kunci API Anda',
+  AppLocale.raPasswordHint: 'Kata sandi, untuk meraih pencapaian',
+  AppLocale.raPasswordRejected: 'RetroAchievements menolak kata sandi',
+  AppLocale.raPasswordUnchecked: 'Kata sandi tidak dapat diperiksa. Coba lagi.',
   AppLocale.raGetApiKey: 'Dapatkan Kunci API',
   AppLocale.raApiKeyHelp: 'Buka panel kontrol RetroAchievements untuk menyalin kunci API Web pribadi Anda.',
   AppLocale.raNoRecentUnlocks:

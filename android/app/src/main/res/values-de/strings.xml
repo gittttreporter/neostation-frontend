@@ -7,12 +7,6 @@
     <string name="builtin_state_saved">Spielstand gespeichert</string>
     <string name="builtin_state_failed">Spielstand fehlgeschlagen</string>
     <string name="builtin_failed">Spiel kann nicht gestartet werden: %1$s</string>
-    <string name="builtin_achievements">RetroAchievements</string>
-    <string name="builtin_ra_signed_in">Angemeldet als %1$s</string>
-    <string name="builtin_ra_sign_out">Abmelden</string>
-    <string name="builtin_ra_username">Benutzername</string>
-    <string name="builtin_ra_password">Passwort</string>
-    <string name="builtin_ra_sign_in">Anmelden</string>
     <string name="builtin_ra_progress">%1$s: %2$d von %3$d Erfolgen</string>
     <string name="builtin_ra_unlocked">Erfolg freigeschaltet: %1$s (%2$d)</string>
     <string name="builtin_ra_completed">Alle Erfolge erreicht: %1$s</string>

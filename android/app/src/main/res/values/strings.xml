@@ -7,12 +7,6 @@
     <string name="builtin_state_saved">State saved</string>
     <string name="builtin_state_failed">The save state failed</string>
     <string name="builtin_failed">Cannot run the game: %1$s</string>
-    <string name="builtin_achievements">RetroAchievements</string>
-    <string name="builtin_ra_signed_in">Signed in as %1$s</string>
-    <string name="builtin_ra_sign_out">Sign out</string>
-    <string name="builtin_ra_username">Username</string>
-    <string name="builtin_ra_password">Password</string>
-    <string name="builtin_ra_sign_in">Sign in</string>
     <string name="builtin_ra_progress">%1$s: %2$d of %3$d achievements</string>
     <string name="builtin_ra_unlocked">Achievement unlocked: %1$s (%2$d)</string>
     <string name="builtin_ra_completed">All achievements earned: %1$s</string>

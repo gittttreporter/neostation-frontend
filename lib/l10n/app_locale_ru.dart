@@ -1559,6 +1559,10 @@ const Map<String, dynamic> appLocaleRu = {
   AppLocale.raRateLimited: 'RetroAchievements сейчас перегружен. Подождите немного и попробуйте снова.',
   AppLocale.raApiKey: 'API-ключ',
   AppLocale.raEnterApiKey: 'Введите ваш API-ключ',
+  AppLocale.raPasswordHint: 'Пароль, чтобы получать достижения',
+  AppLocale.raPasswordRejected: 'RetroAchievements не принял пароль',
+  AppLocale.raPasswordUnchecked:
+      'Не удалось проверить пароль. Повторите попытку.',
   AppLocale.raGetApiKey: 'Получить API-ключ',
   AppLocale.raApiKeyHelp: 'Откройте панель управления RetroAchievements, чтобы скопировать личный Web API-ключ.',
   AppLocale.raNoRecentUnlocks: 'Нет недавних достижений за последние 30 дней',

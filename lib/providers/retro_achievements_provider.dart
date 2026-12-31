@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:neostation/services/credential_store.dart';
+import 'package:neostation/services/built_in_ra_login.dart';
 import 'package:neostation/services/logger_service.dart';
 
 import '../l10n/app_locale.dart';
@@ -1103,6 +1104,7 @@ class RetroAchievementsProvider extends ChangeNotifier {
     if (clearSavedUser) {
       _clearRAUserFromConfig();
       _clearRAApiKeyFromConfig();
+      unawaited(BuiltInRaLogin.store(null));
       // Drop cached API payloads so a different user can't see stale data.
       unawaited(RetroAchievementsCache.clear());
     }

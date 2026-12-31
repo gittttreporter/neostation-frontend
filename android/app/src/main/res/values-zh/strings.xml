@@ -7,12 +7,6 @@
     <string name="builtin_state_saved">即时存档已保存</string>
     <string name="builtin_state_failed">即时存档操作失败</string>
     <string name="builtin_failed">无法运行游戏:%1$s</string>
-    <string name="builtin_achievements">RetroAchievements</string>
-    <string name="builtin_ra_signed_in">已登录：%1$s</string>
-    <string name="builtin_ra_sign_out">退出登录</string>
-    <string name="builtin_ra_username">用户名</string>
-    <string name="builtin_ra_password">密码</string>
-    <string name="builtin_ra_sign_in">登录</string>
     <string name="builtin_ra_progress">%1$s：已解锁 %2$d/%3$d 个成就</string>
     <string name="builtin_ra_unlocked">解锁成就：%1$s（%2$d）</string>
     <string name="builtin_ra_completed">已达成全部成就：%1$s</string>

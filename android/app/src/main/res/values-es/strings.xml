@@ -7,12 +7,6 @@
     <string name="builtin_state_saved">Estado guardado</string>
     <string name="builtin_state_failed">Error con el estado guardado</string>
     <string name="builtin_failed">No se puede ejecutar el juego: %1$s</string>
-    <string name="builtin_achievements">RetroAchievements</string>
-    <string name="builtin_ra_signed_in">Sesión iniciada como %1$s</string>
-    <string name="builtin_ra_sign_out">Cerrar sesión</string>
-    <string name="builtin_ra_username">Usuario</string>
-    <string name="builtin_ra_password">Contraseña</string>
-    <string name="builtin_ra_sign_in">Iniciar sesión</string>
     <string name="builtin_ra_progress">%1$s: %2$d de %3$d logros</string>
     <string name="builtin_ra_unlocked">Logro desbloqueado: %1$s (%2$d)</string>
     <string name="builtin_ra_completed">Todos los logros conseguidos: %1$s</string>

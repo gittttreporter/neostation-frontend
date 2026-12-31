@@ -1729,6 +1729,9 @@ mixin AppLocale {
   static const String raEnterApiKey = 'ra_enter_api_key';
   static const String raGetApiKey = 'ra_get_api_key';
   static const String raApiKeyHelp = 'ra_api_key_help';
+  static const String raPasswordHint = 'ra_password_hint';
+  static const String raPasswordRejected = 'ra_password_rejected';
+  static const String raPasswordUnchecked = 'ra_password_unchecked';
   static const String raNoRecentUnlocks = 'ra_no_recent_unlocks';
   static const String raRecentlyPlayedTitle = 'ra_recently_played_title';
   static const String raNoRecentlyPlayed = 'ra_no_recently_played';

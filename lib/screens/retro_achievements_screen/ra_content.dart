@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
+import 'package:neostation/services/built_in_ra_login.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/retro_achievements_provider.dart';
@@ -52,8 +55,15 @@ class _RAContentState extends State<RAContent>
     with LoginFormSelection<RAContent> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _apiKeyController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   final FocusNode _usernameFocus = FocusNode();
   final FocusNode _apiKeyFocus = FocusNode();
+  final FocusNode _passwordFocus = FocusNode();
+
+  /// Only the built-in Android emulator unlocks achievements itself, so only
+  /// there does signing in take the password too.
+  final bool _asksPassword = Platform.isAndroid;
+  bool _signingIn = false;
   final ScrollController _dashboardScrollController = ScrollController();
   final GlobalKey _aotwFocusKey = GlobalKey();
   final GlobalKey _recentUnlocksFocusKey = GlobalKey();
@@ -102,6 +112,7 @@ class _RAContentState extends State<RAContent>
   List<FocusNode?> get selectionSlots => [
     _usernameFocus,
     _apiKeyFocus,
+    if (_asksPassword) _passwordFocus,
     null,
     null,
   ];
@@ -121,8 +132,10 @@ class _RAContentState extends State<RAContent>
     detachFocusSelectionListeners();
     _usernameController.dispose();
     _apiKeyController.dispose();
+    _passwordController.dispose();
     _usernameFocus.dispose();
     _apiKeyFocus.dispose();
+    _passwordFocus.dispose();
     _dashboardScrollController.dispose();
     super.dispose();
   }
