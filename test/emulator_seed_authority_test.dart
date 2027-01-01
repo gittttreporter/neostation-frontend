@@ -236,4 +236,28 @@ void main() {
 
     expect(await defaultsOn(androidOsId), ['xbox360.ra.play']);
   });
+
+  test('drops a platform the JSON removed, keeping the others', () async {
+    await sync([
+      retroArchCore('RetroArch core', 'xbox360.ra.core', isDefault: true),
+      standalone('Built-in', 'xbox360.builtin'),
+    ]);
+    await db.execute(
+      "UPDATE app_emulators SET is_default = CASE WHEN unique_identifier = 'xbox360.ra.core' THEN 1 ELSE 0 END",
+    );
+
+    await sync([
+      standalone('RetroArch core', 'xbox360.ra.core', platforms: ['linux']),
+      standalone('Built-in', 'xbox360.builtin', isDefault: true),
+    ]);
+
+    final rows = await db.rawQuery(
+      'SELECT unique_identifier AS uid, os_id FROM app_emulators ORDER BY uid, os_id',
+    );
+    expect(
+      [for (final r in rows) '${r['uid']}@${r['os_id']}'],
+      ['xbox360.builtin@$androidOsId', 'xbox360.ra.core@$linuxOsId'],
+    );
+    expect(await defaultsOn(androidOsId), ['xbox360.builtin']);
+  });
 }

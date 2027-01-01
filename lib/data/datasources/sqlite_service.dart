@@ -792,6 +792,9 @@ class SqliteService {
     final Map<int, String> osJsonPick = {};
 
     final Set<String> processedUniqueIds = {};
+    // The (emulator, OS) rows the JSON still declares. An emulator can lose one
+    // platform and keep the others.
+    final Set<String> processedRows = {};
 
     for (final emuDef in emulators) {
       for (final platformEntry in emuDef.platforms.entries) {
@@ -980,6 +983,7 @@ class SqliteService {
 
         if (existing.isNotEmpty) {
           processedUniqueIds.add(emuDef.uniqueId);
+          processedRows.add('$osId:${emuDef.uniqueId}');
 
           final Map<String, Object?> updateData = {
             'name': dbName,
@@ -1039,6 +1043,7 @@ class SqliteService {
               whereArgs: [systemId, osId, dbName],
             );
             processedUniqueIds.add(emuDef.uniqueId);
+            processedRows.add('$osId:${emuDef.uniqueId}');
           } else {
             // New emulator
             final Map<String, Object?> insertData = {
@@ -1064,9 +1069,29 @@ class SqliteService {
 
             await txn.insert('app_emulators', insertData);
             processedUniqueIds.add(emuDef.uniqueId);
+            processedRows.add('$osId:${emuDef.uniqueId}');
           }
         }
       }
+    }
+
+    // An emulator dropped on one platform only, which the prune by id below
+    // would keep. A user's pick of it falls back at launch.
+    final declaredRows = await txn.query(
+      'app_emulators',
+      columns: ['unique_identifier', 'os_id'],
+      where: 'system_id = ?',
+      whereArgs: [systemId],
+    );
+    for (final row in declaredRows) {
+      final uniqueId = row['unique_identifier']?.toString();
+      if (!processedUniqueIds.contains(uniqueId)) continue;
+      if (processedRows.contains('${row['os_id']}:$uniqueId')) continue;
+      await txn.delete(
+        'app_emulators',
+        where: 'system_id = ? AND unique_identifier = ? AND os_id = ?',
+        whereArgs: [systemId, uniqueId, row['os_id']],
+      );
     }
 
     // Enforce the seed's pick for every OS the JSON designates one for.
