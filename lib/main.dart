@@ -1410,7 +1410,13 @@ class _MyAppState extends State<MyApp> {
                       checkerboardOffscreenLayers: false,
                       showSemanticsDebugger: false,
                       builder: (context, child) {
-                        BuiltInTheme.sync(Theme.of(context));
+                        BuiltInTheme.sync(
+                          Theme.of(context),
+                          unit: 1.r,
+                          textScale: MediaQuery.textScalerOf(context)
+                              .clamp(minScaleFactor: 0.6, maxScaleFactor: 1.4)
+                              .scale(1),
+                        );
                         return MediaQuery(
                           data: MediaQuery.of(context).copyWith(
                             textScaler: MediaQuery.of(context).textScaler.clamp(

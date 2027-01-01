@@ -14,23 +14,36 @@ import 'logger_service.dart';
 class BuiltInTheme {
   static String? _written;
 
-  /// The theme as the emulator reads it: ARGB colors and a radius in dp.
-  static Map<String, num> describe(ThemeData theme) {
+  /// The theme as the emulator reads it: ARGB colors, and sizes in dp.
+  /// [unit] is what `1.r` measures and [textScale] what text is scaled by, so
+  /// the emulator can size its menu as NeoStation sizes its own.
+  static Map<String, num> describe(
+    ThemeData theme, {
+    double unit = 1,
+    double textScale = 1,
+  }) {
     final colors = theme.colorScheme;
     final radii = theme.extension<CornerRadii>();
     return {
-      'background': theme.cardColor.toARGB32(),
+      'surface': colors.surface.toARGB32(),
       'onSurface': colors.onSurface.toARGB32(),
       'primary': colors.primary.toARGB32(),
-      'onPrimary': colors.onPrimary.toARGB32(),
-      'radius': radii?.radiusExternal.topLeft.x ?? 12,
+      'outline': colors.outline.toARGB32(),
+      'radiusExternal': radii?.radiusExternal.topLeft.x ?? 14 * unit,
+      'radiusInternal': radii?.radiusInternal.topLeft.x ?? 10 * unit,
+      'unit': unit,
+      'textScale': textScale,
     };
   }
 
   /// Safe to call on every rebuild: it only writes what changed.
-  static Future<void> sync(ThemeData theme) async {
+  static Future<void> sync(
+    ThemeData theme, {
+    required double unit,
+    required double textScale,
+  }) async {
     if (!Platform.isAndroid) return;
-    final json = jsonEncode(describe(theme));
+    final json = jsonEncode(describe(theme, unit: unit, textScale: textScale));
     if (json == _written) return;
     _written = json;
     try {

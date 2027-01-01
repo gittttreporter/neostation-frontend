@@ -14,4 +14,9 @@
     <string name="builtin_fast_forward">早送り</string>
     <string name="builtin_hotkeys">L2: 巻き戻し · R2: 早送り</string>
     <string name="builtin_hotkey_fast">R2: 早送り</string>
+    <string name="builtin_options">オプション</string>
+    <string name="builtin_this_game">このゲーム</string>
+    <string name="builtin_select">選択</string>
+    <string name="builtin_navigate">ナビゲート</string>
+    <string name="builtin_close">閉じる</string>
 </resources>

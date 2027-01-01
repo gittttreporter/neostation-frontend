@@ -14,4 +14,9 @@
     <string name="builtin_fast_forward">Ускоренная перемотка</string>
     <string name="builtin_hotkeys">L2: перемотка назад · R2: ускорение</string>
     <string name="builtin_hotkey_fast">R2: ускорение</string>
+    <string name="builtin_options">Опции</string>
+    <string name="builtin_this_game">Эта игра</string>
+    <string name="builtin_select">Выбрать</string>
+    <string name="builtin_navigate">Навигация</string>
+    <string name="builtin_close">Закрыть</string>
 </resources>

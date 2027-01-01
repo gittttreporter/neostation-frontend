@@ -14,4 +14,9 @@
     <string name="builtin_fast_forward">Schneller Vorlauf</string>
     <string name="builtin_hotkeys">L2: Zurückspulen · R2: Schneller Vorlauf</string>
     <string name="builtin_hotkey_fast">R2: Schneller Vorlauf</string>
+    <string name="builtin_options">Optionen</string>
+    <string name="builtin_this_game">Dieses Spiel</string>
+    <string name="builtin_select">Auswählen</string>
+    <string name="builtin_navigate">Navigieren</string>
+    <string name="builtin_close">Schließen</string>
 </resources>

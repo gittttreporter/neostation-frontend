@@ -14,4 +14,9 @@
     <string name="builtin_fast_forward">Percepat</string>
     <string name="builtin_hotkeys">L2: putar ulang · R2: percepat</string>
     <string name="builtin_hotkey_fast">R2: percepat</string>
+    <string name="builtin_options">Opsi</string>
+    <string name="builtin_this_game">Game Ini</string>
+    <string name="builtin_select">Pilih</string>
+    <string name="builtin_navigate">Navigasi</string>
+    <string name="builtin_close">Tutup</string>
 </resources>

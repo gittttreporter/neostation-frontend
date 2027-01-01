@@ -14,4 +14,9 @@
     <string name="builtin_fast_forward">快进</string>
     <string name="builtin_hotkeys">L2：倒带 · R2：快进</string>
     <string name="builtin_hotkey_fast">R2：快进</string>
+    <string name="builtin_options">选项</string>
+    <string name="builtin_this_game">此游戏</string>
+    <string name="builtin_select">选择</string>
+    <string name="builtin_navigate">导航</string>
+    <string name="builtin_close">关闭</string>
 </resources>

@@ -14,4 +14,9 @@
     <string name="builtin_fast_forward">Fast forward</string>
     <string name="builtin_hotkeys">L2: rewind · R2: fast forward</string>
     <string name="builtin_hotkey_fast">R2: fast forward</string>
+    <string name="builtin_options">Options</string>
+    <string name="builtin_this_game">This Game</string>
+    <string name="builtin_select">Select</string>
+    <string name="builtin_navigate">Navigate</string>
+    <string name="builtin_close">Close</string>
 </resources>

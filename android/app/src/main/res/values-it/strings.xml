@@ -14,4 +14,9 @@
     <string name="builtin_fast_forward">Avanzamento veloce</string>
     <string name="builtin_hotkeys">L2: riavvolgi · R2: avanzamento veloce</string>
     <string name="builtin_hotkey_fast">R2: avanzamento veloce</string>
+    <string name="builtin_options">Opzioni</string>
+    <string name="builtin_this_game">Questo gioco</string>
+    <string name="builtin_select">Seleziona</string>
+    <string name="builtin_navigate">Naviga</string>
+    <string name="builtin_close">Chiudi</string>
 </resources>

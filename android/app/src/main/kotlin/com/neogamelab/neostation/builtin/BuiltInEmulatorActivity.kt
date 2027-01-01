@@ -59,6 +59,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private var rewindTrigger = false
     private var achievements: AchievementsController? = null
     private var romPath: String? = null
+    private var gameName = ""
     private val held = mutableSetOf<Int>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -135,6 +136,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                 }
                 val (game, saveName) = withContext(Dispatchers.IO) { openGame(core, location) }
                 romPath = (game as? SessionConfig.GameSource.Path)?.path
+                gameName = saveName
                 sramFile = File(saves, "$saveName.srm")
                 stateFile = File(saves, "$saveName.${core.name}.state")
 
@@ -334,17 +336,19 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         held.clear()
         releaseSpeedKeys()
         LibretroDroidSession.stop()
-        val dialog = NeoDialog(this, "NeoStation")
-            .item(getString(R.string.builtin_resume))
-            .item(getString(R.string.builtin_save_state), ::saveState)
-            .item(getString(R.string.builtin_load_state), ::loadState)
+        val dialog = NeoDialog(this, "${getString(R.string.builtin_this_game)} · $gameName")
+            .item(getString(R.string.builtin_resume), R.drawable.builtin_ic_play)
+            .item(getString(R.string.builtin_save_state), R.drawable.builtin_ic_save, action = ::saveState)
+            .item(getString(R.string.builtin_load_state), R.drawable.builtin_ic_load, action = ::loadState)
             .item(
-                getString(R.string.builtin_fast_forward) + if (fastForward) "  ✓" else "",
-                ::toggleFastForward,
+                getString(R.string.builtin_fast_forward),
+                R.drawable.builtin_ic_fast,
+                checked = fastForward,
+                action = ::toggleFastForward,
             )
-        dialog.item(getString(R.string.builtin_quit), ::finish)
+            .item(getString(R.string.builtin_quit), R.drawable.builtin_ic_quit, action = ::finish)
         if (hotkeys && InputDevice.getDeviceIds().any(::isController)) {
-            dialog.message(
+            dialog.note(
                 getString(
                     if (canRewind) R.string.builtin_hotkeys else R.string.builtin_hotkey_fast,
                 ),

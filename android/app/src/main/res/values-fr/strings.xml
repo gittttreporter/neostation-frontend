@@ -14,4 +14,9 @@
     <string name="builtin_fast_forward">Avance rapide</string>
     <string name="builtin_hotkeys">L2 : rembobiner · R2 : avance rapide</string>
     <string name="builtin_hotkey_fast">R2 : avance rapide</string>
+    <string name="builtin_options">Options</string>
+    <string name="builtin_this_game">Ce jeu</string>
+    <string name="builtin_select">Sélectionner</string>
+    <string name="builtin_navigate">Naviguer</string>
+    <string name="builtin_close">Fermer</string>
 </resources>
