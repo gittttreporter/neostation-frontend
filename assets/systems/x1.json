@@ -40,26 +40,14 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 X1",
-      "default_core": true,
-      "unique_id": "x1.ra64.x1",
-      "description": "Supported extensions: 2hd, 88d, cmd, d88, dim, dup, hdf, hdm, img, m3u, xdf, zip, 7z.",
+      "name": "Built-in: X1",
+      "default_standalone": true,
+      "unique_id": "x1.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"x1\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 X1",
-      "default_core": true,
-      "unique_id": "x1.ra32.x1",
-      "description": "Supported extensions: 2hd, 88d, cmd, d88, dim, dup, hdf, hdm, img, m3u, xdf, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"x1\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"x1\" --es SYSTEM \"x1\" --es EXT \"2hd,88d,cmd,d88,dim,dup,hdf,hdm,img,m3u,xdf,zip\" --es BIOS \"xmil/IPLROM.X1,xmil/IPLROM.X1T\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -70,9 +58,6 @@
       "description": "Supported extensions: 2hd, 88d, cmd, d88, dim, dup, hdf, hdm, img, m3u, xdf, zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"x1\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L x1_libretro.dll \"{file.path}\""

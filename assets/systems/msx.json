@@ -59,48 +59,36 @@
       }
     },
     {
-      "name": "RetroArch64 fMSX",
-      "unique_id": "msx.ra64.fmsx",
-      "description": "Supported extensions: cas, dsk, fdi, m3u, mx1, mx2, rom.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fmsx\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 blueMSX",
-      "default_core": true,
-      "unique_id": "msx.ra64.bluemsx",
-      "description": "Supported extensions: cas, col, dsk, m3u, mx1, mx2, ri, rom, sc, sg",
+      "name": "Built-in: blueMSX",
+      "default_standalone": true,
+      "unique_id": "msx.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"bluemsx\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"bluemsx\" --es SYSTEM \"msx\" --es EXT \"cas,col,dsk,fdi,m3u,mx1,mx2,ri,rom,sc,sg\" --es RA \"29\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 fMSX",
-      "unique_id": "msx.ra32.fmsx",
-      "description": "Supported extensions: cas, dsk, fdi, m3u, mx1, mx2, rom.",
+      "name": "Built-in: fMSX",
+      "unique_id": "msx.com.neogamelab.neostation.fmsx",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fmsx\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fmsx\" --es SYSTEM \"msx\" --es EXT \"cas,col,dsk,fdi,m3u,mx1,mx2,ri,rom,sc,sg\" --es BIOS \"MSX.ROM,MSX2.ROM,MSX2EXT.ROM,MSX2P.ROM,MSX2PEXT.ROM\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 blueMSX",
-      "default_core": true,
-      "unique_id": "msx.ra32.bluemsx",
-      "description": "Supported extensions: cas, col, dsk, m3u, mx1, mx2, ri, rom, sc, sg",
-      "is_retroachievements_compatible": true,
+      "name": "Built-in: FBNeo",
+      "unique_id": "msx.com.neogamelab.neostation.fbneo",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"bluemsx\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbneo\" --es SYSTEM \"msx\" --es EXT \"cas,col,dsk,fdi,m3u,mx1,mx2,ri,rom,sc,sg,zip,7z\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -110,9 +98,6 @@
       "description": "Supported extensions: cas, dsk, fdi, m3u, mx1, mx2, rom.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fmsx\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fmsx_libretro.dll \"{file.path}\""
@@ -136,9 +121,6 @@
       "description": "Supported extensions: cas, col, dsk, m3u, mx1, mx2, ri, rom, sc, sg",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"bluemsx\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L bluemsx_libretro.dll \"{file.path}\""
@@ -161,9 +143,6 @@
       "description": "Supported extensions: 7z, ccd, cue, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbneo_libretro.dll \"{file.path}\""
@@ -177,28 +156,6 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L fbneo_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 FBNeo",
-      "unique_id": "msx.ra64.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FBNeo",
-      "unique_id": "msx.ra32.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
         }
       }
     }

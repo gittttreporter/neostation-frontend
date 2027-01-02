@@ -50,26 +50,14 @@
       }
     },
     {
-      "name": "RetroArch64 ScummVM",
-      "default_core": true,
-      "unique_id": "scummvm.ra64.scummvm",
-      "description": "Supported extensions: sh, svm, scummvm.",
+      "name": "Built-in: ScummVM",
+      "default_standalone": true,
+      "unique_id": "scummvm.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"scummvm\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 ScummVM",
-      "default_core": true,
-      "unique_id": "scummvm.ra32.scummvm",
-      "description": "Supported extensions: sh, svm, scummvm.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"scummvm\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"scummvm\" --es SYSTEM \"scummvm\" --es EXT \"dpt,scummvm\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -80,9 +68,6 @@
       "description": "Supported extensions: sh, svm, scummvm.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"scummvm\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L scummvm_libretro.dll \"{file.path}\""

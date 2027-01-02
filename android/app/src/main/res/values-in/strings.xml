@@ -19,4 +19,5 @@
     <string name="builtin_select">Pilih</string>
     <string name="builtin_navigate">Navigasi</string>
     <string name="builtin_close">Tutup</string>
+    <string name="builtin_bios_missing">Core ini memerlukan file BIOS (%1$s). Letakkan di %2$s</string>
 </resources>

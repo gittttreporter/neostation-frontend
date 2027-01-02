@@ -45,48 +45,36 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 CrocoDS",
-      "unique_id": "cpc.ra64.crocods",
-      "description": "Supported extensions: dsk, kcr, sna.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"crocods\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Caprice32",
-      "default_core": true,
-      "unique_id": "cpc.ra64.cap32",
-      "description": "Supported extensions: cdt, cpr, dsk, m3u, sna, tap, voc, zip.",
+      "name": "Built-in: Caprice32",
+      "default_standalone": true,
+      "unique_id": "cpc.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"cap32\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"cap32\" --es SYSTEM \"cpc\" --es EXT \"dsk,kcr,sna,cdt,cpr,m3u,tap,voc,zip\" --es RA \"37\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 CrocoDS",
-      "unique_id": "cpc.ra32.crocods",
-      "description": "Supported extensions: dsk, kcr, sna.",
+      "name": "Built-in: CrocoDS",
+      "unique_id": "cpc.com.neogamelab.neostation.crocods",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"crocods\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"crocods\" --es SYSTEM \"cpc\" --es EXT \"dsk,kcr,sna,cdt,cpr,m3u,tap,voc\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 Caprice32",
-      "default_core": true,
-      "unique_id": "cpc.ra32.cap32",
-      "description": "Supported extensions: cdt, cpr, dsk, m3u, sna, tap, voc, zip.",
-      "is_retroachievements_compatible": true,
+      "name": "Built-in: Ep128emu",
+      "unique_id": "cpc.com.neogamelab.neostation.ep128emu_core",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"cap32\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"ep128emu_core\" --es SYSTEM \"cpc\" --es EXT \"dsk,kcr,sna,cdt,cpr,m3u,tap,voc\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -96,9 +84,6 @@
       "description": "Supported extensions: dsk, kcr, sna.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"crocods\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L crocods_libretro.dll \"{file.path}\""
@@ -122,9 +107,6 @@
       "description": "Supported extensions: cdt, cpr, dsk, m3u, sna, tap, voc, zip.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"cap32\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L cap32_libretro.dll \"{file.path}\""
@@ -147,9 +129,6 @@
       "description": "Supported extensions: img, dsk, tap, dtf, com, trn, 128, bas, cas, cdt, tzx, wav, tvcwav, ..",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"ep128emu_core\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L ep128emu_core_libretro.dll \"{file.path}\""
@@ -163,28 +142,6 @@
         "macos": {
           "executable": "retroarch",
           "args": "-L ep128emu_core_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Ep128emu",
-      "unique_id": "cpc.ra64.ep128emu_core",
-      "description": "Supported extensions: img, dsk, tap, dtf, com, trn, 128, bas, cas, cdt, tzx, wav, tvcwav, ..",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"ep128emu_core\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Ep128emu",
-      "unique_id": "cpc.ra32.ep128emu_core",
-      "description": "Supported extensions: img, dsk, tap, dtf, com, trn, 128, bas, cas, cdt, tzx, wav, tvcwav, ..",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"ep128emu_core\""
         }
       }
     }

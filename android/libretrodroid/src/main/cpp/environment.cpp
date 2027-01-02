@@ -149,6 +149,18 @@ bool Environment::environment_handle_set_controller_info(const struct retro_cont
 }
 
 bool Environment::environment_handle_set_hw_render(struct retro_hw_render_callback* hw_render_callback) {
+    // Only OpenGL ES is here. Refusing the rest lets a core ask for its next choice
+    // or fall back to software, where accepting it would crash.
+    switch (hw_render_callback->context_type) {
+        case RETRO_HW_CONTEXT_OPENGLES2:
+        case RETRO_HW_CONTEXT_OPENGLES3:
+        case RETRO_HW_CONTEXT_OPENGLES_VERSION:
+            break;
+        default:
+            LOGW("Refused hardware context type %d", hw_render_callback->context_type);
+            return false;
+    }
+
     useHWAcceleration = true;
     useDepth = hw_render_callback->depth;
     useStencil = hw_render_callback->stencil;
@@ -309,8 +321,10 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
         }
 
         case RETRO_ENVIRONMENT_SET_DISK_CONTROL_INTERFACE: {
-            LOGD("Called RETRO_ENVIRONMENT_SET_ROTATION");
-            retro_disk_control_callback = static_cast<struct retro_disk_control_callback*>(data);
+            LOGD("Called RETRO_ENVIRONMENT_SET_DISK_CONTROL_INTERFACE");
+            // Copied, as the core may pass one that doesn't outlive the call.
+            diskControl = *static_cast<struct retro_disk_control_callback*>(data);
+            retro_disk_control_callback = &diskControl;
             return true;
         }
 

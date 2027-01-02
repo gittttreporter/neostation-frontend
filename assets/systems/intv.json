@@ -37,26 +37,14 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 FreeIntv",
-      "default_core": true,
-      "unique_id": "intellivision.ra64.freeintv",
-      "description": "Supported extensions: bin, int, rom, zip, 7z.",
+      "name": "Built-in: FreeIntv",
+      "default_standalone": true,
+      "unique_id": "intv.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"freeintv\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FreeIntv",
-      "default_core": true,
-      "unique_id": "intellivision.ra32.freeintv",
-      "description": "Supported extensions: bin, int, rom, zip, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"freeintv\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"freeintv\" --es SYSTEM \"intv\" --es EXT \"bin,int,rom\" --es BIOS \"exec.bin,grom.bin\" --es RA \"45\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -67,9 +55,6 @@
       "description": "Supported extensions: bin, int, rom, zip, 7z.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"freeintv\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L freeintv_libretro.dll \"{file.path}\""

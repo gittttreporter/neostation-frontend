@@ -31,26 +31,14 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 Supermodel",
-      "default_core": true,
-      "unique_id": "model3.ra64.supermodel",
-      "description": "Supported extensions: zip, chd, 7z.",
+      "name": "Built-in: Supermodel",
+      "default_standalone": true,
+      "unique_id": "model3.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"supermodel\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Supermodel",
-      "default_core": true,
-      "unique_id": "model3.ra32.supermodel",
-      "description": "Supported extensions: zip, chd, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"supermodel\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"supermodel\" --es SYSTEM \"model3\" --es EXT \"chd,zip,7z\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -72,9 +60,6 @@
       "description": "Supported extensions: zip, chd, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"supermodel\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L supermodel_libretro.dll \"{file.path}\""

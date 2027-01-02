@@ -19,4 +19,5 @@
     <string name="builtin_select">선택</string>
     <string name="builtin_navigate">탐색</string>
     <string name="builtin_close">닫기</string>
+    <string name="builtin_bios_missing">이 코어에는 BIOS 파일이 필요합니다 (%1$s). %2$s에 넣어 주세요</string>
 </resources>

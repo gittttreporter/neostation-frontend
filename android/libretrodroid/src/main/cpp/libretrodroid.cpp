@@ -64,7 +64,7 @@ void LibretroDroid::callback_hw_video_refresh(
 }
 
 void LibretroDroid::callback_audio_sample(int16_t left, int16_t right) {
-    LOGE("callback audio sample (left, right) has been called");
+    LibretroDroid::getInstance().handleAudioSample(left, right);
 }
 
 size_t LibretroDroid::callback_set_audio_sample_batch(const int16_t *data, size_t frames) {
@@ -168,6 +168,7 @@ void LibretroDroid::getMemory(unsigned id, uint8_t** data, size_t* size) {
 std::vector<int8_t> LibretroDroid::serializeSRAM() {
     size_t size = core->retro_get_memory_size(RETRO_MEMORY_SAVE_RAM);
     auto* source = static_cast<int8_t*>(core->retro_get_memory_data(RETRO_MEMORY_SAVE_RAM));
+    if (source == nullptr) return {};
     return {source, source + size};
 }
 
@@ -296,18 +297,20 @@ void LibretroDroid::create(
 void LibretroDroid::initializeCore(const std::string& soFilePath, const std::vector<Variable>& variables) {
     core = std::make_unique<Core>(soFilePath);
 
-    core->retro_set_video_refresh(&callback_hw_video_refresh);
     core->retro_set_environment(&Environment::callback_environment);
-    core->retro_set_audio_sample(&callback_audio_sample);
-    core->retro_set_audio_sample_batch(&callback_set_audio_sample_batch);
-    core->retro_set_input_poll(&callback_retro_set_input_poll);
-    core->retro_set_input_state(&callback_set_input_state);
 
     std::for_each(variables.begin(), variables.end(), [&](const Variable& v) {
         updateVariable(v);
     });
 
     core->retro_init();
+
+    // After retro_init, as in RetroArch: Mesen keeps these in objects it creates there.
+    core->retro_set_video_refresh(&callback_hw_video_refresh);
+    core->retro_set_audio_sample(&callback_audio_sample);
+    core->retro_set_audio_sample_batch(&callback_set_audio_sample_batch);
+    core->retro_set_input_poll(&callback_retro_set_input_poll);
+    core->retro_set_input_state(&callback_set_input_state);
 
     initializationStage = InitializationStage::CoreInitialized;
 }
@@ -451,6 +454,7 @@ void LibretroDroid::destroy() {
 
     Environment::getInstance().deinitialize();
     VFS::getInstance().deinitialize();
+    audioSamples.clear();
     dirtyVideo = false;
     frameSubmitted = false;
 }
@@ -497,12 +501,14 @@ bool LibretroDroid::step() {
         if (rewind.isActive()) {
             // One frame after each step back, to draw it. No achievements here.
             if (rewind.stepBack(states)) core->retro_run();
+            audioSamples.clear();
             rewound = true;
         } else {
             if (rewound) Achievements::getInstance().reset();
             rewound = false;
             for (size_t i = 0; i < frames * frameSpeed; i++) {
                 core->retro_run();
+                flushAudioSamples();
                 Achievements::getInstance().frame();
                 rewind.capture(states);
             }
@@ -588,6 +594,19 @@ void LibretroDroid::handleVideoRefresh(
     }
 }
 
+// Some cores, such as Frodo and Meteor, hand over one sample at a time.
+void LibretroDroid::handleAudioSample(int16_t left, int16_t right) {
+    audioSamples.push_back(left);
+    audioSamples.push_back(right);
+    if (audioSamples.size() >= MAX_AUDIO_SAMPLES) flushAudioSamples();
+}
+
+void LibretroDroid::flushAudioSamples() {
+    if (audioSamples.empty()) return;
+    handleAudioCallback(audioSamples.data(), audioSamples.size() / 2);
+    audioSamples.clear();
+}
+
 size_t LibretroDroid::handleAudioCallback(const int16_t *data, size_t frames) {
     if (audio && audioEnabled && !Rewind::getInstance().isActive()) {
         audio->write(data, frames);
@@ -657,7 +676,8 @@ void LibretroDroid::afterGameLoad() {
 
 float LibretroDroid::findDefaultAspectRatio(const retro_system_av_info& system_av_info) {
     float result = system_av_info.geometry.aspect_ratio;
-    if (result < 0) {
+    // 0 also means "not given".
+    if (result <= 0) {
         result =
             (float) system_av_info.geometry.base_width / (float) system_av_info.geometry.base_height;
     }

@@ -49,15 +49,57 @@
       }
     },
     {
+      "name": "Built-in: MelonDS",
+      "default_standalone": true,
+      "unique_id": "ds.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": true,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"melonds\" --es SYSTEM \"ds\" --es EXT \"nds,bin\" --es RA \"18\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: MelonDSDS",
+      "unique_id": "ds.com.neogamelab.neostation.melondsds",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": true,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"melondsds\" --es SYSTEM \"ds\" --es EXT \"nds,bin\" --es RA \"18\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: DeSmuME",
+      "unique_id": "ds.com.neogamelab.neostation.desmume",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": true,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"desmume\" --es SYSTEM \"ds\" --es EXT \"nds,bin\" --es RA \"18\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: DeSmuME 2015",
+      "unique_id": "ds.com.neogamelab.neostation.desmume2015",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"desmume2015\" --es SYSTEM \"ds\" --es EXT \"nds,bin\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
       "name": "RetroArch MelonDS",
       "default_core": true,
       "unique_id": "ds.ra.melonds",
       "is_retroachievements_compatible": true,
       "description": "MelonDS core for RetroArch.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"melonds\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L melonds_libretro.dll \"{file.path}\""
@@ -80,9 +122,6 @@
       "is_retroachievements_compatible": true,
       "description": "MelonDS core for RetroArch with dual screen support.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"melondsds\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L melondsds_libretro.dll \"{file.path}\""
@@ -105,9 +144,6 @@
       "is_retroachievements_compatible": true,
       "description": "DeSmuME core for RetroArch.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"desmume\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L desmume_libretro.dll \"{file.path}\""
@@ -121,63 +157,6 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L desmume_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 MelonDS",
-      "default_core": true,
-      "unique_id": "ds.ra64.melonds",
-      "is_retroachievements_compatible": true,
-      "description": "MelonDS core for RetroArch 64.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"melonds\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 MelonDSDS",
-      "unique_id": "ds.ra64.melondsds",
-      "is_retroachievements_compatible": true,
-      "description": "MelonDS core for RetroArch 64 with dual screen support.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"melondsds\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 MelonDS",
-      "default_core": true,
-      "unique_id": "ds.ra32.melonds",
-      "is_retroachievements_compatible": true,
-      "description": "MelonDS core for RetroArch 32.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"melonds\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 MelonDSDS",
-      "unique_id": "ds.ra32.melondsds",
-      "is_retroachievements_compatible": true,
-      "description": "MelonDS core for RetroArch 32 with dual screen support.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"melondsds\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 DeSmuME",
-      "unique_id": "ds.ra32.desmume",
-      "is_retroachievements_compatible": true,
-      "description": "DeSmuME core for RetroArch 32.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"desmume\""
         }
       }
     },
@@ -279,9 +258,6 @@
       "description": "Supported extensions: nds, ids, bin.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"desmume2015\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L desmume2015_libretro.dll \"{file.path}\""
@@ -295,28 +271,6 @@
         "macos": {
           "executable": "retroarch",
           "args": "-L desmume2015_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 DeSmuME 2015",
-      "unique_id": "ds.ra64.desmume2015",
-      "description": "Supported extensions: nds, ids, bin.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"desmume2015\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 DeSmuME 2015",
-      "unique_id": "ds.ra32.desmume2015",
-      "description": "Supported extensions: nds, ids, bin.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"desmume2015\""
         }
       }
     }

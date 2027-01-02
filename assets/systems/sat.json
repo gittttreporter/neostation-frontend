@@ -97,70 +97,36 @@
       }
     },
     {
-      "name": "RetroArch64 Beetle Saturn",
-      "default_core": true,
-      "unique_id": "sat.ra64.mednafen_saturn",
-      "description": "Supported extensions: ccd, chd, cue, m3u, toc.",
+      "name": "Built-in: YabaSanshiro",
+      "default_standalone": true,
+      "unique_id": "sat.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"yabasanshiro\" --es SYSTEM \"sat\" --es EXT \"bin,ccd,chd,cue,iso,m3u,mds,toc,zip\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Beetle Saturn",
+      "unique_id": "sat.com.neogamelab.neostation.mednafen_saturn",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_saturn\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"mednafen_saturn\" --es SYSTEM \"sat\" --es EXT \"bin,ccd,chd,cue,iso,m3u,mds,toc,zip\" --es BIOS \"sega_101.bin,mpr-17933.bin\" --es RA \"39\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 YabaSanshiro",
-      "unique_id": "sat.ra64.yabasanshiro",
-      "description": "Supported extensions: bin, ccd, chd, cue, iso, mds, zip.",
+      "name": "Built-in: Yabause",
+      "unique_id": "sat.com.neogamelab.neostation.yabause",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"yabasanshiro\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Yabause",
-      "unique_id": "sat.ra64.yabause",
-      "description": "Supported extensions: bin, ccd, chd, cue, iso, m3u, mds, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"yabause\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Beetle Saturn",
-      "default_core": true,
-      "unique_id": "sat.ra32.mednafen_saturn",
-      "description": "Supported extensions: ccd, chd, cue, m3u, toc.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_saturn\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 YabaSanshiro",
-      "unique_id": "sat.ra32.yabasanshiro",
-      "description": "Supported extensions: bin, ccd, chd, cue, iso, mds, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"yabasanshiro\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Yabause",
-      "unique_id": "sat.ra32.yabause",
-      "description": "Supported extensions: bin, ccd, chd, cue, iso, m3u, mds, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"yabause\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"yabause\" --es SYSTEM \"sat\" --es EXT \"bin,ccd,chd,cue,iso,m3u,mds,toc,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -171,9 +137,6 @@
       "description": "Supported extensions: ccd, chd, cue, m3u, toc.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_saturn\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mednafen_saturn_libretro.dll \"{file.path}\""
@@ -196,9 +159,6 @@
       "description": "Supported extensions: bin, ccd, chd, cue, iso, mds, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"yabasanshiro\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L yabasanshiro_libretro.dll \"{file.path}\""
@@ -221,9 +181,6 @@
       "description": "Supported extensions: bin, ccd, chd, cue, iso, m3u, mds, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"yabause\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L yabause_libretro.dll \"{file.path}\""

@@ -63,70 +63,47 @@
       }
     },
     {
-      "name": "RetroArch64 vice_x64sc",
-      "unique_id": "c64.ra64.vice_x64sc",
-      "description": "Supported extensions: bin, cmd, crt, d2m, d4m, d64, d6z, d71, d7z, d80, d81, d82, d8z, g41, g4z, g64, g6z, gz, m3u, nbz, nib, p00, prg, t64, tap, vfl, vsf, x64, x6z, zip.",
+      "name": "Built-in: vice_x64",
+      "default_standalone": true,
+      "unique_id": "c64.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vice_x64sc\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"vice_x64\" --es SYSTEM \"c64\" --es EXT \"bin,crt,d64,d6z,d71,d7z,d80,d81,d82,d8z,g41,g4z,g64,g6z,gz,lnx,p00,prg,t64,tap,x64,x6z,m3u,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 vice_x64",
-      "default_core": true,
-      "unique_id": "c64.ra64.vice_x64",
-      "description": "Supported extensions: bin, cmd, crt, d2m, d4m, d64, d6z, d71, d7z, d80, d81, d82, d8z, g41, g4z, g64, g6z, gz, m3u, nbz, nib, p00, prg, t64, tap, vfl, vsf, x64, x6z, zip.",
+      "name": "Built-in: vice_x64sc",
+      "unique_id": "c64.com.neogamelab.neostation.vice_x64sc",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vice_x64\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"vice_x64sc\" --es SYSTEM \"c64\" --es EXT \"bin,crt,d64,d6z,d71,d7z,d80,d81,d82,d8z,g41,g4z,g64,g6z,gz,lnx,p00,prg,t64,tap,x64,x6z,m3u,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 frodo",
-      "unique_id": "c64.ra64.frodo",
-      "description": "Supported extensions: d64, lnx, p00, t64, x64, zip.",
+      "name": "Built-in: frodo",
+      "unique_id": "c64.com.neogamelab.neostation.frodo",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"frodo\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"frodo\" --es SYSTEM \"c64\" --es EXT \"bin,crt,d64,d6z,d71,d7z,d80,d81,d82,d8z,g41,g4z,g64,g6z,gz,lnx,p00,prg,t64,tap,x64,x6z,m3u,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 vice_x64sc",
-      "unique_id": "c64.ra32.vice_x64sc",
-      "description": "Supported extensions: bin, cmd, crt, d2m, d4m, d64, d6z, d71, d7z, d80, d81, d82, d8z, g41, g4z, g64, g6z, gz, m3u, nbz, nib, p00, prg, t64, tap, vfl, vsf, x64, x6z, zip.",
+      "name": "Built-in: VICE xscpu64",
+      "unique_id": "c64.com.neogamelab.neostation.vice_xscpu64",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vice_x64sc\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 vice_x64",
-      "default_core": true,
-      "unique_id": "c64.ra32.vice_x64",
-      "description": "Supported extensions: bin, cmd, crt, d2m, d4m, d64, d6z, d71, d7z, d80, d81, d82, d8z, g41, g4z, g64, g6z, gz, m3u, nbz, nib, p00, prg, t64, tap, vfl, vsf, x64, x6z, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vice_x64\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 frodo",
-      "unique_id": "c64.ra32.frodo",
-      "description": "Supported extensions: d64, lnx, p00, t64, x64, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"frodo\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"vice_xscpu64\" --es SYSTEM \"c64\" --es EXT \"bin,crt,d64,d6z,d71,d7z,d80,d81,d82,d8z,g41,g4z,g64,g6z,gz,lnx,p00,prg,t64,tap,x64,x6z,m3u,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -136,9 +113,6 @@
       "description": "Supported extensions: bin, cmd, crt, d2m, d4m, d64, d6z, d71, d7z, d80, d81, d82, d8z, g41, g4z, g64, g6z, gz, m3u, nbz, nib, p00, prg, t64, tap, vfl, vsf, x64, x6z, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vice_x64sc\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L vice_x64sc_libretro.dll \"{file.path}\""
@@ -162,9 +136,6 @@
       "description": "Supported extensions: bin, cmd, crt, d2m, d4m, d64, d6z, d71, d7z, d80, d81, d82, d8z, g41, g4z, g64, g6z, gz, m3u, nbz, nib, p00, prg, t64, tap, vfl, vsf, x64, x6z, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vice_x64\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L vice_x64_libretro.dll \"{file.path}\""
@@ -187,9 +158,6 @@
       "description": "Supported extensions: d64, lnx, p00, t64, x64, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"frodo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L frodo_libretro.dll \"{file.path}\""
@@ -212,9 +180,6 @@
       "description": "Supported extensions: d64, d71, d80, d81, d82, g64, g41, x64, t64, tap, prg, p00, crt, bin, zip, gz, d6z, d7z, d8z, g6z, g4z, x6z, cmd, m3u, vfl, vsf, nib, nbz, d2m, d4m, /.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vice_xscpu64\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L vice_xscpu64_libretro.dll \"{file.path}\""
@@ -228,28 +193,6 @@
         "macos": {
           "executable": "retroarch",
           "args": "-L vice_xscpu64_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 VICE xscpu64",
-      "unique_id": "c64.ra64.vice_xscpu64",
-      "description": "Supported extensions: d64, d71, d80, d81, d82, g64, g41, x64, t64, tap, prg, p00, crt, bin, zip, gz, d6z, d7z, d8z, g6z, g4z, x6z, cmd, m3u, vfl, vsf, nib, nbz, d2m, d4m, /.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vice_xscpu64\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 VICE xscpu64",
-      "unique_id": "c64.ra32.vice_xscpu64",
-      "description": "Supported extensions: d64, d71, d80, d81, d82, g64, g41, x64, t64, tap, prg, p00, crt, bin, zip, gz, d6z, d7z, d8z, g6z, g4z, x6z, cmd, m3u, vfl, vsf, nib, nbz, d2m, d4m, /.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"vice_xscpu64\""
         }
       }
     }

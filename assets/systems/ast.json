@@ -48,26 +48,25 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 hatari",
-      "default_core": true,
-      "unique_id": "ast.atarist.ra64.hatari",
-      "description": "Supported extensions: dim, ipf, m3u, msa, st, stx, zip.",
+      "name": "Built-in: hatari",
+      "default_standalone": true,
+      "unique_id": "ast.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"hatari\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"hatari\" --es SYSTEM \"ast\" --es EXT \"dim,ipf,m3u,msa,st,stx,ctr,m3u8,zst,gz,acsi,ahd,vhd,scsi,shd,ide,gem,zip\" --es BIOS \"tos.img\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 hatari",
-      "default_core": true,
-      "unique_id": "ast.atarist.ra32.hatari",
-      "description": "Supported extensions: dim, ipf, m3u, msa, st, stx, zip.",
+      "name": "Built-in: hatariB",
+      "unique_id": "ast.com.neogamelab.neostation.hatarib",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"hatari\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"hatarib\" --es SYSTEM \"ast\" --es EXT \"dim,ipf,m3u,msa,st,stx,ctr,m3u8,zst,gz,acsi,ahd,vhd,scsi,shd,ide,gem,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -78,9 +77,6 @@
       "description": "Supported extensions: dim, ipf, m3u, msa, st, stx, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"hatari\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L hatari_libretro.dll \"{file.path}\""
@@ -103,9 +99,6 @@
       "description": "Supported extensions: st, msa, dim, stx, ipf, ctr, m3u, m3u8, zip, zst, gz, acsi, ahd, vhd, scsi, shd, ide, gem.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"hatarib\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L hatarib_libretro.dll \"{file.path}\""
@@ -119,28 +112,6 @@
         "macos": {
           "executable": "retroarch",
           "args": "-L hatarib_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 hatariB",
-      "unique_id": "ast.ra64.hatarib",
-      "description": "Supported extensions: st, msa, dim, stx, ipf, ctr, m3u, m3u8, zip, zst, gz, acsi, ahd, vhd, scsi, shd, ide, gem.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"hatarib\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 hatariB",
-      "unique_id": "ast.ra32.hatarib",
-      "description": "Supported extensions: st, msa, dim, stx, ipf, ctr, m3u, m3u8, zip, zst, gz, acsi, ahd, vhd, scsi, shd, ide, gem.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"hatarib\""
         }
       }
     }

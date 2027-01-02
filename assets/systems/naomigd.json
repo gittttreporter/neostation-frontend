@@ -48,26 +48,14 @@
       }
     },
     {
-      "name": "RetroArch64 Flycast",
-      "default_core": true,
-      "unique_id": "naomigd.ra64.flycast",
-      "description": "Supported extensions: 7z, chd, dat, lst, zip.",
+      "name": "Built-in: Flycast",
+      "default_standalone": true,
+      "unique_id": "naomigd.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"flycast\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Flycast",
-      "default_core": true,
-      "unique_id": "naomigd.ra32.flycast",
-      "description": "Supported extensions: 7z, chd, dat, lst, zip.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"flycast\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"flycast\" --es SYSTEM \"naomigd\" --es EXT \"lst,dat,chd,zip,7z\" --es RA \"27\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -78,9 +66,6 @@
       "description": "Supported extensions: cdi, gdi, chd, cue, bin, elf, zip, 7z, lst, dat, m3u, zip.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"flycast\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L flycast_libretro.dll \"{file.path}\""

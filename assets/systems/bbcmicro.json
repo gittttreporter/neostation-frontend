@@ -30,26 +30,14 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 b2",
-      "default_core": true,
-      "unique_id": "bbcmicro.ra64.b2",
-      "description": "Supported extensions: ssd, dsd.",
+      "name": "Built-in: b2",
+      "default_standalone": true,
+      "unique_id": "bbcmicro.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"b2\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 b2",
-      "default_core": true,
-      "unique_id": "bbcmicro.ra32.b2",
-      "description": "Supported extensions: ssd, dsd.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"b2\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"b2\" --es SYSTEM \"bbcmicro\" --es EXT \"ssd,dsd\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -60,9 +48,6 @@
       "description": "Supported extensions: ssd, dsd.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"b2\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L b2_libretro.dll \"{file.path}\""

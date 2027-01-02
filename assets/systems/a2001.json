@@ -37,15 +37,24 @@
   },
   "emulators": [
     {
+      "name": "Built-in: MAME/MESS",
+      "default_standalone": true,
+      "unique_id": "a2001.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"mamemess\" --es SYSTEM \"a2001\" --es EXT \"bin,zip,7z\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
       "name": "RetroArch MAME/MESS",
       "default_core": true,
       "unique_id": "a2001.ra.mess",
       "is_retroachievements_compatible": false,
       "description": "Supported extensions: bin, zip.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mamemess\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mamemess_libretro.dll \"{file.path}\""
@@ -59,30 +68,6 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L mamemess_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 MAME/MESS",
-      "default_core": true,
-      "unique_id": "a2001.ra64.mess",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: bin, zip.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mamemess\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 MAME/MESS",
-      "default_core": true,
-      "unique_id": "a2001.ra32.mess",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: bin, zip.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mamemess\""
         }
       }
     },

@@ -58,48 +58,25 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 puae",
-      "default_core": true,
-      "unique_id": "amiga.ra64.puae",
-      "description": "Supported extensions: 7z, adf, adz, ccd, chd, cue, dms, fdi, hdf, hdz, info, ipf, iso, lha, m3u, mds, nrg, rp9, slave, uae, zip.",
+      "name": "Built-in: puae",
+      "default_standalone": true,
+      "unique_id": "amiga.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"puae\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"puae\" --es SYSTEM \"amiga\" --es EXT \"adf,adz,ccd,chd,cue,dms,fdi,hdf,hdz,info,ipf,iso,lha,m3u,mds,nrg,rp9,slave,uae,fs-uae,zip,7z\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 puae2021",
-      "unique_id": "amiga.ra64.puae2021",
-      "description": "Supported extensions: 7z, adf, adz, ccd, chd, cue, dms, fdi, hdf, hdz, info, ipf, iso, lha, m3u, mds, nrg, rp9, slave, uae, zip.",
+      "name": "Built-in: puae2021",
+      "unique_id": "amiga.com.neogamelab.neostation.puae2021",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"puae2021\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 puae",
-      "default_core": true,
-      "unique_id": "amiga.ra32.puae",
-      "description": "Supported extensions: 7z, adf, adz, ccd, chd, cue, dms, fdi, hdf, hdz, info, ipf, iso, lha, m3u, mds, nrg, rp9, slave, uae, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"puae\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 puae2021",
-      "unique_id": "amiga.ra32.puae2021",
-      "description": "Supported extensions: 7z, adf, adz, ccd, chd, cue, dms, fdi, hdf, hdz, info, ipf, iso, lha, m3u, mds, nrg, rp9, slave, uae, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"puae2021\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"puae2021\" --es SYSTEM \"amiga\" --es EXT \"adf,adz,ccd,chd,cue,dms,fdi,hdf,hdz,info,ipf,iso,lha,m3u,mds,nrg,rp9,slave,uae,fs-uae,zip,7z\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -110,9 +87,6 @@
       "description": "Supported extensions: 7z, adf, adz, ccd, chd, cue, dms, fdi, hdf, hdz, info, ipf, iso, lha, m3u, mds, nrg, rp9, slave, uae, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"puae\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L puae_libretro.dll \"{file.path}\""
@@ -135,9 +109,6 @@
       "description": "Supported extensions: 7z, adf, adz, ccd, chd, cue, dms, fdi, hdf, hdz, info, ipf, iso, lha, m3u, mds, nrg, rp9, slave, uae, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"puae2021\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L puae2021_libretro.dll \"{file.path}\""

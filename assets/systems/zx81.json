@@ -32,26 +32,14 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 ZX81",
-      "default_core": true,
-      "unique_id": "zx81.ra64.81",
-      "description": "Supported extensions: p, t81, tzx.",
+      "name": "Built-in: ZX81",
+      "default_standalone": true,
+      "unique_id": "zx81.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"81\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 ZX81",
-      "default_core": true,
-      "unique_id": "zx81.ra32.81",
-      "description": "Supported extensions: p, t81, tzx.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"81\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"81\" --es SYSTEM \"zx81\" --es EXT \"p,t81,tzx\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -62,9 +50,6 @@
       "description": "Supported extensions: p, t81, tzx.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"81\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L 81_libretro.dll \"{file.path}\""

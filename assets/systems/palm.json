@@ -32,38 +32,14 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 MU",
-      "default_core": true,
-      "unique_id": "palm.ra64.mu",
-      "description": "Supported extensions: img, pdb, pqa, prc.",
+      "name": "Built-in: MU",
+      "default_standalone": true,
+      "unique_id": "palm.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"mu\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 MU",
-      "default_core": true,
-      "unique_id": "palm.ra32.mu",
-      "description": "Supported extensions: img, pdb, pqa, prc.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"mu\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch MU",
-      "default_core": true,
-      "unique_id": "palm.ra.mu",
-      "description": "Supported extensions: img, pdb, pqa, prc.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"mu\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"mu\" --es SYSTEM \"palm\" --es EXT \"img,pdb,pqa,prc\" --es BIOS \"palmos41-en-m515.rom\" --activity-clear-task --activity-clear-top"
         }
       }
     }

@@ -19,4 +19,5 @@
     <string name="builtin_select">Select</string>
     <string name="builtin_navigate">Navigate</string>
     <string name="builtin_close">Close</string>
+    <string name="builtin_bios_missing">This core needs a BIOS file (%1$s). Put it in %2$s</string>
 </resources>

@@ -5,6 +5,7 @@ import android.app.Dialog
 import android.hardware.input.InputManager
 import android.os.Build
 import android.os.Bundle
+import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.util.Log
 import android.view.InputDevice
@@ -36,8 +37,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 /**
  * Plays a game inside NeoStation with LibretroDroid, the engine behind Lemuroid.
  * Launched like any other emulator, with the extras ROM, CORE,
- * SYSTEM, EXT (the file types the system's cores open, comma separated) and,
- * for systems with achievements, RA (the RetroAchievements console id).
+ * SYSTEM, EXT (the file types the system's cores open, comma separated) and these
+ * where they apply: RA (the RetroAchievements console id), LOAD "direct" (ROM is a
+ * path, opened where it is) and BIOS (files to ask for, comma separated).
  */
 class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private val scope = MainScope()
@@ -46,11 +48,10 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
     private lateinit var sramFile: File
     private lateinit var stateFile: File
     private var resumed = false
-    private var isPsp = false
+    private lateinit var profile: SystemProfile
+    private var direct = false
     private var extensions = emptySet<String>()
     private var menu: Dialog? = null
-    private var canRewind = false
-    private var hotkeys = false
     private var fastForward = false
     private var fastKey = false
     private var fastTrigger = false
@@ -78,23 +79,35 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
 
             override fun surfaceDestroyed(holder: SurfaceHolder) = detach()
         })
-        isPsp = intent.getStringExtra("CORE") == "ppsspp"
-        val system = intent.getStringExtra("SYSTEM")
-        // PSP states are far too large to keep many of.
-        canRewind = !isPsp
-        // These two use L2 and R2 as buttons of their own.
-        hotkeys = system != "2600" && system != "vb"
+        profile = SystemProfile.of(
+            system = intent.getStringExtra("SYSTEM").orEmpty(),
+            core = intent.getStringExtra("CORE").orEmpty(),
+        )
+        direct = intent.getStringExtra("LOAD") == "direct"
         controls = TouchControls(
             this,
-            psp = isPsp,
+            profile = profile,
             send = { action, key -> LibretroDroidSession.sendKeyEvent(action, key) },
-            stick = { x, y ->
+            stick = { right, x, y ->
                 LibretroDroidSession.sendMotionEvent(
-                    LibretroDroidSession.MOTION_SOURCE_ANALOG_LEFT, x, y,
+                    if (right) {
+                        LibretroDroidSession.MOTION_SOURCE_ANALOG_RIGHT
+                    } else {
+                        LibretroDroidSession.MOTION_SOURCE_ANALOG_LEFT
+                    },
+                    x, y,
                 )
             },
+            touch = { x, y, pressed ->
+                // The engine measures from -1 to 1; anything outside the picture lets go.
+                if (pressed) {
+                    LibretroDroidSession.sendTouchEvent(x * 2 - 1, y * 2 - 1)
+                } else {
+                    LibretroDroidSession.sendTouchEvent(OFF_SCREEN, OFF_SCREEN)
+                }
+            },
             onMenu = ::showMenu,
-            rewind = if (canRewind) {
+            rewind = if (profile.rewind) {
                 { held ->
                     rewindTouch = held
                     updateSpeed()
@@ -129,10 +142,24 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
             try {
                 val base = File(getExternalFilesDir(null) ?: filesDir, "builtin")
                 val saves = File(base, "saves/${safe(system)}").apply { mkdirs() }
-                val systemDir = File(base, "system").apply { mkdirs() }
+                val privateDir = File(base, "system").apply { mkdirs() }
+                // PPSSPP's own files stay private: they belong to one core version.
+                val systemDir = if (profile.psp) privateDir else BiosFolder.find(privateDir)
                 val coreFile = withContext(Dispatchers.IO) {
-                    if (isPsp) BuiltInCore.installPpssppAssets(applicationContext, systemDir)
+                    if (profile.psp) {
+                        BuiltInCore.installPpssppAssets(applicationContext, systemDir)
+                    } else {
+                        BuiltInCore.installAssets(applicationContext, core.name, systemDir)
+                    }
                     core.obtain(applicationContext)
+                }
+                val missing = BiosFolder.missing(systemDir, intent.getStringExtra("BIOS"))
+                if (missing.isNotEmpty()) {
+                    toast(
+                        getString(
+                            R.string.builtin_bios_missing, missing.joinToString(), systemDir.path,
+                        ),
+                    )
                 }
                 val (game, saveName) = withContext(Dispatchers.IO) { openGame(core, location) }
                 romPath = (game as? SessionConfig.GameSource.Path)?.path
@@ -146,18 +173,14 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                         game = game,
                         systemDirectory = systemDir.absolutePath,
                         savesDirectory = saves.absolutePath,
-                        variables = if (isPsp) {
-                            arrayOf(Variable("ppsspp_frame_duplication", "enabled"))
-                        } else {
-                            emptyArray()
-                        },
+                        variables = variables(core.name, systemDir),
                         glesVersion = SessionConfig.GlesVersion.GLES_3,
                         refreshRate = screenRefreshRate(),
                     ),
                     initialSram = sramFile.takeIf { it.isFile }?.readBytes(),
                 )
                 sessionCreated = true
-                Rewind.setEnabled(canRewind)
+                Rewind.setEnabled(profile.rewind)
                 attachIfReady()
                 LibretroDroidSession.state.collect { state ->
                     when (state) {
@@ -177,6 +200,18 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         }
     }
 
+    private fun variables(core: String, systemDir: File): Array<Variable> {
+        // YabaSanshiro refuses to start without a BIOS unless told to imitate one.
+        val imitate = core == "yabasanshiro" &&
+            !File(systemDir, "saturn_bios.bin").isFile &&
+            !File(systemDir, "sega_101.bin").isFile
+        return if (imitate) {
+            arrayOf(Variable("yabasanshiro_force_hle_bios", "enabled"))
+        } else {
+            SystemProfile.variables(core)
+        }
+    }
+
     private fun toggleFastForward() {
         fastForward = !fastForward
         updateSpeed()
@@ -186,7 +221,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         if (!sessionCreated) return
         val fast = fastForward || fastKey || fastTrigger
         LibretroDroidSession.frameSpeed = if (fast) FAST_FORWARD_SPEED else 1
-        if (canRewind) Rewind.setActive(rewindTouch || rewindKey || rewindTrigger)
+        if (profile.rewind) Rewind.setActive(rewindTouch || rewindKey || rewindTrigger)
     }
 
     /** Lets go of everything held, as its release may never arrive. */
@@ -196,6 +231,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         rewindTouch = false
         rewindKey = false
         rewindTrigger = false
+        triggers.clear()
         updateSpeed()
     }
 
@@ -203,6 +239,10 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         val console = intent.getStringExtra("RA")?.toIntOrNull() ?: return
         if (achievements != null) return
         val path = romPath
+        if (path != null && direct) {
+            startDirectAchievements(console, path)
+            return
+        }
         if (path != null) {
             achievements = AchievementsController(this, scope, console).also { it.start(path) }
             return
@@ -222,10 +262,39 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
             .also { it.start(name, rom.descriptor) }
     }
 
+    private fun startDirectAchievements(console: Int, path: String) {
+        val disc = if (path.endsWith(".m3u", ignoreCase = true)) firstDisc(File(path)) else File(path)
+        if (!disc.extension.equals("chd", ignoreCase = true)) {
+            achievements = AchievementsController(this, scope, console).also { it.start(disc.path) }
+            return
+        }
+        // The CHD reader sees the first track only, and these keep their data on a later one.
+        if (intent.getStringExtra("SYSTEM") in LATER_TRACK) return
+        val descriptor = try {
+            ParcelFileDescriptor.open(disc, ParcelFileDescriptor.MODE_READ_ONLY)
+        } catch (e: Exception) {
+            Log.w(TAG, "No achievements: cannot reopen the disc", e)
+            return
+        }
+        achievements = AchievementsController(this, scope, console)
+            .also { it.start("game.iso", descriptor) }
+    }
+
+    private fun firstDisc(playlist: File): File {
+        val first = runCatching { playlist.readLines() }.getOrDefault(emptyList())
+            .map { it.trim() }
+            .firstOrNull { it.isNotEmpty() && !it.startsWith("#") } ?: return playlist
+        return if (first.startsWith("/")) File(first) else File(playlist.parentFile, first)
+    }
+
     /** The game as the engine takes it, and the name its saves go under. */
     private fun openGame(core: BuiltInCore, location: String): Pair<SessionConfig.GameSource, String> {
-        if (!isPsp) {
-            val rom = RomFiles.load(applicationContext, location, extensions)
+        if (!profile.psp) {
+            val rom = if (direct) {
+                RomFiles.direct(applicationContext, location, extensions)
+            } else {
+                RomFiles.load(applicationContext, location, extensions)
+            }
             return SessionConfig.GameSource.Path(rom.file.absolutePath) to rom.saveName
         }
         val rom = RomFiles.open(applicationContext, location, extensions)
@@ -347,10 +416,10 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
                 action = ::toggleFastForward,
             )
             .item(getString(R.string.builtin_quit), R.drawable.builtin_ic_quit, action = ::finish)
-        if (hotkeys && InputDevice.getDeviceIds().any(::isController)) {
+        if (profile.hotkeys && InputDevice.getDeviceIds().any(::isController)) {
             dialog.note(
                 getString(
-                    if (canRewind) R.string.builtin_hotkeys else R.string.builtin_hotkey_fast,
+                    if (profile.rewind) R.string.builtin_hotkeys else R.string.builtin_hotkey_fast,
                 ),
             )
         }
@@ -367,7 +436,7 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
             if (event.action == KeyEvent.ACTION_UP) showMenu()
             return true
         }
-        if (hotkeys && (event.keyCode == KeyEvent.KEYCODE_BUTTON_L2 ||
+        if (profile.hotkeys && (event.keyCode == KeyEvent.KEYCODE_BUTTON_L2 ||
                 event.keyCode == KeyEvent.KEYCODE_BUTTON_R2)
         ) {
             val down = event.action == KeyEvent.ACTION_DOWN
@@ -397,36 +466,55 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
             return super.dispatchGenericMotionEvent(event)
         }
         // Many controllers report the triggers as axes rather than buttons.
-        if (hotkeys) {
-            val left = maxOf(
-                event.getAxisValue(MotionEvent.AXIS_LTRIGGER),
-                event.getAxisValue(MotionEvent.AXIS_BRAKE),
-            ) > 0.5f
-            val right = maxOf(
-                event.getAxisValue(MotionEvent.AXIS_RTRIGGER),
-                event.getAxisValue(MotionEvent.AXIS_GAS),
-            ) > 0.5f
-            if (left != rewindTrigger || right != fastTrigger) {
-                rewindTrigger = left
-                fastTrigger = right
-                updateSpeed()
-            }
-        }
+        val left = maxOf(
+            event.getAxisValue(MotionEvent.AXIS_LTRIGGER),
+            event.getAxisValue(MotionEvent.AXIS_BRAKE),
+        ) > 0.5f
+        val right = maxOf(
+            event.getAxisValue(MotionEvent.AXIS_RTRIGGER),
+            event.getAxisValue(MotionEvent.AXIS_GAS),
+        ) > 0.5f
         val port = port(event.device)
+        if (!profile.hotkeys) {
+            sendTrigger(KeyEvent.KEYCODE_BUTTON_L2, left, port)
+            sendTrigger(KeyEvent.KEYCODE_BUTTON_R2, right, port)
+        } else if (left != rewindTrigger || right != fastTrigger) {
+            rewindTrigger = left
+            fastTrigger = right
+            updateSpeed()
+        }
         val hatX = event.getAxisValue(MotionEvent.AXIS_HAT_X)
         val hatY = event.getAxisValue(MotionEvent.AXIS_HAT_Y)
         val stickX = event.getAxisValue(MotionEvent.AXIS_X)
         val stickY = event.getAxisValue(MotionEvent.AXIS_Y)
-        if (isPsp) {
+        if (profile.sticks) {
             LibretroDroidSession.sendMotionEvent(
                 LibretroDroidSession.MOTION_SOURCE_ANALOG_LEFT, stickX, stickY, port,
             )
         }
+        if (profile.rightStick) {
+            LibretroDroidSession.sendMotionEvent(
+                LibretroDroidSession.MOTION_SOURCE_ANALOG_RIGHT,
+                event.getAxisValue(MotionEvent.AXIS_Z),
+                event.getAxisValue(MotionEvent.AXIS_RZ),
+                port,
+            )
+        }
         // The other systems have no stick, so there it drives the d-pad too.
-        val x = if (hatX != 0f || isPsp) hatX else digital(stickX)
-        val y = if (hatY != 0f || isPsp) hatY else digital(stickY)
+        val x = if (hatX != 0f || profile.sticks) hatX else digital(stickX)
+        val y = if (hatY != 0f || profile.sticks) hatY else digital(stickY)
         LibretroDroidSession.sendMotionEvent(LibretroDroidSession.MOTION_SOURCE_DPAD, x, y, port)
         return true
+    }
+
+    private val triggers = mutableSetOf<Pair<Int, Int>>()
+
+    /** Sends a trigger axis as a button, when it changes. */
+    private fun sendTrigger(key: Int, down: Boolean, port: Int) {
+        val changed = if (down) triggers.add(port to key) else triggers.remove(port to key)
+        if (!changed) return
+        val action = if (down) KeyEvent.ACTION_DOWN else KeyEvent.ACTION_UP
+        LibretroDroidSession.sendKeyEvent(action, key, port)
     }
 
     private fun digital(value: Float) = if (value > 0.5f) 1f else if (value < -0.5f) -1f else 0f
@@ -484,6 +572,8 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
         const val TAG = "BuiltInEmulator"
         const val SAVE_TIMEOUT_MS = 2_000L
         const val FAST_FORWARD_SPEED = 3
+        const val OFF_SCREEN = -10f
+        val LATER_TRACK = setOf("pccd", "tgcd", "dc", "naomigd", "pcfx", "jagcd")
 
         var owner: BuiltInEmulatorActivity? = null
 
@@ -498,6 +588,8 @@ class BuiltInEmulatorActivity : Activity(), InputManager.InputDeviceListener {
             KeyEvent.KEYCODE_BUTTON_R1,
             KeyEvent.KEYCODE_BUTTON_L2,
             KeyEvent.KEYCODE_BUTTON_R2,
+            KeyEvent.KEYCODE_BUTTON_THUMBL,
+            KeyEvent.KEYCODE_BUTTON_THUMBR,
         )
     }
 }

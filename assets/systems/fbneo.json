@@ -42,15 +42,46 @@
   },
   "emulators": [
     {
+      "name": "Built-in: FBNeo",
+      "default_standalone": true,
+      "unique_id": "fbneo.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": true,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbneo\" --es SYSTEM \"fbneo\" --es EXT \"iso,cue,ccd,zip,7z\" --es RA \"27\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: FBAlpha 2012",
+      "unique_id": "fbneo.com.neogamelab.neostation.fbalpha2012",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbalpha2012\" --es SYSTEM \"fbneo\" --es EXT \"iso,cue,ccd,zip,7z\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: FB Alpha",
+      "unique_id": "fbneo.com.neogamelab.neostation.fbalpha",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbalpha\" --es SYSTEM \"fbneo\" --es EXT \"iso,cue,ccd,zip,7z\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
       "name": "RetroArch FBNeo",
       "default_core": true,
       "unique_id": "fbneo.ra.fbneo",
       "description": "Supported extensions: 7z, ccd, cue, zip.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbneo_libretro.dll \"{file.path}\""
@@ -73,9 +104,6 @@
       "description": "Supported extensions: iso, zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha2012\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbalpha2012_libretro.dll \"{file.path}\""
@@ -93,60 +121,11 @@
       }
     },
     {
-      "name": "RetroArch64 FBNeo",
-      "default_core": true,
-      "unique_id": "fbneo.ra64.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 FBAlpha 2012",
-      "unique_id": "fbneo.ra64.fbalpha2012",
-      "description": "Supported extensions: iso, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha2012\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FBNeo",
-      "default_core": true,
-      "unique_id": "fbneo.ra32.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FBAlpha 2012",
-      "unique_id": "fbneo.ra32.fbalpha2012",
-      "description": "Supported extensions: iso, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha2012\""
-        }
-      }
-    },
-    {
       "name": "RetroArch FB Alpha",
       "unique_id": "fbneo.ra.fbalpha",
       "description": "Supported extensions: zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbalpha_libretro.dll \"{file.path}\""
@@ -156,28 +135,6 @@
           "flatpak": "org.libretro.RetroArch",
           "emudeck_launcher": "retroarch.sh",
           "args": "-L fbalpha_libretro.so \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 FB Alpha",
-      "unique_id": "fbneo.ra64.fbalpha",
-      "description": "Supported extensions: zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FB Alpha",
-      "unique_id": "fbneo.ra32.fbalpha",
-      "description": "Supported extensions: zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha\""
         }
       }
     }

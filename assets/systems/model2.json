@@ -30,38 +30,25 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 MAME",
-      "default_core": true,
-      "unique_id": "model2.ra64.mamearcade",
-      "description": "Supported extensions: zip, 7z.",
+      "name": "Built-in: MAME",
+      "default_standalone": true,
+      "unique_id": "model2.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mamearcade\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"mamearcade\" --es SYSTEM \"model2\" --es EXT \"zip,7z\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 MAME",
-      "default_core": true,
-      "unique_id": "model2.ra32.mamearcade",
-      "description": "Supported extensions: zip, 7z.",
+      "name": "Built-in: FBNeo",
+      "unique_id": "model2.com.neogamelab.neostation.fbneo",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mamearcade\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch MAME",
-      "default_core": true,
-      "unique_id": "model2.ra.mamearcade",
-      "description": "Supported extensions: zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mamearcade\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbneo\" --es SYSTEM \"model2\" --es EXT \"zip,7z\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -89,36 +76,11 @@
       "default_core": true
     },
     {
-      "name": "RetroArch64 FBNeo",
-      "unique_id": "model2.ra64.fbneo",
-      "description": "Supported extensions: zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FBNeo",
-      "unique_id": "model2.ra32.fbneo",
-      "description": "Supported extensions: zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
       "name": "RetroArch FBNeo",
       "unique_id": "model2.ra.fbneo",
       "description": "Supported extensions: zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbneo_libretro.dll \"{file.path}\""

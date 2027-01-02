@@ -48,92 +48,58 @@
       }
     },
     {
-      "name": "RetroArch64 FBNeo",
-      "default_core": true,
-      "unique_id": "neogeo.ra64.fbneo",
-      "description": "Supported extensions: zip, 7z.",
+      "name": "Built-in: FBNeo",
+      "default_standalone": true,
+      "unique_id": "neogeo.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbneo\" --es SYSTEM \"neogeo\" --es EXT \"iso,neo,zip,7z\" --es RA \"27\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 FBAlpha 2012",
-      "unique_id": "neogeo.ra64.fbalpha2012",
-      "description": "Supported extensions: iso, zip, 7z.",
+      "name": "Built-in: FBAlpha 2012",
+      "unique_id": "neogeo.com.neogamelab.neostation.fbalpha2012",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha2012\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbalpha2012\" --es SYSTEM \"neogeo\" --es EXT \"iso,neo,zip,7z\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 FBAlpha 2012 NeoGeo",
-      "unique_id": "neogeo.ra64.fbalpha2012.neogeo",
-      "description": "Supported extensions: iso, zip, 7z.",
+      "name": "Built-in: FBAlpha 2012 NeoGeo",
+      "unique_id": "neogeo.com.neogamelab.neostation.fbalpha2012_neogeo",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha2012_neogeo\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbalpha2012_neogeo\" --es SYSTEM \"neogeo\" --es EXT \"iso,neo,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 Geolith",
-      "unique_id": "neogeo.ra64.geolith",
-      "description": "Supported extensions: neo.",
+      "name": "Built-in: Geolith",
+      "unique_id": "neogeo.com.neogamelab.neostation.geolith",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"geolith\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"geolith\" --es SYSTEM \"neogeo\" --es EXT \"iso,neo\" --es BIOS \"aes.zip,neogeo.zip,neocd.zip,neocdz.zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 FBNeo",
-      "default_core": true,
-      "unique_id": "neogeo.ra32.fbneo",
-      "description": "Supported extensions: zip, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FBAlpha 2012",
-      "unique_id": "neogeo.ra32.fbalpha2012",
-      "description": "Supported extensions: iso, zip, 7z.",
+      "name": "Built-in: FB Alpha",
+      "unique_id": "neogeo.com.neogamelab.neostation.fbalpha",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha2012\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FBAlpha 2012 NeoGeo",
-      "unique_id": "neogeo.ra32.fbalpha2012.neogeo",
-      "description": "Supported extensions: iso, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha2012_neogeo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Geolith",
-      "unique_id": "neogeo.ra32.geolith",
-      "description": "Supported extensions: neo.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"geolith\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbalpha\" --es SYSTEM \"neogeo\" --es EXT \"iso,neo,zip,7z\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -144,9 +110,6 @@
       "description": "Supported extensions: zip, 7z.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbneo_libretro.dll \"{file.path}\""
@@ -169,9 +132,6 @@
       "description": "Supported extensions: iso, zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha2012\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbalpha2012_libretro.dll \"{file.path}\""
@@ -194,9 +154,6 @@
       "description": "Supported extensions: iso, zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha2012_neogeo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbalpha2012_neogeo_libretro.dll \"{file.path}\""
@@ -219,9 +176,6 @@
       "description": "Supported extensions: neo.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"geolith\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L geolith_libretro.dll \"{file.path}\""
@@ -244,9 +198,6 @@
       "description": "Supported extensions: zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbalpha_libretro.dll \"{file.path}\""
@@ -256,28 +207,6 @@
           "flatpak": "org.libretro.RetroArch",
           "emudeck_launcher": "retroarch.sh",
           "args": "-L fbalpha_libretro.so \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 FB Alpha",
-      "unique_id": "neogeo.ra64.fbalpha",
-      "description": "Supported extensions: zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FB Alpha",
-      "unique_id": "neogeo.ra32.fbalpha",
-      "description": "Supported extensions: zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbalpha\""
         }
       }
     }

@@ -19,4 +19,5 @@
     <string name="builtin_select">选择</string>
     <string name="builtin_navigate">导航</string>
     <string name="builtin_close">关闭</string>
+    <string name="builtin_bios_missing">此核心需要 BIOS 文件 (%1$s)。请将其放入 %2$s</string>
 </resources>

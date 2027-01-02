@@ -52,26 +52,14 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 Vice XPet",
-      "default_core": true,
-      "unique_id": "pet.ra64.vice_xpet",
-      "description": "Supported extensions: bin, crt, d64, d6z, d71, d7z, d80, d81, d82, d8z, g41, g4z, g64, g6z, gz, lnx, p00, prg, t64, tap, x64, x6z, zip.",
+      "name": "Built-in: Vice XPet",
+      "default_standalone": true,
+      "unique_id": "pet.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"vice_xpet\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Vice XPet",
-      "default_core": true,
-      "unique_id": "pet.ra32.vice_xpet",
-      "description": "Supported extensions: bin, cmd, crt, d2m, d4m, d64, d6z, d71, d7z, d80, d81, d82, d8z, g41, g4z, g64, g6z, gz, m3u, nbz, nib, p00, prg, t64, tap, vfl, vsf, x64, x6z, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"vice_xpet\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"vice_xpet\" --es SYSTEM \"pet\" --es EXT \"bin,crt,d64,d6z,d71,d7z,d80,d81,d82,d8z,g41,g4z,g64,g6z,gz,lnx,p00,prg,t64,tap,x64,x6z,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -82,9 +70,6 @@
       "description": "Supported extensions: bin, cmd, crt, d2m, d4m, d64, d6z, d71, d7z, d80, d81, d82, d8z, g41, g4z, g64, g6z, gz, m3u, nbz, nib, p00, prg, t64, tap, vfl, vsf, x64, x6z, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"vice_xpet\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L vice_xpet_libretro.dll \"{file.path}\""

@@ -13,14 +13,16 @@ import android.widget.TextView
 
 /**
  * A plain on-screen pad. [send] takes the Android key code the engine understands,
- * [stick] the analog position, which only the PSP has.
+ * [stick] an analog position, on systems that have one, and [touch] a place on the
+ * screen from 0 to 1, on systems with a touch screen.
  */
 @SuppressLint("ViewConstructor", "ClickableViewAccessibility")
 internal class TouchControls(
     context: Context,
-    psp: Boolean,
+    profile: SystemProfile,
     private val send: (action: Int, keyCode: Int) -> Unit,
-    stick: (x: Float, y: Float) -> Unit,
+    stick: (right: Boolean, x: Float, y: Float) -> Unit,
+    touch: (x: Float, y: Float, pressed: Boolean) -> Unit,
     onMenu: () -> Unit,
     rewind: ((Boolean) -> Unit)?,
     onFastForward: () -> Unit,
@@ -28,6 +30,16 @@ internal class TouchControls(
     private val pad = FrameLayout(context)
 
     init {
+        val psp = profile.psp
+        if (profile.touch) {
+            // Only touches that no button took arrive here.
+            setOnTouchListener { v, event ->
+                val released = event.actionMasked == MotionEvent.ACTION_UP ||
+                    event.actionMasked == MotionEvent.ACTION_CANCEL
+                touch(event.x / v.width, event.y / v.height, !released)
+                true
+            }
+        }
         addView(pad, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         val left = Gravity.BOTTOM or Gravity.START
         val right = Gravity.BOTTOM or Gravity.END
@@ -42,11 +54,16 @@ internal class TouchControls(
         key(if (psp) "□" else "Y", KeyEvent.KEYCODE_BUTTON_Y, right, 128, 80)
         key("L", KeyEvent.KEYCODE_BUTTON_L1, Gravity.TOP or Gravity.START, 16, 16)
         key("R", KeyEvent.KEYCODE_BUTTON_R1, Gravity.TOP or Gravity.END, 16, 16)
+        if (!profile.hotkeys) {
+            key("L2", KeyEvent.KEYCODE_BUTTON_L2, Gravity.TOP or Gravity.START, 80, 16)
+            key("R2", KeyEvent.KEYCODE_BUTTON_R2, Gravity.TOP or Gravity.END, 80, 16)
+        }
         val middle = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
         key("SELECT", KeyEvent.KEYCODE_BUTTON_SELECT, middle, -48, 16)
         key("START", KeyEvent.KEYCODE_BUTTON_START, middle, 48, 16)
 
-        if (psp) addStick(stick)
+        if (profile.sticks) addStick(left) { x, y -> stick(false, x, y) }
+        if (profile.rightStick) addStick(right) { x, y -> stick(true, x, y) }
 
         // Held to rewind; tapped to switch fast forward on and off.
         if (rewind != null) {
@@ -96,7 +113,7 @@ internal class TouchControls(
         pad.addView(view, params(gravity, x, y))
     }
 
-    private fun addStick(stick: (x: Float, y: Float) -> Unit) {
+    private fun addStick(side: Int, stick: (x: Float, y: Float) -> Unit) {
         val view = button("●")
         view.setOnTouchListener { v, event ->
             val released = event.actionMasked == MotionEvent.ACTION_UP ||
@@ -107,7 +124,7 @@ internal class TouchControls(
             true
         }
         val size = (96 * resources.displayMetrics.density).toInt()
-        val place = params(Gravity.BOTTOM or Gravity.START, 196, 88)
+        val place = params(side, 196, 88)
         place.width = size
         place.height = size
         pad.addView(view, place)

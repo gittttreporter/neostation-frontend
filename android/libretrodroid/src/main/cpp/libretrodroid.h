@@ -135,6 +135,8 @@ public:
     void handleRumbleUpdates(const std::function<void(int, float, float)> &handler);
 
     void handleVideoRefresh(const void *data, unsigned width, unsigned height, size_t pitch);
+    void handleAudioSample(int16_t left, int16_t right);
+
     size_t handleAudioCallback(const int16_t* data, size_t frames);
     int16_t handleSetInputState(unsigned port, unsigned device, unsigned index, unsigned id);
     uintptr_t handleGetCurrentFrameBuffer();
@@ -173,6 +175,11 @@ private:
     ImmersiveMode::Config immersiveModeConfig {};
 
     float defaultAspectRatio = 1.0;
+    void flushAudioSamples();
+
+    static constexpr size_t MAX_AUDIO_SAMPLES = 4096;
+    std::vector<int16_t> audioSamples;
+
     bool dirtyVideo = false;
     bool frameSubmitted = false;
     InitializationStage initializationStage = InitializationStage::New;

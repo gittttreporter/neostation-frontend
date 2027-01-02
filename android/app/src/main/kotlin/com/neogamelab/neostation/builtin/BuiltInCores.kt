@@ -64,6 +64,15 @@ internal class BuiltInCore(
         private const val VERSION = "1.18"
         private const val BASE = "https://github.com/Swordfish90/LemuroidCores/raw"
         private const val BUILDBOT = "https://buildbot.libretro.com/nightly/android/latest"
+        private const val ASSETS = "https://buildbot.libretro.com/assets/system"
+        private val ASSET_PACKS = mapOf(
+            "bluemsx" to "blueMSX",
+            "dolphin" to "Dolphin",
+            "mame2003" to "MAME 2003",
+            "mame2003_plus" to "MAME 2003-Plus",
+            "pcee2" to "LRPS2",
+            "scummvm" to "ScummVM",
+        )
         private val BUILDBOT_ABIS = setOf("arm64-v8a", "armeabi-v7a", "x86_64")
         private const val TIMEOUT_MS = 20_000
         private const val PPSSPP_ASSETS =
@@ -78,26 +87,53 @@ internal class BuiltInCore(
             val archive = File(context.cacheDir, "ppsspp-assets.zip")
             try {
                 downloadVerified("$BASE/$VERSION/assets/ppsspp.zip", archive, PPSSPP_ASSETS)
-                target.mkdirs()
-                val root = target.canonicalPath + File.separator
-                ZipInputStream(archive.inputStream()).use { zip ->
-                    while (true) {
-                        val entry = zip.nextEntry ?: break
-                        val file = File(target, entry.name)
-                        if (!file.canonicalPath.startsWith(root)) {
-                            throw IOException("Unsafe path in the PPSSPP files")
-                        }
-                        if (entry.isDirectory) {
-                            file.mkdirs()
-                        } else {
-                            file.parentFile?.mkdirs()
-                            file.outputStream().use { zip.copyTo(it) }
-                        }
-                    }
-                }
+                unpack(archive, target)
                 marker.createNewFile()
             } finally {
                 archive.delete()
+            }
+        }
+
+        /**
+         * The data files [core] can't work without, from libretro's own server, put
+         * in [systemDir] once. They never replace a file that is already there.
+         */
+        fun installAssets(context: Context, core: String, systemDir: File) {
+            val pack = ASSET_PACKS[core] ?: return
+            val marker = File(systemDir, ".neostation-${pack.lowercase()}")
+            if (marker.isFile) return
+
+            val archive = File(context.cacheDir, "core-assets.zip")
+            try {
+                download("$ASSETS/${pack.replace(" ", "%20")}.zip", archive)
+                unpack(archive, systemDir)
+                marker.createNewFile()
+            } finally {
+                archive.delete()
+            }
+        }
+
+        private fun unpack(archive: File, target: File) {
+            target.mkdirs()
+            val root = target.canonicalPath + File.separator
+            ZipInputStream(archive.inputStream()).use { zip ->
+                while (true) {
+                    val entry = zip.nextEntry ?: break
+                    val file = File(target, entry.name)
+                    if (entry.isDirectory) {
+                        if (file.canonicalPath.plus(File.separator).startsWith(root)) file.mkdirs()
+                        continue
+                    }
+                    if (!file.canonicalPath.startsWith(root)) {
+                        throw IOException("Unsafe path in ${archive.name}")
+                    }
+                    if (file.exists()) continue
+                    file.parentFile?.mkdirs()
+                    // Under another name until whole, as an existing file is kept.
+                    val partial = File(file.path + ".part")
+                    partial.outputStream().use { zip.copyTo(it) }
+                    if (!partial.renameTo(file)) throw IOException("Cannot save ${file.name}")
+                }
             }
         }
 

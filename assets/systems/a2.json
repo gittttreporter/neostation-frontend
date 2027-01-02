@@ -49,15 +49,35 @@
   },
   "emulators": [
     {
+      "name": "Built-in: AppleWin",
+      "default_standalone": true,
+      "unique_id": "a2.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"applewin\" --es SYSTEM \"a2\" --es EXT \"dsk,do,po,woz,nib,2mg,2img,iie,hdv,yaml,m3u,cmd,bin,apl,gz,zip\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: MAME/MESS",
+      "unique_id": "a2.com.neogamelab.neostation.mamemess",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"mamemess\" --es SYSTEM \"a2\" --es EXT \"dsk,do,po,woz,nib,2mg,2img,iie,hdv,yaml,m3u,cmd,bin,apl,gz,zip\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
       "name": "RetroArch AppleWin",
       "default_core": true,
       "unique_id": "a2.ra.applewin",
       "is_retroachievements_compatible": false,
       "description": "Supported extensions: cmd.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"applewin\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L applewin_libretro.dll \"{file.path}\""
@@ -80,9 +100,6 @@
       "is_retroachievements_compatible": false,
       "description": "Supported extensions: cmd.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mamemess\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mamemess_libretro.dll \"{file.path}\""
@@ -106,9 +123,6 @@
       "is_retroachievements_compatible": false,
       "description": "Supported extensions: cmd.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"applewin\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L applewin_libretro.dll \"{file.path}\""
@@ -122,17 +136,6 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L applewin_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 MAME/MESS",
-      "unique_id": "a2.ra64.mess",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: cmd.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mamemess\""
         }
       }
     },
@@ -143,9 +146,6 @@
       "is_retroachievements_compatible": false,
       "description": "Supported extensions: cmd.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"applewin\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L applewin_libretro.dll \"{file.path}\""
@@ -159,17 +159,6 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L applewin_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 MAME/MESS",
-      "unique_id": "a2.ra32.mess",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: cmd.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mamemess\""
         }
       }
     },

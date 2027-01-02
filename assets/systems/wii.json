@@ -167,14 +167,14 @@
       }
     },
     {
-      "name": "RetroArch64 Dolphin",
-      "default_core": true,
-      "unique_id": "wii.ra64.dolphin",
-      "description": "Supported extensions: ciso, dff, dol, elf, gcm, gcz, iso, m3u, rvz, tgc, wad, wbfs, wia",
+      "name": "Built-in: Dolphin",
+      "default_standalone": true,
+      "unique_id": "wii.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"dolphin\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"dolphin\" --es SYSTEM \"wii\" --es EXT \"ciso,dff,dol,elf,gcm,gcz,iso,m3u,rvz,tgc,wad,wbfs,wia\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -185,9 +185,6 @@
       "description": "Supported extensions: ciso, dff, dol, elf, gcm, gcz, iso, m3u, rvz, tgc, wad, wbfs, wia",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"dolphin\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L dolphin_libretro.dll \"{file.path}\""

@@ -70,26 +70,14 @@
       }
     },
     {
-      "name": "RetroArch64 Virtual Jaguar",
-      "default_core": true,
-      "unique_id": "jag.ra64.virtualjaguar",
-      "description": "Supported extensions: j64, jag, rom, abs, cof, bin, prg, zip, 7z.",
+      "name": "Built-in: Virtual Jaguar",
+      "default_standalone": true,
+      "unique_id": "jag.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"virtualjaguar\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Virtual Jaguar",
-      "default_core": true,
-      "unique_id": "jag.ra32.virtualjaguar",
-      "description": "Supported extensions: j64, jag, rom, abs, cof, bin, prg, zip, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"virtualjaguar\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"virtualjaguar\" --es SYSTEM \"jag\" --es EXT \"abs,bin,cof,j64,jag,prg,rom\" --es RA \"17\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -100,9 +88,6 @@
       "description": "Supported extensions: j64, jag, rom, abs, cof, bin, prg, zip, 7z.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"virtualjaguar\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L virtualjaguar_libretro.dll \"{file.path}\""

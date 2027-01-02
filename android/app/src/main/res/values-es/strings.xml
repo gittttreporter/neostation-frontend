@@ -19,4 +19,5 @@
     <string name="builtin_select">Seleccionar</string>
     <string name="builtin_navigate">Navegar</string>
     <string name="builtin_close">Cerrar</string>
+    <string name="builtin_bios_missing">Este núcleo necesita un archivo BIOS (%1$s). Cópialo en %2$s</string>
 </resources>

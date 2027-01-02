@@ -40,15 +40,24 @@
   },
   "emulators": [
     {
+      "name": "Built-in: Citra",
+      "default_standalone": true,
+      "unique_id": "3ds.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"citra\" --es SYSTEM \"3ds\" --es EXT \"3ds,3dsx,app,axf,cci,cia,cxi,elf,z3dsx,zcci,zcia,zcxi\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
       "name": "RetroArch Citra",
       "default_core": true,
       "unique_id": "3ds.ra.citra",
       "is_retroachievements_compatible": false,
       "description": "Supported extensions: 3ds, 3dsx, app, axf, cci, cxi, elf.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"citra\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L citra_libretro.dll \"{file.path}\""
@@ -71,9 +80,6 @@
       "is_retroachievements_compatible": false,
       "description": "Supported extensions: 3ds, 3dsx, app, axf, cci, cxi, elf.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"citra2018\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L citra2018_libretro.dll \"{file.path}\""
@@ -96,9 +102,6 @@
       "is_retroachievements_compatible": false,
       "description": "Supported extensions: 3ds, 3dsx, app, axf, cci, cxi, elf.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"citra_canary\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L citra_canary_libretro.dll \"{file.path}\""
@@ -134,85 +137,6 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L azahar_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Citra",
-      "default_core": true,
-      "unique_id": "3ds.ra64.citra",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: 3ds, 3dsx, app, axf, cci, cxi, elf.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"citra\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Citra2018",
-      "unique_id": "3ds.ra64.citra2018",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: 3ds, 3dsx, app, axf, cci, cxi, elf.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"citra2018\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Citra Canary",
-      "unique_id": "3ds.ra64.citra_canary",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: 3ds, 3dsx, app, axf, cci, cxi, elf.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"citra_canary\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Azahar",
-      "unique_id": "3ds.ra64.azahar",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: 3ds, 3dsx, app, axf, cci, cxi, elf, z3dsx, zcci, zcxi.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"azahar_libretro.so\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Citra",
-      "default_core": true,
-      "unique_id": "3ds.ra32.citra",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: 3ds, 3dsx, app, axf, cci, cxi, elf.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"citra\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Citra2018",
-      "unique_id": "3ds.ra32.citra2018",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: 3ds, 3dsx, app, axf, cci, cxi, elf.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"citra2018\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Citra Canary",
-      "unique_id": "3ds.ra32.citra_canary",
-      "is_retroachievements_compatible": false,
-      "description": "Supported extensions: 3ds, 3dsx, app, axf, cci, cxi, elf.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"citra_canary\""
         }
       }
     },

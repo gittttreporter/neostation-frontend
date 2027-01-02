@@ -42,26 +42,14 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 PX68k",
-      "default_core": true,
-      "unique_id": "sharpx68000.x68000.ra64.px68k",
-      "description": "Supported extensions: 2hd, 88d, cmd, d88, dim, dup, hdf, hdm, img, m3u, xdf, zip, 7z.",
+      "name": "Built-in: PX68k",
+      "default_standalone": true,
+      "unique_id": "sharpx68000.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"px68k\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 PX68k",
-      "default_core": true,
-      "unique_id": "sharpx68000.x68000.ra32.px68k",
-      "description": "Supported extensions: 2hd, 88d, cmd, d88, dim, dup, hdf, hdm, img, m3u, xdf, zip, 7z.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"px68k\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"px68k\" --es SYSTEM \"sharpx68000\" --es EXT \"2hd,88d,cmd,d88,dim,dup,hdf,hdm,img,m3u,xdf\" --es BIOS \"keropi/iplrom.dat,keropi/cgrom.dat\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -72,9 +60,6 @@
       "description": "Supported extensions: 2hd, 88d, cmd, d88, dim, dup, hdf, hdm, img, m3u, xdf, zip, 7z.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"px68k\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L px68k_libretro.dll \"{file.path}\""

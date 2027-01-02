@@ -47,48 +47,47 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 BlueMSX",
-      "default_core": true,
-      "unique_id": "cv.ra64.bluemsx",
-      "description": "Supported extensions: cas, col, dsk, m3u, mx1, mx2, ri, rom, sc, sg, zip, 7z.",
+      "name": "Built-in: BlueMSX",
+      "default_standalone": true,
+      "unique_id": "cv.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"bluemsx\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"bluemsx\" --es SYSTEM \"cv\" --es EXT \"cas,col,dsk,m3u,mx1,mx2,ri,rom,sc,sg,cv,bin\" --es RA \"44\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 GearColeco",
-      "unique_id": "cv.ra64.gearcoleco",
-      "description": "Supported extensions: col, cv, bin, rom, zip",
+      "name": "Built-in: GearColeco",
+      "unique_id": "cv.com.neogamelab.neostation.gearcoleco",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"gearcoleco\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"gearcoleco\" --es SYSTEM \"cv\" --es EXT \"cas,col,dsk,m3u,mx1,mx2,ri,rom,sc,sg,cv,bin,zip\" --es BIOS \"colecovision.rom\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 BlueMSX",
-      "default_core": true,
-      "unique_id": "cv.ra32.bluemsx",
-      "description": "Supported extensions: cas, col, dsk, m3u, mx1, mx2, ri, rom, sc, sg, zip, 7z.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"bluemsx\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 GearColeco",
-      "unique_id": "cv.ra32.gearcoleco",
-      "description": "Supported extensions: col, cv, bin, rom, zip",
+      "name": "Built-in: FBNeo",
+      "unique_id": "cv.com.neogamelab.neostation.fbneo",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"gearcoleco\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbneo\" --es SYSTEM \"cv\" --es EXT \"cas,col,dsk,m3u,mx1,mx2,ri,rom,sc,sg,cv,bin,zip,7z\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: JollyCV",
+      "unique_id": "cv.com.neogamelab.neostation.jollycv",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"jollycv\" --es SYSTEM \"cv\" --es EXT \"cas,col,dsk,m3u,mx1,mx2,ri,rom,sc,sg,cv,bin\" --es BIOS \"coleco.rom\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -99,9 +98,6 @@
       "description": "Supported extensions: cas, col, dsk, m3u, mx1, mx2, ri, rom, sc, sg, zip, 7z.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"bluemsx\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L bluemsx_libretro.dll \"{file.path}\""
@@ -124,9 +120,6 @@
       "description": "Supported extensions: col, cv, bin, rom, zip",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"gearcoleco\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L gearcoleco_libretro.dll \"{file.path}\""
@@ -161,9 +154,6 @@
       "description": "Supported extensions: 7z, ccd, cue, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbneo_libretro.dll \"{file.path}\""
@@ -181,36 +171,11 @@
       }
     },
     {
-      "name": "RetroArch64 FBNeo",
-      "unique_id": "cv.ra64.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FBNeo",
-      "unique_id": "cv.ra32.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
       "name": "RetroArch JollyCV",
       "unique_id": "cv.ra.jollycv",
       "description": "Supported extensions: col, rom, myv, bin.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"jollycv\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L jollycv_libretro.dll \"{file.path}\""
@@ -224,28 +189,6 @@
         "macos": {
           "executable": "retroarch",
           "args": "-L jollycv_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 JollyCV",
-      "unique_id": "cv.ra64.jollycv",
-      "description": "Supported extensions: col, rom, myv, bin.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"jollycv\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 JollyCV",
-      "unique_id": "cv.ra32.jollycv",
-      "description": "Supported extensions: col, rom, myv, bin.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"jollycv\""
         }
       }
     }

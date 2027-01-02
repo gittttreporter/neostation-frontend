@@ -37,26 +37,14 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 Beetle PC-FX",
-      "default_core": true,
-      "unique_id": "pcfx.ra64.mednafen_pcfx",
-      "description": "Supported extensions: cue, ccd, toc, chd.",
+      "name": "Built-in: Beetle PC-FX",
+      "default_standalone": true,
+      "unique_id": "pcfx.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_pcfx\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Beetle PC-FX",
-      "default_core": true,
-      "unique_id": "pcfx.ra32.mednafen_pcfx",
-      "description": "Supported extensions: cue, ccd, toc, chd.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_pcfx\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"mednafen_pcfx\" --es SYSTEM \"pcfx\" --es EXT \"cue,ccd,toc,chd,m3u\" --es BIOS \"pcfx.rom\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -67,9 +55,6 @@
       "description": "Supported extensions: cue, ccd, toc, chd.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"mednafen_pcfx\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L mednafen_pcfx_libretro.dll \"{file.path}\""

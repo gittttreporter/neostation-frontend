@@ -19,4 +19,5 @@
     <string name="builtin_select">選択</string>
     <string name="builtin_navigate">ナビゲート</string>
     <string name="builtin_close">閉じる</string>
+    <string name="builtin_bios_missing">このコアには BIOS ファイルが必要です (%1$s)。%2$s に置いてください</string>
 </resources>

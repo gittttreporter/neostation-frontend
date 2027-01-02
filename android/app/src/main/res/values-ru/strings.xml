@@ -19,4 +19,5 @@
     <string name="builtin_select">Выбрать</string>
     <string name="builtin_navigate">Навигация</string>
     <string name="builtin_close">Закрыть</string>
+    <string name="builtin_bios_missing">Этому ядру нужен файл BIOS (%1$s). Поместите его в %2$s</string>
 </resources>

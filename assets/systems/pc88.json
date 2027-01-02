@@ -39,15 +39,24 @@
   },
   "emulators": [
     {
+      "name": "Built-in: QUASI88",
+      "default_standalone": true,
+      "unique_id": "pc88.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": true,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"quasi88\" --es SYSTEM \"pc88\" --es EXT \"d88,m3u,u88\" --es BIOS \"quasi88/n88.rom,quasi88/n88_0.rom\" --es RA \"47\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
       "name": "RetroArch QUASI88",
       "default_core": true,
       "unique_id": "8088.ra.quasi88",
       "is_retroachievements_compatible": true,
       "description": "Supported extensions: d88, m3u, u88.",
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"quasi88\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L quasi88_libretro.dll \"{file.path}\""
@@ -61,30 +70,6 @@
         "macos": {
           "executable": "RetroArch.App",
           "args": "-L quasi88_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 QUASI88",
-      "default_core": true,
-      "unique_id": "8088.ra64.quasi88",
-      "is_retroachievements_compatible": true,
-      "description": "Supported extensions: d88, m3u, u88.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"quasi88\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 QUASI88",
-      "default_core": true,
-      "unique_id": "8088.ra32.quasi88",
-      "is_retroachievements_compatible": true,
-      "description": "Supported extensions: d88, m3u, u88.",
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"quasi88\""
         }
       }
     },

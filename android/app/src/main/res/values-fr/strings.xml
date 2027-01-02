@@ -19,4 +19,5 @@
     <string name="builtin_select">Sélectionner</string>
     <string name="builtin_navigate">Naviguer</string>
     <string name="builtin_close">Fermer</string>
+    <string name="builtin_bios_missing">Ce cœur a besoin d’un fichier BIOS (%1$s). Placez-le dans %2$s</string>
 </resources>

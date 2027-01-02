@@ -43,28 +43,16 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 atari800",
-      "unique_id": "atari800.ra64.atari800",
-      "description": "Supported extensions: atr, atx, bin, car, cas, cdm, com, rom, xex, xfd, zip.",
+      "name": "Built-in: atari800",
+      "default_standalone": true,
+      "unique_id": "atari800.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"atari800\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"atari800\" --es SYSTEM \"atari800\" --es EXT \"atr,atx,bin,car,cas,cdm,com,rom,xex,xfd,zip\" --activity-clear-task --activity-clear-top"
         }
-      },
-      "default_core": true
-    },
-    {
-      "name": "RetroArch32 atari800",
-      "unique_id": "atari800.ra32.atari800",
-      "description": "Supported extensions: atr, atx, bin, car, cas, cdm, com, rom, xex, xfd, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"atari800\""
-        }
-      },
-      "default_core": true
+      }
     },
     {
       "name": "RetroArch atari800",
@@ -72,9 +60,6 @@
       "description": "Supported extensions: atr, atx, bin, car, cas, cdm, com, rom, xex, xfd, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"atari800\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L atari800_libretro.dll \"{file.path}\""

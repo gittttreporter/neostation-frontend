@@ -45,70 +45,58 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 dosbox_pure",
-      "default_core": true,
-      "unique_id": "dos.ra64.dosbox_pure",
-      "description": "Supported extensions: bat, com, cue, dosz, exe, ima, img, ins, iso, m3u, m3u8, vhd, zip.",
+      "name": "Built-in: dosbox_pure",
+      "default_standalone": true,
+      "unique_id": "dos.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"dosbox_pure\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"dosbox_pure\" --es SYSTEM \"dos\" --es EXT \"bat,com,cue,dosz,exe,ima,img,ins,iso,m3u,m3u8,vhd,conf,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 dosbox_svn",
-      "unique_id": "dos.ra64.dosbox_svn",
-      "description": "Supported extensions: bat, com, conf, cue, exe, iso.",
+      "name": "Built-in: dosbox_svn",
+      "unique_id": "dos.com.neogamelab.neostation.dosbox_svn",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"dosbox_svn\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"dosbox_svn\" --es SYSTEM \"dos\" --es EXT \"bat,com,cue,dosz,exe,ima,img,ins,iso,m3u,m3u8,vhd,conf\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 dosbox_core",
-      "unique_id": "dos.ra64.dosbox_core",
-      "description": "Supported extensions: bat, com, conf, cue, exe, iso.",
+      "name": "Built-in: dosbox_core",
+      "unique_id": "dos.com.neogamelab.neostation.dosbox_core",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"dosbox_core\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"dosbox_core\" --es SYSTEM \"dos\" --es EXT \"bat,com,cue,dosz,exe,ima,img,ins,iso,m3u,m3u8,vhd,conf\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 dosbox_pure",
-      "default_core": true,
-      "unique_id": "dos.ra32.dosbox_pure",
-      "description": "Supported extensions: bat, com, cue, dosz, exe, ima, img, ins, iso, m3u, m3u8, vhd, zip.",
+      "name": "Built-in: DOSBox",
+      "unique_id": "dos.com.neogamelab.neostation.dosbox",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"dosbox_pure\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"dosbox\" --es SYSTEM \"dos\" --es EXT \"bat,com,cue,dosz,exe,ima,img,ins,iso,m3u,m3u8,vhd,conf,zip,7z\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 dosbox_svn",
-      "unique_id": "dos.ra32.dosbox_svn",
-      "description": "Supported extensions: bat, com, conf, cue, exe, iso.",
+      "name": "Built-in: VirtualXT",
+      "unique_id": "dos.com.neogamelab.neostation.virtualxt",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"dosbox_svn\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 dosbox_core",
-      "unique_id": "dos.ra32.dosbox_core",
-      "description": "Supported extensions: bat, com, conf, cue, exe, iso.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"dosbox_core\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"virtualxt\" --es SYSTEM \"dos\" --es EXT \"bat,com,cue,dosz,exe,ima,img,ins,iso,m3u,m3u8,vhd,conf,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -119,9 +107,6 @@
       "description": "Supported extensions: bat, com, cue, dosz, exe, ima, img, ins, iso, m3u, m3u8, vhd, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"dosbox_pure\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L dosbox_pure_libretro.dll \"{file.path}\""
@@ -144,9 +129,6 @@
       "description": "Supported extensions: bat, com, conf, cue, exe, iso.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"dosbox_svn\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L dosbox_svn_libretro.dll \"{file.path}\""
@@ -169,9 +151,6 @@
       "description": "Supported extensions: bat, com, conf, cue, exe, iso.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"dosbox_core\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L dosbox_core_libretro.dll \"{file.path}\""
@@ -194,9 +173,6 @@
       "description": "Supported extensions: exe, com, bat, conf.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"dosbox\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L dosbox_libretro.dll \"{file.path}\""
@@ -210,28 +186,6 @@
         "macos": {
           "executable": "retroarch",
           "args": "-L dosbox_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 DOSBox",
-      "unique_id": "dos.ra64.dosbox",
-      "description": "Supported extensions: exe, com, bat, conf.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"dosbox\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 DOSBox",
-      "unique_id": "dos.ra32.dosbox",
-      "description": "Supported extensions: exe, com, bat, conf.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"dosbox\""
         }
       }
     },
@@ -259,9 +213,6 @@
       "description": "Supported extensions: img, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"virtualxt\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L virtualxt_libretro.dll \"{file.path}\""
@@ -275,28 +226,6 @@
         "macos": {
           "executable": "retroarch",
           "args": "-L virtualxt_libretro.dylib \"{file.path}\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 VirtualXT",
-      "unique_id": "dos.ra64.virtualxt",
-      "description": "Supported extensions: img, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"virtualxt\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 VirtualXT",
-      "unique_id": "dos.ra32.virtualxt",
-      "description": "Supported extensions: img, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"virtualxt\""
         }
       }
     }

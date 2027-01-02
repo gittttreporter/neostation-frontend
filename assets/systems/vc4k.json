@@ -47,26 +47,14 @@
       }
     },
     {
-      "name": "RetroArch64 MESS",
-      "default_core": true,
-      "unique_id": "vc4k.vc4000.ra64.mess",
-      "description": "Supported extensions: cmd.",
+      "name": "Built-in: MESS",
+      "default_standalone": true,
+      "unique_id": "vc4k.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"mamemess\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch MESS",
-      "default_core": true,
-      "unique_id": "vc4k.vc4000.ra.mess",
-      "description": "Supported extensions: cmd.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture  --es ROM \"{file.path}\"  --es LIBRETRO \"mamemess\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"mamemess\" --es SYSTEM \"vc4k\" --es EXT \"zip\" --activity-clear-task --activity-clear-top"
         }
       }
     }

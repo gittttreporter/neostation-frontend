@@ -191,11 +191,11 @@ void main() {
       );
     });
 
-    test('keeps the playlist for RetroArch cores', () {
+    test('keeps the playlist for the built-in cores', () {
       final command = launcher.getLaunchCommand(
         ps2,
         game(playlist.path),
-        'ps2.ra64.play',
+        'ps2.com.neogamelab.neostation',
       );
       expect(command['m3u_first_disc'], isFalse);
     });

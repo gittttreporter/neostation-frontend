@@ -49,71 +49,25 @@
   },
   "emulators": [
     {
-      "name": "Retroarch64 NP2kai",
-      "default_core": true,
-      "unique_id": "pc98.ra64.np2kai",
-      "description": "Supported extensions: 2hd, 88d, 98d, cmd, d88, d98, dup, fdd, fdi, hdd, hdi, hdm, hdn, nhd, tfd, thd, xdf, zip.",
+      "name": "Built-in: NP2kai",
+      "default_standalone": true,
+      "unique_id": "pc98.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\"  --es LIBRETRO \"np2kai\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"np2kai\" --es SYSTEM \"pc98\" --es EXT \"2hd,88d,98d,cmd,d88,d98,dup,fdd,fdi,hdd,hdi,hdm,hdn,nhd,tfd,thd,xdf,m3u,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "Retroarch64 Nekop2",
-      "unique_id": "pc98.ra64.nekop2",
-      "description": "Supported extensions: 2hd, 88d, 98d, cmd, d88, d98, dup, fdd, fdi, hdd, hdi, hdm, nhd, tfd, thd, xdf, zip.",
+      "name": "Built-in: Nekop2",
+      "unique_id": "pc98.com.neogamelab.neostation.nekop2",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\"  --es LIBRETRO \"nekop2\""
-        }
-      }
-    },
-    {
-      "name": "Retroarch32 NP2kai",
-      "default_core": true,
-      "unique_id": "pc98.ra32.np2kai",
-      "description": "Supported extensions: 2hd, 88d, 98d, cmd, d88, d98, dup, fdd, fdi, hdd, hdi, hdm, hdn, nhd, tfd, thd, xdf, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\"  --es LIBRETRO \"np2kai\""
-        }
-      }
-    },
-    {
-      "name": "Retroarch32 Nekop2",
-      "unique_id": "pc98.ra32.nekop2",
-      "description": "Supported extensions: 2hd, 88d, 98d, cmd, d88, d98, dup, fdd, fdi, hdd, hdi, hdm, nhd, tfd, thd, xdf, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\"  --es LIBRETRO \"nekop2\""
-        }
-      }
-    },
-    {
-      "name": "Retroarch NP2kai",
-      "default_core": true,
-      "unique_id": "pc98.ra.np2kai",
-      "description": "Supported extensions: 2hd, 88d, 98d, cmd, d88, d98, dup, fdd, fdi, hdd, hdi, hdm, hdn, nhd, tfd, thd, xdf, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\"  --es LIBRETRO \"np2kai\""
-        }
-      }
-    },
-    {
-      "name": "Retroarch Nekop2",
-      "unique_id": "pc98.ra.nekop2",
-      "description": "Supported extensions: 2hd, 88d, 98d, cmd, d88, d98, dup, fdd, fdi, hdd, hdi, hdm, nhd, tfd, thd, xdf, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\"  --es LIBRETRO \"nekop2\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"nekop2\" --es SYSTEM \"pc98\" --es EXT \"2hd,88d,98d,cmd,d88,d98,dup,fdd,fdi,hdd,hdi,hdm,hdn,nhd,tfd,thd,xdf,m3u,zip\" --activity-clear-task --activity-clear-top"
         }
       }
     }

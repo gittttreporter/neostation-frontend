@@ -36,26 +36,36 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 NeoCD",
-      "default_core": true,
-      "unique_id": "ngcd.ra64.neocd",
-      "description": "Supported extensions: chd, cue.",
+      "name": "Built-in: NeoCD",
+      "default_standalone": true,
+      "unique_id": "ngcd.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"neocd\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"neocd\" --es SYSTEM \"ngcd\" --es EXT \"chd,cue\" --es BIOS \"neocd/neocd.bin,neocd/uni-bioscd.rom,neocd/front-sp1.bin,neocd/top-sp1.bin,neocd.bin\" --es RA \"56\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch32 NeoCD",
-      "default_core": true,
-      "unique_id": "ngcd.ra32.neocd",
-      "description": "Supported extensions: chd, cue.",
-      "is_retroachievements_compatible": true,
+      "name": "Built-in: FBNeo",
+      "unique_id": "ngcd.com.neogamelab.neostation.fbneo",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"neocd\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"fbneo\" --es SYSTEM \"ngcd\" --es EXT \"chd,cue\" --activity-clear-task --activity-clear-top"
+        }
+      }
+    },
+    {
+      "name": "Built-in: Geolith",
+      "unique_id": "ngcd.com.neogamelab.neostation.geolith",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
+      "is_retroachievements_compatible": false,
+      "platforms": {
+        "android": {
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"geolith\" --es SYSTEM \"ngcd\" --es EXT \"chd,cue\" --es BIOS \"aes.zip,neogeo.zip,neocd.zip,neocdz.zip\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -66,9 +76,6 @@
       "description": "Supported extensions: chd, cue.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"neocd\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L neocd_libretro.dll \"{file.path}\""
@@ -91,9 +98,6 @@
       "description": "Supported extensions: 7z, ccd, cue, zip.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L fbneo_libretro.dll \"{file.path}\""
@@ -111,58 +115,11 @@
       }
     },
     {
-      "name": "RetroArch64 FBNeo",
-      "unique_id": "ngcd.ra64.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 FBNeo",
-      "unique_id": "ngcd.ra32.fbneo",
-      "description": "Supported extensions: 7z, ccd, cue, zip.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"fbneo\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Geolith",
-      "unique_id": "ngcd.ra32.geolith",
-      "description": "Supported extensions: chd, cue.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"geolith\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 Geolith",
-      "unique_id": "ngcd.ra64.geolith",
-      "description": "Supported extensions: chd, cue.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"geolith\""
-        }
-      }
-    },
-    {
       "name": "RetroArch Geolith",
       "unique_id": "ngcd.ra.geolith",
       "description": "Supported extensions: chd, cue.",
       "is_retroachievements_compatible": false,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"geolith\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L geolith_libretro.dll \"{file.path}\""

@@ -43,50 +43,24 @@
   },
   "emulators": [
     {
-      "name": "RetroArch Play!",
-      "default_core": true,
-      "unique_id": "ps2.ra.play",
-      "description": "Play! core for RetroArch.",
+      "name": "Built-in: Play!",
+      "unique_id": "ps2.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"play\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"play\" --es SYSTEM \"ps2\" --es EXT \"iso,chd,gz,mdf,bin,ciso,img,cso,elf,isz,m3u\" --activity-clear-task --activity-clear-top"
         }
       }
     },
     {
-      "name": "RetroArch64 Play!",
-      "default_core": true,
-      "unique_id": "ps2.ra64.play",
-      "description": "Play! core for RetroArch 64.",
+      "name": "Built-in: PCEE2",
+      "unique_id": "ps2.com.neogamelab.neostation.pcee2",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": false,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"play\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 Play!",
-      "default_core": true,
-      "unique_id": "ps2.ra32.play",
-      "description": "Play! core for RetroArch 32.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"play\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch64 PCEE2",
-      "default_core": false,
-      "unique_id": "ps2.ra64.pcee2",
-      "description": "PCEE2 core for RetroArch 64.",
-      "is_retroachievements_compatible": false,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"pcee2\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"pcee2\" --es SYSTEM \"ps2\" --es EXT \"iso,chd,gz,mdf,bin,ciso,img,cso,elf,isz,m3u\" --es BIOS \"pcsx2/bios\" --activity-clear-task --activity-clear-top"
         }
       }
     },

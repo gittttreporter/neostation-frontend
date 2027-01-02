@@ -37,26 +37,14 @@
   },
   "emulators": [
     {
-      "name": "RetroArch64 O2EM",
-      "default_core": true,
-      "unique_id": "mo2.ra64.o2em",
-      "description": "Supported extensions: bin.",
+      "name": "Built-in: O2EM",
+      "default_standalone": true,
+      "unique_id": "mo2.com.neogamelab.neostation",
+      "description": "Plays inside NeoStation. Downloads libretro's latest build on first use; it has no pinned checksum.",
       "is_retroachievements_compatible": true,
       "platforms": {
         "android": {
-          "launch_arguments": "-n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"o2em\""
-        }
-      }
-    },
-    {
-      "name": "RetroArch32 O2EM",
-      "default_core": true,
-      "unique_id": "mo2.ra32.o2em",
-      "description": "Supported extensions: bin.",
-      "is_retroachievements_compatible": true,
-      "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"o2em\""
+          "launch_arguments": "-n com.neogamelab.neostation/.builtin.BuiltInEmulatorActivity --es ROM \"{file.path}\" --es LOAD \"direct\" --es CORE \"o2em\" --es SYSTEM \"mo2\" --es EXT \"bin\" --es BIOS \"o2rom.bin,c52.bin,g7400.bin,jopac.bin\" --es RA \"23\" --activity-clear-task --activity-clear-top"
         }
       }
     },
@@ -67,9 +55,6 @@
       "description": "Supported extensions: bin.",
       "is_retroachievements_compatible": true,
       "platforms": {
-        "android": {
-          "launch_arguments": "-n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --es ROM \"{file.path}\" --es LIBRETRO \"o2em\""
-        },
         "windows": {
           "executable": "retroarch.exe",
           "args": "-L o2em_libretro.dll \"{file.path}\""
